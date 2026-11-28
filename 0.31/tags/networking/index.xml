@@ -1504,6 +1504,73 @@ firewall. The join code is read from a file, which is refused if other users can
 read it; the session token is kept with mode 0600 and refreshed. Since engine
 v0.11.0 a host can also add and remove such a network at run time, which is what
 the playground&amp;rsquo;s &amp;ldquo;Join class&amp;rdquo; does.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="outbound-egress-relay-v040-engine-v0520"&gt;Outbound egress (relay v0.4.0, engine v0.52.0)&lt;span class="hx:absolute hx:-mt-20" id="outbound-egress-relay-v040-engine-v0520"&gt;&lt;/span&gt;
+&lt;a href="#outbound-egress-relay-v040-engine-v0520" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A class can let its containers reach a short list of public hosts. &lt;strong&gt;The relay
+is the only gateway&lt;/strong&gt;: nothing else in the class has a route out, and a public
+gateway is refused (threat-model decision D1). The engine adds no route and no
+switch; it reports what the relay enforces.&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr-relay class create lab --require-identity --allow group:students &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="go"&gt; --egress api.example.org:443 --egress pypi.org:443
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Identity is required.&lt;/strong&gt; &lt;code&gt;--egress&lt;/code&gt; is refused unless the class has
+&lt;code&gt;--require-identity&lt;/code&gt; and a non-empty &lt;code&gt;--allow&lt;/code&gt;; no flag waives this.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;TCP 443 only.&lt;/strong&gt; The allowlist holds exact &lt;code&gt;host:443&lt;/code&gt; entries: no wildcard, no
+IP, no CIDR, no other port, and an empty list is an error, not &amp;ldquo;everything&amp;rdquo;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The TLS name is checked.&lt;/strong&gt; The server name in the first TLS record must equal
+the allowlisted name; Encrypted ClientHello is refused, because the relay cannot
+read the name it hides.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;No IPv6 and no UDP&lt;/strong&gt; (QUIC included) in v1: datagrams are dropped and counted.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The default &lt;code&gt;bridge&lt;/code&gt; network has no egress.&lt;/strong&gt; A container opts in by joining
+the class network.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Logged, and disclosed.&lt;/strong&gt; Destinations are written to the flow log and kept for
+the audit retention, 30 days by default (decision D9); each student&amp;rsquo;s Welcome
+names the operator and says that destinations are logged.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A denied refresh ends it.&lt;/strong&gt; A refresh that finds the identity no longer
+allowed, or that fails, closes the live egress streams, and that connection&amp;rsquo;s
+lookups and connects stay refused until a refresh succeeds (see relay#26 below).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;wctr network inspect&lt;/code&gt; shows the relay&amp;rsquo;s state as an &lt;code&gt;Egress&lt;/code&gt; object (an engine
+extension; Docker has none): &lt;code&gt;Policy&lt;/code&gt; (&lt;code&gt;none&lt;/code&gt;, &lt;code&gt;internal&lt;/code&gt;, &lt;code&gt;gateway&lt;/code&gt; or
+&lt;code&gt;unknown&lt;/code&gt;), &lt;code&gt;Gateway&lt;/code&gt; (the relay&amp;rsquo;s origin, the operator, &lt;code&gt;up&lt;/code&gt; or &lt;code&gt;down&lt;/code&gt;, and that
+destinations are logged), &lt;code&gt;Allowlist&lt;/code&gt;, &lt;code&gt;Limits&lt;/code&gt; and &lt;code&gt;Counters&lt;/code&gt;. &lt;strong&gt;&lt;code&gt;Limits&lt;/code&gt;,
+&lt;code&gt;Counters&lt;/code&gt; and &lt;code&gt;Allowlist&lt;/code&gt; are as of join&lt;/strong&gt;: the relay states its egress once, in
+its Welcome, and v0.4.0 has no refresh message. &lt;code&gt;GET /networks&lt;/code&gt; carries the same
+object.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;A relay network is never internal&lt;/strong&gt; (engine v0.52.0): a relay driver is refused
+on an internal network when the network is created, when the driver is added and
+at every attach, even for a class whose relay says &lt;code&gt;policy: none&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Known limits.&lt;/strong&gt; Open follow-ups, to be read before relying on egress:
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/20" target="_blank" rel="noopener"&gt;relay#20&lt;/a&gt; (a refused
+CONNECT renews a pin),
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/21" target="_blank" rel="noopener"&gt;#21&lt;/a&gt; (one flow event per
+refused lookup frame),
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/22" target="_blank" rel="noopener"&gt;#22&lt;/a&gt; (the 443 egress
+firewall rule has no remote prefix),
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/23" target="_blank" rel="noopener"&gt;#23&lt;/a&gt; (HelloRetryRequest
+detection assumes an unsplit server record),
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/24" target="_blank" rel="noopener"&gt;#24&lt;/a&gt; (&lt;code&gt;deniedTLS&lt;/code&gt; takes
+&lt;code&gt;Relay.mu&lt;/code&gt; on the agent read goroutine),
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/25" target="_blank" rel="noopener"&gt;#25&lt;/a&gt; (&lt;code&gt;FuzzServeEgress&lt;/code&gt;
+has no committed corpus),
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/26" target="_blank" rel="noopener"&gt;#26&lt;/a&gt; (the cut waits for a
+guest refresh and is lost on a relay restart), and
+&lt;a href="https://github.com/go-wasmcontainers/engine/issues/96" target="_blank" rel="noopener"&gt;engine#96&lt;/a&gt; (late-Remote
+drivers, string cleaner, &lt;code&gt;LastDenied.Host&lt;/code&gt;). The relay&amp;rsquo;s
+&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.0/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
+has the full list of limits.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="the-wasi-host"&gt;The WASI host&lt;span class="hx:absolute hx:-mt-20" id="the-wasi-host"&gt;&lt;/span&gt;
 &lt;a href="#the-wasi-host" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctrd --wasi engine&lt;/code&gt; is the default, because sockets need it. &lt;code&gt;wctrd --wasi wazero&lt;/code&gt; gives no network.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="published-ports-engine-v0220-native"&gt;Published ports (engine v0.22.0, native)&lt;span class="hx:absolute hx:-mt-20" id="published-ports-engine-v0220-native"&gt;&lt;/span&gt;
