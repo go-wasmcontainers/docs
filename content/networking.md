@@ -84,6 +84,67 @@ read it; the session token is kept with mode 0600 and refreshed. Since engine
 v0.11.0 a host can also add and remove such a network at run time, which is what
 the playground's "Join class" does.
 
+## Outbound egress (relay v0.4.0, engine v0.52.0)
+
+A class can let its containers reach a short list of public hosts. **The relay
+is the only gateway**: nothing else in the class has a route out, and a public
+gateway is refused (threat-model decision D1). The engine adds no route and no
+switch; it reports what the relay enforces.
+
+```console
+$ wctr-relay class create lab --require-identity --allow group:students \
+    --egress api.example.org:443 --egress pypi.org:443
+```
+
+- **Identity is required.** `--egress` is refused unless the class has
+  `--require-identity` and a non-empty `--allow`; no flag waives this.
+- **TCP 443 only.** The allowlist holds exact `host:443` entries: no wildcard, no
+  IP, no CIDR, no other port, and an empty list is an error, not "everything".
+- **The TLS name is checked.** The server name in the first TLS record must equal
+  the allowlisted name; Encrypted ClientHello is refused, because the relay cannot
+  read the name it hides.
+- **No IPv6 and no UDP** (QUIC included) in v1: datagrams are dropped and counted.
+- **The default `bridge` network has no egress.** A container opts in by joining
+  the class network.
+- **Logged, and disclosed.** Destinations are written to the flow log and kept for
+  the audit retention, 30 days by default (decision D9); each student's Welcome
+  names the operator and says that destinations are logged.
+- **A denied refresh ends it.** A refresh that finds the identity no longer
+  allowed, or that fails, closes the live egress streams, and that connection's
+  lookups and connects stay refused until a refresh succeeds (see relay#26 below).
+
+`wctr network inspect` shows the relay's state as an `Egress` object (an engine
+extension; Docker has none): `Policy` (`none`, `internal`, `gateway` or
+`unknown`), `Gateway` (the relay's origin, the operator, `up` or `down`, and that
+destinations are logged), `Allowlist`, `Limits` and `Counters`. **`Limits`,
+`Counters` and `Allowlist` are as of join**: the relay states its egress once, in
+its Welcome, and v0.4.0 has no refresh message. `GET /networks` carries the same
+object.
+
+**A relay network is never internal** (engine v0.52.0): a relay driver is refused
+on an internal network when the network is created, when the driver is added and
+at every attach, even for a class whose relay says `policy: none`.
+
+**Known limits.** Open follow-ups, to be read before relying on egress:
+[relay#20](https://github.com/go-wasmcontainers/relay/issues/20) (a refused
+CONNECT renews a pin),
+[#21](https://github.com/go-wasmcontainers/relay/issues/21) (one flow event per
+refused lookup frame),
+[#22](https://github.com/go-wasmcontainers/relay/issues/22) (the 443 egress
+firewall rule has no remote prefix),
+[#23](https://github.com/go-wasmcontainers/relay/issues/23) (HelloRetryRequest
+detection assumes an unsplit server record),
+[#24](https://github.com/go-wasmcontainers/relay/issues/24) (`deniedTLS` takes
+`Relay.mu` on the agent read goroutine),
+[#25](https://github.com/go-wasmcontainers/relay/issues/25) (`FuzzServeEgress`
+has no committed corpus),
+[#26](https://github.com/go-wasmcontainers/relay/issues/26) (the cut waits for a
+guest refresh and is lost on a relay restart), and
+[engine#96](https://github.com/go-wasmcontainers/engine/issues/96) (late-Remote
+drivers, string cleaner, `LastDenied.Host`). The relay's
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.0/README.md#outbound-egress)
+has the full list of limits.
+
 ## The WASI host
 
 `wctrd --wasi engine` is the default, because sockets need it. `wctrd --wasi
