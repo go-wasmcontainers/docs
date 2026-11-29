@@ -3,6 +3,29 @@
 and a &lt;code&gt;wctr&lt;/code&gt; terminal — built with &lt;a href="https://github.com/go-widgets" target="_blank" rel="noopener"&gt;go-widgets&lt;/a&gt;,
 running in the browser on the same engine and API as &lt;code&gt;wctr&lt;/code&gt;. Every action
 shows the &lt;code&gt;wctr&lt;/code&gt; command it stands for.&lt;/strong&gt; This is dashboard v0.8.0.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="the-topology-tab-dashboard-v0150"&gt;The Topology tab (dashboard v0.15.0)&lt;span class="hx:absolute hx:-mt-20" id="the-topology-tab-dashboard-v0150"&gt;&lt;/span&gt;
+&lt;a href="#the-topology-tab-dashboard-v0150" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Topology&lt;/strong&gt; (Alt+5) draws the containers, networks and published ports of the
+engine as a graph you can zoom (Zoom out, Zoom in, Fit):&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;a network is a hub, and a container sits on every network it is attached to,
+grouped by compose project (standalone containers last);&lt;/li&gt;
+&lt;li&gt;two gateways stand for &lt;strong&gt;This tab&lt;/strong&gt; and the &lt;strong&gt;Internet&lt;/strong&gt;; the Internet gateway
+shows each network&amp;rsquo;s egress policy and its allowed ports, and an engine that
+reports no policy shows &lt;code&gt;no egress reported&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;select a node or an edge for its detail in the right pane. What a relay reports
+(its operator, the last denied host) is text from a third party: it is cleaned
+and the denied host is labelled &lt;em&gt;unverified text&lt;/em&gt;;&lt;/li&gt;
+&lt;li&gt;a container with a sound stream shows a speaker toggle (on, or crossed out when
+muted) and its level; &lt;strong&gt;Mute&lt;/strong&gt;, &lt;strong&gt;Mute project&lt;/strong&gt; and &lt;strong&gt;Mute all&lt;/strong&gt; use the gain
+nodes of the Surfaces panes (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.31/audio/"&gt;Sound&lt;/a&gt;);&lt;/li&gt;
+&lt;li&gt;the glyphs are &lt;a href="https://github.com/go-icons/iconoir" target="_blank" rel="noopener"&gt;Iconoir&lt;/a&gt; icons, and the graph
+has an accessibility tree (a tree item per node, a switch per speaker);&lt;/li&gt;
+&lt;li&gt;a privacy line says whether the relay logs the destinations it is asked to reach;&lt;/li&gt;
+&lt;li&gt;keyboard focus follows a change of view.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;On a page that offers &lt;code&gt;window.__wctrCompose&lt;/code&gt; (the playground), the tab also has
+&lt;strong&gt;Import compose…&lt;/strong&gt; and &lt;strong&gt;Export compose&lt;/strong&gt;: see
+&lt;a href="https://go-wasmcontainers.github.io/docs/0.31/playground/#compose-import-and-export-in-the-topology-tab"&gt;the playground&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-it-does"&gt;What it does&lt;span class="hx:absolute hx:-mt-20" id="what-it-does"&gt;&lt;/span&gt;
 &lt;a href="#what-it-does" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;The Start, Stop and Restart buttons use the engine&amp;rsquo;s &lt;code&gt;/start&lt;/code&gt;, &lt;code&gt;/stop&lt;/code&gt; and

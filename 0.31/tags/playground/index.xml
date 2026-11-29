@@ -2,8 +2,31 @@
 &lt;p&gt;&lt;strong&gt;&lt;a href="https://go-wasmcontainers.github.io/playground/" target="_blank" rel="noopener"&gt;https://go-wasmcontainers.github.io/playground/&lt;/a&gt;&lt;/strong&gt; is a dashboard of WASI
 containers, images and volumes with a terminal running &lt;code&gt;wctr&lt;/code&gt;, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). This is &lt;strong&gt;playground v0.7.0&lt;/strong&gt;, on engine
-v0.30.1.&lt;/p&gt;
+&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.11.0&lt;/strong&gt;
+(see &lt;a href="#what-is-new-in-v0110"&gt;What is new in v0.11.0&lt;/a&gt;); the sections below the
+v0.7.0 notes were written for v0.7.0, on engine v0.30.1.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="what-is-new-in-v0110"&gt;What is new in v0.11.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0110"&gt;&lt;/span&gt;
+&lt;a href="#what-is-new-in-v0110" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The live playground is &lt;strong&gt;v0.11.0&lt;/strong&gt;, on dashboard v0.15.0 and compose v0.7.0.&lt;/p&gt;
+&lt;h3 data-hextra-search-id="compose-import-and-export-in-the-topology-tab"&gt;Compose import and export in the Topology tab&lt;span class="hx:absolute hx:-mt-20" id="compose-import-and-export-in-the-topology-tab"&gt;&lt;/span&gt;
+&lt;a href="#compose-import-and-export-in-the-topology-tab" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;Topology&lt;/strong&gt; tab (Alt+5, see &lt;a href="https://go-wasmcontainers.github.io/docs/0.31/dashboard/"&gt;Dashboard&lt;/a&gt;) now has the
+import control that v0.4.0 lacked:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Import compose…&lt;/strong&gt; (the button, or dropping files on the page) fills the page&amp;rsquo;s
+in-memory directory. Before it replaces files already held, the page asks you to
+confirm. A &lt;strong&gt;&lt;code&gt;compose config&lt;/code&gt; preview&lt;/strong&gt; shows what the files resolve to.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Export compose&lt;/strong&gt; saves a project&amp;rsquo;s resolved compose text as
+&lt;code&gt;&amp;lt;project&amp;gt;.compose.yaml&lt;/code&gt;. It exports the imported project only; nothing is
+persisted.&lt;/li&gt;
+&lt;li&gt;The bounds of the directory are unchanged (at most 64 files, 4 MiB each), and
+expansion has its own budget: &lt;strong&gt;16 MiB&lt;/strong&gt; in all across YAML anchors and aliases,
+&lt;code&gt;extends&lt;/code&gt;, &lt;code&gt;include&lt;/code&gt;, &lt;code&gt;.env&lt;/code&gt; interpolation and HCL, so a small document that
+expands into a huge one is refused. compose v0.7.0 makes &lt;code&gt;Limits.MaxExpanded&lt;/code&gt; one
+budget per &lt;code&gt;Load&lt;/code&gt;, and accepts a caller-supplied &lt;code&gt;Meter&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 data-hextra-search-id="sound-on-or-off-per-container-and-for-all"&gt;Sound on or off, per container and for all&lt;span class="hx:absolute hx:-mt-20" id="sound-on-or-off-per-container-and-for-all"&gt;&lt;/span&gt;
+&lt;a href="#sound-on-or-off-per-container-and-for-all" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;A speaker toggle on each container in the Topology tab, &lt;strong&gt;Mute project&lt;/strong&gt; and
+&lt;strong&gt;Mute all&lt;/strong&gt; turn sound on or off; the &lt;em&gt;Sound&lt;/em&gt; strip keeps &lt;em&gt;mute all&lt;/em&gt; and
+&lt;em&gt;unlock audio&lt;/em&gt;. See &lt;a href="https://go-wasmcontainers.github.io/docs/0.31/audio/"&gt;Sound&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v070"&gt;What is new in v0.7.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v070"&gt;&lt;/span&gt;
 &lt;a href="#what-is-new-in-v070" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Engine v0.30.1&lt;/strong&gt;: piped standard input, output and error are no longer
@@ -69,7 +92,7 @@ bounded: &lt;strong&gt;at most 64 files, 4 MiB each and 16 MiB in all&lt;/strong
 path separator, no &lt;code&gt;..&lt;/code&gt;). An import that breaks a bound is refused whole and
 leaves the previous files untouched; the host&amp;rsquo;s own files are never read. With the
 directory empty, compose answers &lt;code&gt;no Compose file found&lt;/code&gt;. &lt;strong&gt;The import control
-(file picker and drop) is not in the page yet.&lt;/strong&gt;&lt;/li&gt;
+arrived in v0.11.0&lt;/strong&gt; (see the Topology tab, above).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;The shell of a second origin&lt;/strong&gt; for containers&amp;rsquo; pages
 (&lt;a href="https://go-wasmcontainers-usercontent.github.io/" target="_blank" rel="noopener"&gt;https://go-wasmcontainers-usercontent.github.io/&lt;/a&gt;) and the route policy: the
 first half of &lt;code&gt;-p&lt;/code&gt; in the browser. The second half came in v0.5.0.&lt;/li&gt;
@@ -434,8 +457,11 @@ the page plays from a heartbeat the worklet advances every render quantum.&lt;/p
 Surfaces view, dashboard v0.12.0) has a sound line with &lt;em&gt;Vol -&lt;/em&gt;, &lt;em&gt;Vol +&lt;/em&gt; (steps of
 10) and &lt;em&gt;Mute&lt;/em&gt; for the sound of its container, and a &lt;em&gt;Sound&lt;/em&gt; strip at the bottom
 left of the page has the page-wide &lt;em&gt;mute all&lt;/em&gt;. They are gain nodes between the
-worklet and the speakers, so a container cannot undo them. A container with no
-surface has no pane, so no per-container control. The end-to-end test clicks the
+worklet and the speakers, so a container cannot undo them. Since playground
+v0.11.0 the &lt;strong&gt;Topology&lt;/strong&gt; tab (Alt+5, dashboard v0.15.0) has a speaker toggle on
+each container that has a sound stream, with its level, plus &lt;em&gt;Mute project&lt;/em&gt; and
+&lt;em&gt;Mute all&lt;/em&gt;, so a container with no surface has a control too; the &lt;em&gt;Sound&lt;/em&gt; strip
+keeps &lt;em&gt;mute all&lt;/em&gt; and &lt;em&gt;unlock audio&lt;/em&gt;. The end-to-end test clicks the
 pane&amp;rsquo;s buttons against Quake&amp;rsquo;s real sound: what reaches the speakers over what the
 worklet played is 1.000 at full volume and 0.300 at 30 %, and 0 muted.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="tone"&gt;&lt;code&gt;tone&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="tone"&gt;&lt;/span&gt;
