@@ -2,9 +2,17 @@
 &lt;p&gt;&lt;strong&gt;&lt;a href="https://go-wasmcontainers.github.io/playground/" target="_blank" rel="noopener"&gt;https://go-wasmcontainers.github.io/playground/&lt;/a&gt;&lt;/strong&gt; is a dashboard of WASI
 containers, images and volumes with a terminal running &lt;code&gt;wctr&lt;/code&gt;, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.11.0&lt;/strong&gt;
-(see &lt;a href="#what-is-new-in-v0110"&gt;What is new in v0.11.0&lt;/a&gt;); the sections below the
+&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.12.0&lt;/strong&gt;
+(see &lt;a href="#what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;/a&gt;); the sections below the
 v0.7.0 notes were written for v0.7.0, on engine v0.30.1.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0120"&gt;&lt;/span&gt;
+&lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The live playground is &lt;strong&gt;v0.12.0&lt;/strong&gt;.&lt;/p&gt;
+&lt;h3 data-hextra-search-id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;Quake plays sound, and the Sound panel&amp;rsquo;s mute covers it&lt;span class="hx:absolute hx:-mt-20" id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;&lt;/span&gt;
+&lt;a href="#quake-plays-sound-and-the-sound-panels-mute-covers-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;wctr run --rm --gpu --audio -m 512m quake&lt;/code&gt; now plays Quake&amp;rsquo;s sound in the page:
+the game sends its voices through &lt;code&gt;wctr_audio_out&lt;/code&gt; and the page mixes them
+(go-quake1/engine v0.56.0, see &lt;a href="https://go-wasmcontainers.github.io/docs/0.31/audio/#quake-with-sound"&gt;Quake with sound&lt;/a&gt;).
+The per-container volume and mute of the &lt;em&gt;Sound&lt;/em&gt; panel apply to it like to any other
+container&amp;rsquo;s stream. Sound stays opt-in (&lt;code&gt;--audio&lt;/code&gt;).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0110"&gt;What is new in v0.11.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0110"&gt;&lt;/span&gt;
 &lt;a href="#what-is-new-in-v0110" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The live playground is &lt;strong&gt;v0.11.0&lt;/strong&gt;, on dashboard v0.15.0 and compose v0.7.0.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="compose-import-and-export-in-the-topology-tab"&gt;Compose import and export in the Topology tab&lt;span class="hx:absolute hx:-mt-20" id="compose-import-and-export-in-the-topology-tab"&gt;&lt;/span&gt;
@@ -498,6 +506,10 @@ AudioWorklet (wasmbox &lt;code&gt;audioring&lt;/code&gt; v0.3.0, the &lt;code&gt
 voices &lt;strong&gt;0.1 s ahead&lt;/strong&gt; on the audio thread. A garbage collection or a slow frame
 on the game&amp;rsquo;s thread then cannot starve the speakers: the game prints &lt;code&gt;QUAKE: sound on (wctr_audio_out voices, mixed in the page)&lt;/code&gt;, and &lt;code&gt;--fixed-mixer&lt;/code&gt; forces
 the old single stream.&lt;/p&gt;
+&lt;p&gt;Since playground v0.12.0 the container&amp;rsquo;s volume and mute (the pane&amp;rsquo;s buttons, the
+Topology tab&amp;rsquo;s speaker toggle, &lt;em&gt;Mute project&lt;/em&gt;, &lt;em&gt;Mute all&lt;/em&gt;) apply to these voices:
+they reach the speakers through the container&amp;rsquo;s gain node, so a muted Quake is
+silent whatever the game does.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="how-a-guest-and-its-gpu-host-worker-attach"&gt;How a guest and its GPU host worker attach&lt;span class="hx:absolute hx:-mt-20" id="how-a-guest-and-its-gpu-host-worker-attach"&gt;&lt;/span&gt;
 &lt;a href="#how-a-guest-and-its-gpu-host-worker-attach" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;A guest&amp;rsquo;s GPU calls are served by a second worker (&lt;code&gt;role=host&lt;/code&gt;), so a present or a
 submit does not wait for the engine&amp;rsquo;s thread. Since go-wasmcontainers/engine

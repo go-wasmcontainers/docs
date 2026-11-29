@@ -109,6 +109,10 @@ AudioWorklet (wasmbox &lt;code&gt;audioring&lt;/code&gt; v0.3.0, the &lt;code&gt
 voices &lt;strong&gt;0.1 s ahead&lt;/strong&gt; on the audio thread. A garbage collection or a slow frame
 on the game&amp;rsquo;s thread then cannot starve the speakers: the game prints &lt;code&gt;QUAKE: sound on (wctr_audio_out voices, mixed in the page)&lt;/code&gt;, and &lt;code&gt;--fixed-mixer&lt;/code&gt; forces
 the old single stream.&lt;/p&gt;
+&lt;p&gt;Since playground v0.12.0 the container&amp;rsquo;s volume and mute (the pane&amp;rsquo;s buttons, the
+Topology tab&amp;rsquo;s speaker toggle, &lt;em&gt;Mute project&lt;/em&gt;, &lt;em&gt;Mute all&lt;/em&gt;) apply to these voices:
+they reach the speakers through the container&amp;rsquo;s gain node, so a muted Quake is
+silent whatever the game does.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="how-a-guest-and-its-gpu-host-worker-attach"&gt;How a guest and its GPU host worker attach&lt;span class="hx:absolute hx:-mt-20" id="how-a-guest-and-its-gpu-host-worker-attach"&gt;&lt;/span&gt;
 &lt;a href="#how-a-guest-and-its-gpu-host-worker-attach" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;A guest&amp;rsquo;s GPU calls are served by a second worker (&lt;code&gt;role=host&lt;/code&gt;), so a present or a
 submit does not wait for the engine&amp;rsquo;s thread. Since go-wasmcontainers/engine
