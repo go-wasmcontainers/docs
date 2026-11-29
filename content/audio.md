@@ -52,8 +52,11 @@ the page plays from a heartbeat the worklet advances every render quantum.
 Surfaces view, dashboard v0.12.0) has a sound line with *Vol -*, *Vol +* (steps of
 10) and *Mute* for the sound of its container, and a *Sound* strip at the bottom
 left of the page has the page-wide *mute all*. They are gain nodes between the
-worklet and the speakers, so a container cannot undo them. A container with no
-surface has no pane, so no per-container control. The end-to-end test clicks the
+worklet and the speakers, so a container cannot undo them. Since playground
+v0.11.0 the **Topology** tab (Alt+5, dashboard v0.15.0) has a speaker toggle on
+each container that has a sound stream, with its level, plus *Mute project* and
+*Mute all*, so a container with no surface has a control too; the *Sound* strip
+keeps *mute all* and *unlock audio*. The end-to-end test clicks the
 pane's buttons against Quake's real sound: what reaches the speakers over what the
 worklet played is 1.000 at full volume and 0.300 at 30 %, and 0 muted.
 
