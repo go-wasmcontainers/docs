@@ -8,9 +8,21 @@ tags: [playground]
 **<https://go-wasmcontainers.github.io/playground/>** is a dashboard of WASI
 containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.11.0**
-(see [What is new in v0.11.0](#what-is-new-in-v0110)); the sections below the
+`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.0**
+(see [What is new in v0.12.0](#what-is-new-in-v0120)); the sections below the
 v0.7.0 notes were written for v0.7.0, on engine v0.30.1.
+
+## What is new in v0.12.0
+
+The live playground is **v0.12.0**.
+
+### Quake plays sound, and the Sound panel's mute covers it
+
+`wctr run --rm --gpu --audio -m 512m quake` now plays Quake's sound in the page:
+the game sends its voices through `wctr_audio_out` and the page mixes them
+(go-quake1/engine v0.56.0, see [Quake with sound]({{< relref "audio" >}}#quake-with-sound)).
+The per-container volume and mute of the *Sound* panel apply to it like to any other
+container's stream. Sound stays opt-in (`--audio`).
 
 ## What is new in v0.11.0
 

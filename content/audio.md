@@ -103,6 +103,11 @@ on the game's thread then cannot starve the speakers: the game prints `QUAKE:
 sound on (wctr_audio_out voices, mixed in the page)`, and `--fixed-mixer` forces
 the old single stream.
 
+Since playground v0.12.0 the container's volume and mute (the pane's buttons, the
+Topology tab's speaker toggle, *Mute project*, *Mute all*) apply to these voices:
+they reach the speakers through the container's gain node, so a muted Quake is
+silent whatever the game does.
+
 ### How a guest and its GPU host worker attach
 
 A guest's GPU calls are served by a second worker (`role=host`), so a present or a
