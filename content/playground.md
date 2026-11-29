@@ -8,8 +8,36 @@ tags: [playground]
 **<https://go-wasmcontainers.github.io/playground/>** is a dashboard of WASI
 containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-`runtime/browser`, new in engine v0.2.0). This is **playground v0.7.0**, on engine
-v0.30.1.
+`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.11.0**
+(see [What is new in v0.11.0](#what-is-new-in-v0110)); the sections below the
+v0.7.0 notes were written for v0.7.0, on engine v0.30.1.
+
+## What is new in v0.11.0
+
+The live playground is **v0.11.0**, on dashboard v0.15.0 and compose v0.7.0.
+
+### Compose import and export in the Topology tab
+
+The **Topology** tab (Alt+5, see [Dashboard]({{< relref "dashboard" >}})) now has the
+import control that v0.4.0 lacked:
+
+- **Import compose…** (the button, or dropping files on the page) fills the page's
+  in-memory directory. Before it replaces files already held, the page asks you to
+  confirm. A **`compose config` preview** shows what the files resolve to.
+- **Export compose** saves a project's resolved compose text as
+  `<project>.compose.yaml`. It exports the imported project only; nothing is
+  persisted.
+- The bounds of the directory are unchanged (at most 64 files, 4 MiB each), and
+  expansion has its own budget: **16 MiB** in all across YAML anchors and aliases,
+  `extends`, `include`, `.env` interpolation and HCL, so a small document that
+  expands into a huge one is refused. compose v0.7.0 makes `Limits.MaxExpanded` one
+  budget per `Load`, and accepts a caller-supplied `Meter`.
+
+### Sound on or off, per container and for all
+
+A speaker toggle on each container in the Topology tab, **Mute project** and
+**Mute all** turn sound on or off; the *Sound* strip keeps *mute all* and
+*unlock audio*. See [Sound]({{< relref "audio" >}}).
 
 ## What is new in v0.7.0
 
@@ -76,7 +104,7 @@ v0.30.1.
   path separator, no `..`). An import that breaks a bound is refused whole and
   leaves the previous files untouched; the host's own files are never read. With the
   directory empty, compose answers `no Compose file found`. **The import control
-  (file picker and drop) is not in the page yet.**
+  arrived in v0.11.0** (see the Topology tab, above).
 - **The shell of a second origin** for containers' pages
   (<https://go-wasmcontainers-usercontent.github.io/>) and the route policy: the
   first half of `-p` in the browser. The second half came in v0.5.0.

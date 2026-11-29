@@ -10,6 +10,31 @@ and a `wctr` terminal — built with [go-widgets](https://github.com/go-widgets)
 running in the browser on the same engine and API as `wctr`. Every action
 shows the `wctr` command it stands for.** This is dashboard v0.8.0.
 
+## The Topology tab (dashboard v0.15.0)
+
+**Topology** (Alt+5) draws the containers, networks and published ports of the
+engine as a graph you can zoom (Zoom out, Zoom in, Fit):
+
+- a network is a hub, and a container sits on every network it is attached to,
+  grouped by compose project (standalone containers last);
+- two gateways stand for **This tab** and the **Internet**; the Internet gateway
+  shows each network's egress policy and its allowed ports, and an engine that
+  reports no policy shows `no egress reported`;
+- select a node or an edge for its detail in the right pane. What a relay reports
+  (its operator, the last denied host) is text from a third party: it is cleaned
+  and the denied host is labelled *unverified text*;
+- a container with a sound stream shows a speaker toggle (on, or crossed out when
+  muted) and its level; **Mute**, **Mute project** and **Mute all** use the gain
+  nodes of the Surfaces panes (see [Sound]({{< relref "audio" >}}));
+- the glyphs are [Iconoir](https://github.com/go-icons/iconoir) icons, and the graph
+  has an accessibility tree (a tree item per node, a switch per speaker);
+- a privacy line says whether the relay logs the destinations it is asked to reach;
+- keyboard focus follows a change of view.
+
+On a page that offers `window.__wctrCompose` (the playground), the tab also has
+**Import compose…** and **Export compose**: see
+[the playground]({{< relref "playground#compose-import-and-export-in-the-topology-tab" >}}).
+
 ## What it does
 
 - The Start, Stop and Restart buttons use the engine's `/start`, `/stop` and
