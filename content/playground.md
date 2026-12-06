@@ -15,7 +15,7 @@ sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1.
 
 ## What is new in v0.12.0
 
-The live playground is **v0.12.0**.
+This section describes v0.12.0; the live playground is v0.12.4.
 
 ### Quake plays sound, and the Sound panel's mute covers it
 
@@ -27,7 +27,7 @@ container's stream. Sound stays opt-in (`--audio`).
 
 ## What is new in v0.11.0
 
-The live playground is **v0.11.0**, on dashboard v0.15.0 and compose v0.7.0.
+This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.12.4.
 
 ### Compose import and export in the Topology tab
 

@@ -20,7 +20,8 @@ serves that subset from v0.17.0** (`wctrd --wasi engine`, the default): see
 [Architecture]({{< relref "architecture" >}}).
 
 **Status: shell v0.5.1 is released.** v0.5.1 only updates dependencies (engine
-v0.38.0) and CI; no image tag is named for it. v0.5.0 adds **Tab completion** (see below). The
+v0.38.0) and CI; its image is `ghcr.io/go-wasmcontainers/shell:0.5.1` (also tagged
+`latest`; the figures below were not re-read on it). v0.5.0 adds **Tab completion** (see below). The
 image `ghcr.io/go-wasmcontainers/shell:0.5.0` is published (manifest digest
 `sha256:d122bdb78a44bc761148b1d77878bf23093995f57f425210f4d01e895df433ed`, one layer,
 read back with the shell's published-image test); the description of the image below

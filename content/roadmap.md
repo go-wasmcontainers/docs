@@ -57,7 +57,7 @@ tags: [roadmap]
 | **Internal networks**: `internal: true` accepted, an egress driver on one refused, the guard fails closed; see [Networking]({{< relref "networking" >}}) | engine v0.51.0, v0.51.1 |
 | **Relay egress state** (`NetworkEgress`) in `wctr network inspect`, on relay v0.4.0 | engine v0.52.0 |
 | **Shell v0.5.0**: Tab completion in `sh`; **v0.5.1**: dependency and CI updates | shell v0.5.0, v0.5.1 |
-| **Playground v0.12.4**, **dashboard v0.15.2**: Topology tab, per-container volume and mute, Quake with sound | playground v0.12.0 to v0.12.4, dashboard v0.15.0 to v0.15.2 |
+| **Playground v0.12.4**, **dashboard v0.15.2**: Topology tab, per-container volume and mute, Quake with sound | playground v0.11.0 to v0.12.4 (Topology tab from v0.11.0), dashboard v0.14.0 to v0.15.2 |
 | **Shell v0.4.0**: `sh` uses the shared `lineedit` (replacing its own editor): reverse search (^R), wide characters counted, long lines wrap; the core's completion hook is not wired into `sh` yet; `sh.wasm` grows by 79,097 bytes (+1.16 %) | shell v0.4.0 |
 | **Playground v0.7.0**, on engine v0.30.1: `wctr images` and completion show `[checked]` or `[mirrored]`; the live catalogue has 52 images, 43 pkgx bottles, 41 of them checked against wasmtime 50.0.1 | playground v0.7.0, live |
 | **A line editor on a terminal** (arrow keys, history, ^C, ^D) in `sh`; the public image `ghcr.io/go-wasmcontainers/shell:0.2.0` (digest `sha256:32bb0127…505a7`, coreutils v0.4.0) | shell v0.2.0 |

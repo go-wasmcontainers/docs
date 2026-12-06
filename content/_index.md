@@ -15,7 +15,7 @@ pure-Go WebAssembly runtime, instead of in a Linux kernel. `wctrd` serves a
 subset of the Docker Engine API.
 
 {{< callout type="info" >}}
-**Engine v0.52.0 is released** (v0.52.0: the relay's egress state in `wctr network inspect`; v0.51.0: internal networks; v0.40.0: `run --audio`; v0.37.0: `run --model`; v0.32.0: `run --gpu-memory`; v0.31.0: `lineedit`, a line editor module that `wctr` and the guest shell share). Since v0.30.0: `run -i` and `-t`, `wctr attach` and `start -ai` (a container's own stdin and terminal, detach keys, resizes), health checks (`run --health-cmd`, `State.Health`, `health_status` events), restart policies (`run --restart`), published ports (`run -p`, `wctr port`), `wctr exec` (in the browser executor too, and `exec -t` follows window resizes), the WASIX process subset (`sh`,
+**Engine v0.52.0 is released** (v0.52.0: the relay's egress state in `wctr network inspect`; v0.51.0: internal networks; v0.40.0: `run --audio`; v0.37.0: `run --model`; v0.32.0: `run --gpu-memory`; v0.31.0: `lineedit`, a line editor module that `wctr` and the guest shell share). Up to v0.30.0: `run -i` and `-t`, `wctr attach` and `start -ai` (a container's own stdin and terminal, detach keys, resizes), health checks (`run --health-cmd`, `State.Health`, `health_status` events), restart policies (`run --restart`), published ports (`run -p`, `wctr port`), `wctr exec` (in the browser executor too, and `exec -t` follows window resizes), the WASIX process subset (`sh`,
 pipelines, shell-form `RUN`), networks with aliases and several networks per
 container, `wctr commit` and `tag`, `wctr build` and `wctr compose` built into
 `wctr`, networking ([Networking]({{< relref "networking" >}})), `tar+zstd` layers,
@@ -45,7 +45,7 @@ they will at work.
 - [Getting started]({{< relref "getting-started" >}}): install, and a real session
 - [Networking]({{< relref "networking" >}}): sockets, DNS by container name and networks
 - [Build]({{< relref "build" >}}): `wctr build` from a Containerfile (build v0.4.0)
-- [Compose]({{< relref "compose" >}}): multi-container applications, YAML, JSON or HCL2, with ports, restart policies and health checks (compose v0.6.0)
+- [Compose]({{< relref "compose" >}}): multi-container applications, YAML, JSON or HCL2, with ports, restart policies and health checks (compose v0.7.0)
 - [Shell]({{< relref "shell" >}}): a POSIX shell for WASI containers (shell v0.5.1, coreutils v0.6.0)
 - [GPU]({{< relref "gpu" >}}): wasi-nn on the CPU and WebGPU, wasi:webgpu compute, rendering to surfaces and surface input (gpu v0.26.0)
 - [Commands]({{< relref "commands" >}}): `wctr`, `wctrd`, exit codes and limits
@@ -66,7 +66,7 @@ they will at work.
 | [relay](https://github.com/go-wasmcontainers/relay) | v0.4.0 released |
 | [build](https://github.com/go-wasmcontainers/build) | v0.4.0 released (built into `wctr`) |
 | [compose](https://github.com/go-wasmcontainers/compose) | v0.7.0 released (built into `wctr`; ports need engine v0.22.0 or later, restart policies v0.25.0, health checks v0.28.0) |
-| [shell](https://github.com/go-wasmcontainers/shell) | v0.5.1 released (a line editor on a terminal, now the engine's shared `lineedit`, with Tab completion; `wasix/v0.1.1` with `wasix/exec`; runs on engine v0.17.0 or later; public base image `ghcr.io/go-wasmcontainers/shell:0.5.0`, with coreutils v0.6.0) |
+| [shell](https://github.com/go-wasmcontainers/shell) | v0.5.1 released (a line editor on a terminal, now the engine's shared `lineedit`, with Tab completion; `wasix/v0.1.1` with `wasix/exec`; runs on engine v0.17.0 or later; public base image `ghcr.io/go-wasmcontainers/shell:0.5.1` (`:0.5.0` stays published), with coreutils v0.6.0) |
 | [gpu](https://github.com/go-wasmcontainers/gpu) | v0.26.0 released (wasi-nn, wasi:webgpu compute, rendering to surfaces, surface input, the batched command stream) |
 | [playground](https://github.com/go-wasmcontainers/playground) | v0.12.4 released, live in the browser |
 | [dashboard](https://github.com/go-wasmcontainers/dashboard) | v0.15.2 released (Topology tab, sound controls, Open shell; surface input for GPU panes); [live demo](https://go-wasmcontainers.github.io/dashboard/) |
