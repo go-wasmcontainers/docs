@@ -35,7 +35,7 @@ editor on a terminal**
 (`github.com/go-wasmcontainers/shell/wasix`, tag `wasix/v0.1.0`) with
 **`wasix/exec`**, which mirrors `os/exec` for WASI containers. `sh` runs on the engine, where pipelines
 through the coreutils work. **The current base image is
-`ghcr.io/go-wasmcontainers/shell:0.5.0`** (also tagged `latest`; the numbers below are those of `:0.3.0`), built by the
+`ghcr.io/go-wasmcontainers/shell:0.5.1`** (also tagged `latest`; `:0.5.0` stays published; the numbers below are those of `:0.3.0`), built by the
 release workflow of shell v0.3.0 and pushed with manifest digest
 `sha256:bc3b16b7ef328e8e7a2f30e93f2e14456b7119c7d674d156914038ee38c5c5ec`
 (`wasip1/wasm`, one layer of 59 entries): `sh` with the line editor,
@@ -53,7 +53,7 @@ the one some examples elsewhere in these pages use. **The images are public**;
 pull the current one with:
 
 ```console
-$ wctr pull ghcr.io/go-wasmcontainers/shell:0.5.0
+$ wctr pull ghcr.io/go-wasmcontainers/shell:0.5.1
 ```
 
 - **`wasix`**: `//go:wasmimport` bindings for the subset, with a Go API; a
