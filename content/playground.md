@@ -11,7 +11,7 @@ There is no server: the engine runs in the page (the browser executor,
 `runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.4**
 (see [What is new in v0.12.0](#what-is-new-in-v0120); v0.12.1 to v0.12.4 are
 dependency updates, and a bound on the audio voices buffer in v0.12.2); the
-sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1.
+sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1, except where a later version is named.
 
 ## What is new in v0.12.0
 
@@ -59,7 +59,8 @@ A speaker toggle on each container in the Topology tab, **Mute project** and
   (see [Commands]({{< relref "commands" >}})).
 - **`[checked]` or `[mirrored]`** next to each image in `wctr images` and in
   completion, read from `catalog.json`: `[checked]` when the build ran the image
-  under the engine and under wasmtime and nothing differed.- A stale `yq` expectation is removed (it now matches wasmtime byte for byte);
+  under the engine and under wasmtime and nothing differed.
+- A stale `yq` expectation is removed (it now matches wasmtime byte for byte);
   `gnostic` stays a named difference.
 
 ## What was new in v0.6.0
@@ -273,7 +274,7 @@ $ wctr run --rm -e NAME=you greet
 | `fileshare` | a WebDAV file server ([go-fileshare](https://github.com/go-fileshare/fileshare) v0.32.0, 6.5 MB gzip): share `files`, user `alice`, password `playground` (a demo) |
 | `mnist` | classifies a handwritten digit with wasi-nn |
 | `llm` | generates text with SmolLM2-135M on the page's WebGPU; weights (92 MB) downloaded once with `--model`, see above |
-| every [pkgx](https://github.com/go-pkgx) `wasip1/wasm` bottle: 43 images from 41 bottles today (`yq`, `gojq`, `jj`, `shfmt`, `actionlint`, `age`, `lua`, `luac`, `sqlite3`, `zstd`, `simdjson-minify` and more; `wctr images` lists them all) | derived from pkgx's signed catalogue at build time, see below |
+| every [pkgx](https://github.com/go-pkgx) `wasip1/wasm` bottle (`yq`, `gojq`, `jj`, `shfmt`, `actionlint`, `age`, `lua`, `luac`, `sqlite3`, `zstd`, `simdjson-minify` and more; `wctr images` lists them all) | derived from pkgx's signed catalogue at build time, see below |
 
 ### pkgx images are derived, not listed
 
@@ -306,9 +307,8 @@ holds, each entry with its project, version and layer size.
   `yq`, `gojq`, `jj`, `tomljson` and others) and nothing failed or differed
   (against wasmtime), `false` when it is
   only mirrored.
-- **Site size**: GitHub Pages refuses a site over 1 GB. With 43 images the mirror
-  is 112 MB (about 2.6 MB per image, each image stored separately) and the whole
-  site 167 MB. The build stops if the layers exceed 700 MiB; the plan beyond that
+- **Site size**: GitHub Pages refuses a site over 1 GB. The mirror
+  costs about 2.6 MB per image, each image stored separately. The build stops if the layers exceed 700 MiB; the plan beyond that
   is to drop the largest, then to shard across a second Pages site.
 - **Page cost**: one `catalog.json` of about 330 bytes per image, read once;
   an image's blobs are fetched only when a command uses it.
