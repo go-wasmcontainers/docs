@@ -5,7 +5,7 @@ There is no server: the engine runs in the page (the browser executor,
 &lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.12.4&lt;/strong&gt;
 (see &lt;a href="#what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;/a&gt;; v0.12.1 to v0.12.4 are
 dependency updates, and a bound on the audio voices buffer in v0.12.2); the
-sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1.&lt;/p&gt;
+sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1, except where a later version is named.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0120"&gt;&lt;/span&gt;
 &lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.12.4.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;Quake plays sound, and the Sound panel&amp;rsquo;s mute covers it&lt;span class="hx:absolute hx:-mt-20" id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;&lt;/span&gt;
@@ -43,8 +43,7 @@ reported to a guest as a terminal, and a guest&amp;rsquo;s exit codes 0 to 255 a
 (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/commands/"&gt;Commands&lt;/a&gt;).&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;code&gt;[checked]&lt;/code&gt; or &lt;code&gt;[mirrored]&lt;/code&gt;&lt;/strong&gt; next to each image in &lt;code&gt;wctr images&lt;/code&gt; and in
 completion, read from &lt;code&gt;catalog.json&lt;/code&gt;: &lt;code&gt;[checked]&lt;/code&gt; when the build ran the image
-under the engine and under wasmtime and nothing differed. The live catalogue has
-52 images, 43 of them pkgx bottles, 41 of those checked against wasmtime 50.0.1.&lt;/li&gt;
+under the engine and under wasmtime and nothing differed.&lt;/li&gt;
 &lt;li&gt;A stale &lt;code&gt;yq&lt;/code&gt; expectation is removed (it now matches wasmtime byte for byte);
 &lt;code&gt;gnostic&lt;/code&gt; stays a named difference.&lt;/li&gt;
 &lt;/ul&gt;
@@ -265,8 +264,8 @@ kept per tab (in &lt;code&gt;sessionStorage&lt;/code&gt;). From a keypress to th
 engine: pure Go, usable by anyone who embeds the engine&amp;rsquo;s CLI. Since engine
 v0.31.0, &lt;code&gt;cli/lineedit&lt;/code&gt; is a thin adapter over &lt;code&gt;lineedit&lt;/code&gt;, a module of its own
 (&lt;code&gt;github.com/go-wasmcontainers/engine/lineedit&lt;/code&gt;, tag &lt;code&gt;lineedit/v0.1.0&lt;/code&gt;, standard
-library only) that the guest shell uses too. The playground (v0.7.0) is built on
-engine v0.30.1.&lt;/p&gt;
+library only) that the guest shell uses too. The playground (v0.12.4) is built on
+engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-you-can-type"&gt;What you can type&lt;span class="hx:absolute hx:-mt-20" id="what-you-can-type"&gt;&lt;/span&gt;
 &lt;a href="#what-you-can-type" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctr pull&lt;/code&gt;, &lt;code&gt;run&lt;/code&gt;, &lt;code&gt;ps&lt;/code&gt;, &lt;code&gt;logs&lt;/code&gt;, &lt;code&gt;rm&lt;/code&gt;, &lt;code&gt;rmi&lt;/code&gt;, &lt;code&gt;images&lt;/code&gt;, &lt;code&gt;inspect&lt;/code&gt; and &lt;code&gt;kill&lt;/code&gt;,
 &lt;code&gt;start&lt;/code&gt;, &lt;code&gt;stop&lt;/code&gt;, &lt;code&gt;restart&lt;/code&gt;, &lt;code&gt;diff&lt;/code&gt;, &lt;code&gt;stats&lt;/code&gt;, &lt;code&gt;events&lt;/code&gt;, &lt;code&gt;volume&lt;/code&gt;, &lt;code&gt;network&lt;/code&gt; and
@@ -324,7 +323,7 @@ data-copied-label="Copied!"
 &lt;td&gt;generates text with SmolLM2-135M on the page&amp;rsquo;s WebGPU; weights (92 MB) downloaded once with &lt;code&gt;--model&lt;/code&gt;, see above&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;every &lt;a href="https://github.com/go-pkgx" target="_blank" rel="noopener"&gt;pkgx&lt;/a&gt; &lt;code&gt;wasip1/wasm&lt;/code&gt; bottle: 43 images from 41 bottles today (&lt;code&gt;yq&lt;/code&gt;, &lt;code&gt;gojq&lt;/code&gt;, &lt;code&gt;jj&lt;/code&gt;, &lt;code&gt;shfmt&lt;/code&gt;, &lt;code&gt;actionlint&lt;/code&gt;, &lt;code&gt;age&lt;/code&gt;, &lt;code&gt;lua&lt;/code&gt;, &lt;code&gt;luac&lt;/code&gt;, &lt;code&gt;sqlite3&lt;/code&gt;, &lt;code&gt;zstd&lt;/code&gt;, &lt;code&gt;simdjson-minify&lt;/code&gt; and more; &lt;code&gt;wctr images&lt;/code&gt; lists them all)&lt;/td&gt;
+&lt;td&gt;every &lt;a href="https://github.com/go-pkgx" target="_blank" rel="noopener"&gt;pkgx&lt;/a&gt; &lt;code&gt;wasip1/wasm&lt;/code&gt; bottle (&lt;code&gt;yq&lt;/code&gt;, &lt;code&gt;gojq&lt;/code&gt;, &lt;code&gt;jj&lt;/code&gt;, &lt;code&gt;shfmt&lt;/code&gt;, &lt;code&gt;actionlint&lt;/code&gt;, &lt;code&gt;age&lt;/code&gt;, &lt;code&gt;lua&lt;/code&gt;, &lt;code&gt;luac&lt;/code&gt;, &lt;code&gt;sqlite3&lt;/code&gt;, &lt;code&gt;zstd&lt;/code&gt;, &lt;code&gt;simdjson-minify&lt;/code&gt; and more; &lt;code&gt;wctr images&lt;/code&gt; lists them all)&lt;/td&gt;
 &lt;td&gt;derived from pkgx&amp;rsquo;s signed catalogue at build time, see below&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
@@ -357,11 +356,10 @@ path, a &lt;code&gt;..&lt;/code&gt; or a link leaving the root, is refused and l
 &lt;li&gt;&lt;strong&gt;Checked&lt;/strong&gt;: each &lt;code&gt;catalog.json&lt;/code&gt; entry has &lt;code&gt;checked&lt;/code&gt;: &lt;code&gt;true&lt;/code&gt; when the build ran
 the image under the engine and under wasmtime (probes with real input for
 &lt;code&gt;yq&lt;/code&gt;, &lt;code&gt;gojq&lt;/code&gt;, &lt;code&gt;jj&lt;/code&gt;, &lt;code&gt;tomljson&lt;/code&gt; and others) and nothing failed or differed
-(41 of 43 pkgx images on 2026-11-01, against wasmtime 50.0.1), &lt;code&gt;false&lt;/code&gt; when it is
+(against wasmtime), &lt;code&gt;false&lt;/code&gt; when it is
 only mirrored.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Site size&lt;/strong&gt;: GitHub Pages refuses a site over 1 GB. With 43 images the mirror
-is 112 MB (about 2.6 MB per image, each image stored separately) and the whole
-site 167 MB. The build stops if the layers exceed 700 MiB; the plan beyond that
+&lt;li&gt;&lt;strong&gt;Site size&lt;/strong&gt;: GitHub Pages refuses a site over 1 GB. The mirror
+costs about 2.6 MB per image, each image stored separately. The build stops if the layers exceed 700 MiB; the plan beyond that
 is to drop the largest, then to shard across a second Pages site.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Page cost&lt;/strong&gt;: one &lt;code&gt;catalog.json&lt;/code&gt; of about 330 bytes per image, read once;
 an image&amp;rsquo;s blobs are fetched only when a command uses it.&lt;/li&gt;
@@ -467,7 +465,7 @@ Surfaces view, dashboard v0.12.0) has a sound line with &lt;em&gt;Vol -&lt;/em&g
 10) and &lt;em&gt;Mute&lt;/em&gt; for the sound of its container, and a &lt;em&gt;Sound&lt;/em&gt; strip at the bottom
 left of the page has the page-wide &lt;em&gt;mute all&lt;/em&gt;. They are gain nodes between the
 worklet and the speakers, so a container cannot undo them. Since playground
-v0.11.0 the &lt;strong&gt;Topology&lt;/strong&gt; tab (Alt+5, dashboard v0.15.0) has a speaker toggle on
+v0.11.0 the &lt;strong&gt;Topology&lt;/strong&gt; tab (Alt+5, dashboard v0.14.0) has a speaker toggle on
 each container that has a sound stream, with its level, plus &lt;em&gt;Mute project&lt;/em&gt; and
 &lt;em&gt;Mute all&lt;/em&gt;, so a container with no surface has a control too; the &lt;em&gt;Sound&lt;/em&gt; strip
 keeps &lt;em&gt;mute all&lt;/em&gt; and &lt;em&gt;unlock audio&lt;/em&gt;. The end-to-end test clicks the

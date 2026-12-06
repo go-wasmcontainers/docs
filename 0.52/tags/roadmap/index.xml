@@ -190,7 +190,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Internal networks&lt;/strong&gt;: &lt;code&gt;internal: true&lt;/code&gt; accepted, an egress driver on one refused, the guard fails closed; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/networking/"&gt;Networking&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;engine v0.51.0, v0.51.1&lt;/td&gt;
+&lt;td&gt;engine v0.51.0 (internal networks), v0.51.1 (per-network egress notice)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Relay egress state&lt;/strong&gt; (&lt;code&gt;NetworkEgress&lt;/code&gt;) in &lt;code&gt;wctr network inspect&lt;/code&gt;, on relay v0.4.0&lt;/td&gt;
@@ -209,7 +209,7 @@
 &lt;td&gt;shell v0.4.0&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;Playground v0.7.0&lt;/strong&gt;, on engine v0.30.1: &lt;code&gt;wctr images&lt;/code&gt; and completion show &lt;code&gt;[checked]&lt;/code&gt; or &lt;code&gt;[mirrored]&lt;/code&gt;; the live catalogue has 52 images, 43 pkgx bottles, 41 of them checked against wasmtime 50.0.1&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;Playground v0.7.0&lt;/strong&gt;, on engine v0.30.1: &lt;code&gt;wctr images&lt;/code&gt; and completion show &lt;code&gt;[checked]&lt;/code&gt; or &lt;code&gt;[mirrored]&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;playground v0.7.0, live&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
