@@ -1,16 +1,18 @@
 ---
 title: "Dashboard"
 weight: 6
-description: "A graphical dashboard for the engine, built with go-widgets, running in the browser. Dashboard v0.8.0, with surface input, Open shell and a Surfaces view for GPU frames."
+description: "A graphical dashboard for the engine, built with go-widgets, running in the browser. Dashboard v0.15.2, with the Topology tab, surface input, Open shell and a Surfaces view for GPU frames."
 tags: [dashboard]
 ---
 
 **A graphical dashboard for the engine — containers, images, volumes, networks
 and a `wctr` terminal — built with [go-widgets](https://github.com/go-widgets),
 running in the browser on the same engine and API as `wctr`. Every action
-shows the `wctr` command it stands for.** This is dashboard v0.8.0.
+shows the `wctr` command it stands for.** The latest release is dashboard
+v0.15.2. The Topology tab below is from v0.14.0; the other sections were written
+for v0.8.0.
 
-## The Topology tab (dashboard v0.15.0)
+## The Topology tab (dashboard v0.14.0)
 
 **Topology** (Alt+5) draws the containers, networks and published ports of the
 engine as a graph you can zoom (Zoom out, Zoom in, Fit):
@@ -66,7 +68,7 @@ On a page that offers `window.__wctrCompose` (the playground), the tab also has
   `webgpu.SurfaceInput`. A press on a pane's frame gives it the focus (drawn in the
   accent colour); only the focused pane sends keys, and it takes every key except
   F6, which leaves it. Pointer moves are coalesced to one per surface per frame. A
-  closed surface takes no input. The playground uses dashboard v0.8.0 since playground v0.6.0.
+  closed surface takes no input. The playground used dashboard v0.8.0 from playground v0.6.0; it now uses v0.15.2.
 - **Open shell** (v0.7.0): an "Open shell" toolbar action and a Shell tab in a
   container's detail, the equivalent of `wctr exec -it CONTAINER sh`. It starts a
   TTY exec of `/bin/sh` at the terminal's size, sends the keys as raw bytes,

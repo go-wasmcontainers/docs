@@ -1,7 +1,7 @@
 ---
 title: "Shell"
 weight: 27
-description: "A POSIX shell for WASI containers, built on mvdan.cc/sh and a WASIX subset. Shell v0.4.0, a public base image; the engine runs it from v0.17.0."
+description: "A POSIX shell for WASI containers, built on mvdan.cc/sh and a WASIX subset. Shell v0.5.1, a public base image; the engine runs it from v0.17.0."
 tags: [shell]
 ---
 
@@ -19,7 +19,9 @@ of [WASIX](https://wasix.org/), in WASIX's own import module (`wasix_32v1`):
 serves that subset from v0.17.0** (`wctrd --wasi engine`, the default): see
 [Architecture]({{< relref "architecture" >}}).
 
-**Status: shell v0.5.0 is released.** v0.5.0 adds **Tab completion** (see below). The
+**Status: shell v0.5.1 is released.** v0.5.1 only updates dependencies (engine
+v0.38.0) and CI; its image is `ghcr.io/go-wasmcontainers/shell:0.5.1` (also tagged
+`latest`; the figures below were not re-read on it). v0.5.0 adds **Tab completion** (see below). The
 image `ghcr.io/go-wasmcontainers/shell:0.5.0` is published (manifest digest
 `sha256:d122bdb78a44bc761148b1d77878bf23093995f57f425210f4d01e895df433ed`, one layer,
 read back with the shell's published-image test); the description of the image below
@@ -33,7 +35,7 @@ editor on a terminal**
 (`github.com/go-wasmcontainers/shell/wasix`, tag `wasix/v0.1.0`) with
 **`wasix/exec`**, which mirrors `os/exec` for WASI containers. `sh` runs on the engine, where pipelines
 through the coreutils work. **The current base image is
-`ghcr.io/go-wasmcontainers/shell:0.5.0`** (also tagged `latest`; the numbers below are those of `:0.3.0`), built by the
+`ghcr.io/go-wasmcontainers/shell:0.5.1`** (also tagged `latest`; `:0.5.0` stays published; the numbers below are those of `:0.3.0`), built by the
 release workflow of shell v0.3.0 and pushed with manifest digest
 `sha256:bc3b16b7ef328e8e7a2f30e93f2e14456b7119c7d674d156914038ee38c5c5ec`
 (`wasip1/wasm`, one layer of 59 entries): `sh` with the line editor,
@@ -51,7 +53,7 @@ the one some examples elsewhere in these pages use. **The images are public**;
 pull the current one with:
 
 ```console
-$ wctr pull ghcr.io/go-wasmcontainers/shell:0.5.0
+$ wctr pull ghcr.io/go-wasmcontainers/shell:0.5.1
 ```
 
 - **`wasix`**: `//go:wasmimport` bindings for the subset, with a Go API; a
