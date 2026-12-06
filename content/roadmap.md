@@ -54,12 +54,12 @@ tags: [roadmap]
 | **Sound**: the `wctr_audio_out` host module and `run --audio`; voice mixer imports in v0.49.0; see [Sound]({{< relref "audio" >}}) | engine v0.40.0, v0.49.0 |
 | **Traps name their cause** on the container's stderr | engine v0.40.1 |
 | **Browser executor timing**: a guest's clock sleep no longer waits for the engine's thread; slow host calls split into wait, execution and return trip; busy-log labels; GPU host modules in a dedicated worker; the audio feed on the guest's thread | engine v0.40.2 to v0.50.0 |
-| **Internal networks**: `internal: true` accepted, an egress driver on one refused, the guard fails closed; see [Networking]({{< relref "networking" >}}) | engine v0.51.0, v0.51.1 |
+| **Internal networks**: `internal: true` accepted, an egress driver on one refused, the guard fails closed; see [Networking]({{< relref "networking" >}}) | engine v0.51.0 (internal networks), v0.51.1 (per-network egress notice) |
 | **Relay egress state** (`NetworkEgress`) in `wctr network inspect`, on relay v0.4.0 | engine v0.52.0 |
 | **Shell v0.5.0**: Tab completion in `sh`; **v0.5.1**: dependency and CI updates | shell v0.5.0, v0.5.1 |
 | **Playground v0.12.4**, **dashboard v0.15.2**: Topology tab, per-container volume and mute, Quake with sound | playground v0.11.0 to v0.12.4 (Topology tab from v0.11.0), dashboard v0.14.0 to v0.15.2 |
 | **Shell v0.4.0**: `sh` uses the shared `lineedit` (replacing its own editor): reverse search (^R), wide characters counted, long lines wrap; the core's completion hook is not wired into `sh` yet; `sh.wasm` grows by 79,097 bytes (+1.16 %) | shell v0.4.0 |
-| **Playground v0.7.0**, on engine v0.30.1: `wctr images` and completion show `[checked]` or `[mirrored]`; the live catalogue has 52 images, 43 pkgx bottles, 41 of them checked against wasmtime 50.0.1 | playground v0.7.0, live |
+| **Playground v0.7.0**, on engine v0.30.1: `wctr images` and completion show `[checked]` or `[mirrored]` | playground v0.7.0, live |
 | **A line editor on a terminal** (arrow keys, history, ^C, ^D) in `sh`; the public image `ghcr.io/go-wasmcontainers/shell:0.2.0` (digest `sha256:32bb0127…505a7`, coreutils v0.4.0) | shell v0.2.0 |
 | **`wasix/exec`**, `os/exec` for WASI containers, in `wasix`, a module of its own | shell v0.2.0, `wasix/v0.1.0` |
 | **Coreutils**: `grep` flags, `tee` streaming, `ls FILE`, `find`, `sort`, `head`/`tail`, `date`, `tr`, `printf` in full; `hostname`, `uname`, `id`, `whoami`, `clear`, `which` | coreutils v0.5.0 |

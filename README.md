@@ -12,8 +12,8 @@ fork of the [Hextra](https://github.com/imfing/hextra) theme, pinned at its
 [go-slides documentation](https://github.com/go-slides/docs), with
 go-wasmcontainers' branding. It documents
 [`go-wasmcontainers/engine`](https://github.com/go-wasmcontainers/engine),
-which has no release yet: the pages describe the `main` branch, and mark
-everything not written as **planned**.
+whose current release is **v0.52.0**: the pages describe the released engine,
+and mark everything not written as **planned**.
 
 ## Versions
 
