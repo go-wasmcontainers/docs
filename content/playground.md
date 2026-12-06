@@ -59,9 +59,7 @@ A speaker toggle on each container in the Topology tab, **Mute project** and
   (see [Commands]({{< relref "commands" >}})).
 - **`[checked]` or `[mirrored]`** next to each image in `wctr images` and in
   completion, read from `catalog.json`: `[checked]` when the build ran the image
-  under the engine and under wasmtime and nothing differed. The live catalogue has
-  52 images, 43 of them pkgx bottles, 41 of those checked against wasmtime 50.0.1.
-- A stale `yq` expectation is removed (it now matches wasmtime byte for byte);
+  under the engine and under wasmtime and nothing differed.- A stale `yq` expectation is removed (it now matches wasmtime byte for byte);
   `gnostic` stays a named difference.
 
 ## What was new in v0.6.0
@@ -247,8 +245,8 @@ The line editor and its completion are the package `cli/lineedit` of the
 engine: pure Go, usable by anyone who embeds the engine's CLI. Since engine
 v0.31.0, `cli/lineedit` is a thin adapter over `lineedit`, a module of its own
 (`github.com/go-wasmcontainers/engine/lineedit`, tag `lineedit/v0.1.0`, standard
-library only) that the guest shell uses too. The playground (v0.7.0) is built on
-engine v0.30.1.
+library only) that the guest shell uses too. The playground (v0.12.4) is built on
+engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
 
 ## What you can type
 
@@ -306,7 +304,7 @@ holds, each entry with its project, version and layer size.
 - **Checked**: each `catalog.json` entry has `checked`: `true` when the build ran
   the image under the engine and under wasmtime (probes with real input for
   `yq`, `gojq`, `jj`, `tomljson` and others) and nothing failed or differed
-  (41 of 43 pkgx images on 2026-11-01, against wasmtime 50.0.1), `false` when it is
+  (against wasmtime), `false` when it is
   only mirrored.
 - **Site size**: GitHub Pages refuses a site over 1 GB. With 43 images the mirror
   is 112 MB (about 2.6 MB per image, each image stored separately) and the whole
