@@ -1,14 +1,16 @@
 ---
 title: "Dashboard"
 weight: 6
-description: "A graphical dashboard for the engine, built with go-widgets, running in the browser. Dashboard v0.8.0, with surface input, Open shell and a Surfaces view for GPU frames."
+description: "A graphical dashboard for the engine, built with go-widgets, running in the browser. Dashboard v0.15.2, with the Topology tab, surface input, Open shell and a Surfaces view for GPU frames."
 tags: [dashboard]
 ---
 
 **A graphical dashboard for the engine — containers, images, volumes, networks
 and a `wctr` terminal — built with [go-widgets](https://github.com/go-widgets),
 running in the browser on the same engine and API as `wctr`. Every action
-shows the `wctr` command it stands for.** This is dashboard v0.8.0.
+shows the `wctr` command it stands for.** The latest release is dashboard
+v0.15.2. The Topology tab below is from v0.15.0; the other sections were written
+for v0.8.0.
 
 ## The Topology tab (dashboard v0.15.0)
 

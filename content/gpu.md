@@ -1,7 +1,7 @@
 ---
 title: "GPU"
 weight: 28
-description: "wasi-nn on the CPU and on WebGPU, wasi:webgpu compute and rendering to surfaces, for WASI containers. gpu v0.9.0, with surface input, the batched command stream, loud WGSL errors, and a language model in a container."
+description: "wasi-nn on the CPU and on WebGPU, wasi:webgpu compute and rendering to surfaces, for WASI containers. gpu v0.26.0 (pages written through v0.14.0), with surface input, the batched command stream, loud WGSL errors, and a language model in a container."
 tags: [gpu]
 ---
 
@@ -11,7 +11,7 @@ rendering, on WebGPU in the browser and on the CPU natively. Pure Go. The design
 and its references are in
 [docs/DESIGN.md](https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md).
 
-**Status (v0.7.0): inference, compute, rendering, surface input and the batched command stream exist.**
+**Status (the latest release is gpu v0.26.0; the table and sections below are written through v0.14.0): inference, compute, rendering, surface input and the batched command stream exist.**
 
 | Part | State |
 |---|---|

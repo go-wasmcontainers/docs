@@ -48,6 +48,16 @@ tags: [roadmap]
 | **`cmd/wctr` v0.3.0**: requires engine v0.30.0, so the installed `wctr` has `run -i/-t`, `attach` and `start -ai` | `cmd/wctr` v0.3.0 |
 | **Engine v0.30.1**: piped standard input, output and error are no longer reported to a guest as a terminal (file type `unknown`, as in wasmtime); a guest's exit codes 0 to 255 are kept and only values outside become 1 | engine v0.30.1 |
 | **`lineedit`, one line editor for `wctr` and the guest shell**: a nested module, `github.com/go-wasmcontainers/engine/lineedit` (`lineedit/v0.1.0`), whose only dependency is the standard library; wide and combining characters have their display widths; CSI sequences such as `ESC[?25h` are no longer inserted as text; `cli/lineedit` becomes an adapter over it | engine v0.31.0 |
+| **`run --gpu-memory`**: the GPU memory quota of a container's batched contexts | engine v0.32.0, `cmd/wctr` v0.4.0 |
+| **Model mount** (`run --model`, registry, OPFS source, list and remove) and **host-module events** (`gpu-sanction`) shown by `events` and `inspect`; the pinned model `qwen2.5-0.5b-instruct-q4_0`; a model mount is not a volume | engine v0.33.0 to v0.38.0 (the flag works from v0.37.0) |
+| **`lineedit` moves to go-widgets/lineedit**; the nested module becomes a shim | engine v0.39.0, `lineedit/v0.2.0` |
+| **Sound**: the `wctr_audio_out` host module and `run --audio`; voice mixer imports in v0.49.0; see [Sound]({{< relref "audio" >}}) | engine v0.40.0, v0.49.0 |
+| **Traps name their cause** on the container's stderr | engine v0.40.1 |
+| **Browser executor timing**: a guest's clock sleep no longer waits for the engine's thread; slow host calls split into wait, execution and return trip; busy-log labels; GPU host modules in a dedicated worker; the audio feed on the guest's thread | engine v0.40.2 to v0.50.0 |
+| **Internal networks**: `internal: true` accepted, an egress driver on one refused, the guard fails closed; see [Networking]({{< relref "networking" >}}) | engine v0.51.0, v0.51.1 |
+| **Relay egress state** (`NetworkEgress`) in `wctr network inspect`, on relay v0.4.0 | engine v0.52.0 |
+| **Shell v0.5.0**: Tab completion in `sh`; **v0.5.1**: dependency and CI updates | shell v0.5.0, v0.5.1 |
+| **Playground v0.12.4**, **dashboard v0.15.2**: Topology tab, per-container volume and mute, Quake with sound | playground v0.12.0 to v0.12.4, dashboard v0.15.0 to v0.15.2 |
 | **Shell v0.4.0**: `sh` uses the shared `lineedit` (replacing its own editor): reverse search (^R), wide characters counted, long lines wrap; the core's completion hook is not wired into `sh` yet; `sh.wasm` grows by 79,097 bytes (+1.16 %) | shell v0.4.0 |
 | **Playground v0.7.0**, on engine v0.30.1: `wctr images` and completion show `[checked]` or `[mirrored]`; the live catalogue has 52 images, 43 pkgx bottles, 41 of them checked against wasmtime 50.0.1 | playground v0.7.0, live |
 | **A line editor on a terminal** (arrow keys, history, ^C, ^D) in `sh`; the public image `ghcr.io/go-wasmcontainers/shell:0.2.0` (digest `sha256:32bb0127…505a7`, coreutils v0.4.0) | shell v0.2.0 |

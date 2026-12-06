@@ -1,16 +1,17 @@
 ---
 title: "Playground"
 weight: 5
-description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.6.0: a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
+description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.12.4: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
 tags: [playground]
 ---
 
 **<https://go-wasmcontainers.github.io/playground/>** is a dashboard of WASI
 containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.0**
-(see [What is new in v0.12.0](#what-is-new-in-v0120)); the sections below the
-v0.7.0 notes were written for v0.7.0, on engine v0.30.1.
+`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.4**
+(see [What is new in v0.12.0](#what-is-new-in-v0120); v0.12.1 to v0.12.4 are
+dependency updates, and a bound on the audio voices buffer in v0.12.2); the
+sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1.
 
 ## What is new in v0.12.0
 
