@@ -4,7 +4,7 @@ for GPU access from WASI containers: wasi-nn inference, wasi:webgpu compute and
 rendering, on WebGPU in the browser and on the CPU natively. Pure Go. The design
 and its references are in
 &lt;a href="https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md" target="_blank" rel="noopener"&gt;docs/DESIGN.md&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Status (the latest release is gpu v0.26.0; the table and sections below are written through v0.14.0): inference, compute, rendering, surface input and the batched command stream exist.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Status (gpu v0.26.0): inference, compute, rendering, surface input, the batched command stream, and a submit and a frame the guest can start without waiting for them exist.&lt;/strong&gt;&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -35,7 +35,19 @@ and its references are in
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;surface input: &lt;code&gt;on-pointer-up/down/move&lt;/code&gt; and &lt;code&gt;on-key-up/down&lt;/code&gt; streams for the guest, &lt;code&gt;webgpu.SurfaceInput&lt;/code&gt; for the page&lt;/td&gt;
-&lt;td&gt;done (v0.6.0); the dashboard forwards pane events since its v0.8.0&lt;/td&gt;
+&lt;td&gt;done (v0.6.0); the dashboard forwards pane events since its v0.8.0; mouse buttons, relative motion and pointer lock since v0.14.0&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;submit_begin&lt;/code&gt;, &lt;code&gt;submit_ready&lt;/code&gt;, &lt;code&gt;submit_end&lt;/code&gt; in &lt;code&gt;wasi_webgpu_batch&lt;/code&gt;: a submit that does not block the guest, so it can work while the GPU frame runs&lt;/td&gt;
+&lt;td&gt;done (v0.17.0), see &lt;a href="#a-submit-that-does-not-block"&gt;A submit that does not block&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;context.ready-to-present&lt;/code&gt;, and &lt;code&gt;context.submit-present-begin&lt;/code&gt; / &lt;code&gt;submit-present-end&lt;/code&gt;: a frame the guest does not wait for (extensions, not in wasi-gfx)&lt;/td&gt;
+&lt;td&gt;done (v0.15.0 and v0.26.0), see &lt;a href="#rendering-surfaces"&gt;Rendering: surfaces&lt;/a&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;where a frame&amp;rsquo;s time went: slowest host call, slow submits, creations, present phases, the watchdog line&lt;/td&gt;
+&lt;td&gt;done (v0.16.0 to v0.25.0), see &lt;a href="#where-a-frames-time-went"&gt;Where a frame&amp;rsquo;s time went&lt;/a&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;gpubatch&lt;/code&gt; and &lt;code&gt;wasigpu/batchsink&lt;/code&gt;: the batched command stream (&lt;code&gt;wasi_webgpu_batch&lt;/code&gt;), one host call per submit, with read-back; &lt;code&gt;examples/batchcompute&lt;/code&gt;&lt;/td&gt;
@@ -115,6 +127,32 @@ smaller &lt;code&gt;--gpu-memory&lt;/code&gt;, and a software adapter. Measured 
 Apple M4 Max at a load below 8 (medians of 30 interleaved rounds): a read-back
 submit takes 315 to 375 µs at 4 KiB and 895 to 1 105 µs at 1 MiB, against 124
 and 155 µs host-only.&lt;/p&gt;
+&lt;h3 data-hextra-search-id="a-submit-that-does-not-block"&gt;A submit that does not block&lt;span class="hx:absolute hx:-mt-20" id="a-submit-that-does-not-block"&gt;&lt;/span&gt;
+&lt;a href="#a-submit-that-does-not-block" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;submit&lt;/code&gt; waits for the GPU frame. A guest with work of its own to do meanwhile
+(Quake mixes its sound while the world draws) uses three more imports of
+&lt;code&gt;wasi_webgpu_batch&lt;/code&gt; (v0.17.0):&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;submit_begin(ctx, frame, frame_len, read, read_len)&lt;/code&gt; starts a frame and
+returns;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;submit_ready(ctx, out)&lt;/code&gt; stores 1 (over) or 0 (still running) at &lt;code&gt;out&lt;/code&gt; and
+never waits;&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;submit_end(ctx)&lt;/code&gt; waits for the frame and returns what &lt;code&gt;submit&lt;/code&gt; would have,
+with the read window filled.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;One frame may be begun at a time per context; a second begin answers invalid argument.
+In the Go guest, &lt;code&gt;batchsink.Sink.SetIdle(f)&lt;/code&gt; makes every submit use them and
+call &lt;code&gt;f&lt;/code&gt; between polls, every &lt;code&gt;IdleSlice&lt;/code&gt; (2 ms). A guest built with these
+imports needs a host that has them. The sink has a
+mutex, because go-gfx/webgpu sends &lt;code&gt;Destroy&lt;/code&gt; from a garbage
+collector cleanup goroutine.&lt;/p&gt;
+&lt;p&gt;Two smaller changes cut copies and allocations per host call. The Canonical ABI
+code builds the cases of an enum, option or result type once per type (an enum
+such as &lt;code&gt;gpu-texture-format&lt;/code&gt; has 101 labels and used to cost a 2.4 KiB slice per
+call), and &lt;code&gt;cabi&lt;/code&gt; keeps released argument blocks and reuses them (at most 8
+blocks and 8 MiB; result blocks are never reused, because lifted values alias
+them), which the source puts at 250 KiB of 331 KiB per frame of the quake image
+(go-wasmcontainers/playground#56). Since v0.20.0 a &lt;code&gt;list&amp;lt;u8&amp;gt;&lt;/code&gt; is lifted without
+a second copy from a memory that already copied it.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="gpu-time-scheduling-budget-sanction-quota"&gt;GPU time: scheduling, budget, sanction, quota&lt;span class="hx:absolute hx:-mt-20" id="gpu-time-scheduling-budget-sanction-quota"&gt;&lt;/span&gt;
 &lt;a href="#gpu-time-scheduling-budget-sanction-quota" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;WebGPU has no way to cancel or preempt work already submitted (the spec&amp;rsquo;s
 &lt;code&gt;GPUDevice.destroy()&lt;/code&gt; loses the device and fails outstanding asynchronous
@@ -187,6 +225,29 @@ events reach the guest as &lt;code&gt;wasi-gfx:surface&lt;/code&gt; streams, whi
 core modules per the Canonical ABI. The page&amp;rsquo;s events are untrusted and bounded:
 finite coordinates up to 2^16, key text of at most 64 bytes of valid UTF-8, 256
 queued events per stream and 64 streams per surface.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Frames the guest does not wait for.&lt;/strong&gt; &lt;code&gt;context.present&lt;/code&gt; and &lt;code&gt;queue.submit&lt;/code&gt; are
+one blocking round trip each, and a browser may hold the host&amp;rsquo;s thread in them
+for tens or hundreds of milliseconds (40 to 271 ms measured on CI, against a
+0.1 s sound queue, per
+&lt;a href="https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md" target="_blank" rel="noopener"&gt;docs/DESIGN.md&lt;/a&gt;).
+Two extensions of &lt;code&gt;wasi-gfx:surface-webgpu&lt;/code&gt;, not in upstream wasi-gfx, let a
+guest keep working:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;context.ready-to-present&lt;/code&gt; (v0.15.0; &lt;code&gt;wasigpu.Surface.ReadyToPresent&lt;/code&gt;) is true
+when &lt;code&gt;present&lt;/code&gt; would not wait: fewer than two frames are unacknowledged, and
+always for a surface nobody watches. A guest polls it in slices instead of
+blocking inside &lt;code&gt;present&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;context.submit-present-begin(queue, command-buffers, done)&lt;/code&gt; and
+&lt;code&gt;submit-present-end&lt;/code&gt; (v0.26.0; &lt;code&gt;wasigpu.Surface.BeginFrame&lt;/code&gt;). Begin returns at
+once; the host runs the submit and the present on its own goroutine and stores
+1 at the guest address &lt;code&gt;done&lt;/code&gt; (an aligned &lt;code&gt;u32&lt;/code&gt; the guest zeroed) when both are
+over, error or not. The guest reads that word in its own memory
+(&lt;code&gt;PendingFrame.Ready&lt;/code&gt;, an atomic load), so the poll is not a host call that
+would queue behind the browser&amp;rsquo;s held thread. End waits, at once when the
+frame is over, and traps if the frame failed. One frame may be begun at a
+time per process, and no other call that uses the device may come between begin and end.
+A &lt;code&gt;done&lt;/code&gt; that is unaligned or outside memory traps at the begin.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;p&gt;&lt;code&gt;examples/triangle&lt;/code&gt; draws a spinning triangle. On an Apple Metal adapter, the end to
 end test checks 60 frames in order, the clear colour, the triangle, frames that
 change, and a rate within the pacing (one run: 51 frames per second).&lt;/p&gt;
@@ -200,8 +261,8 @@ pixel checks are strict. &lt;code&gt;go run ./internal/cmd/gpuprobe --canvas&lt;
 canvas frame from the GPU to the page, to check a browser.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="quake"&gt;Quake&lt;span class="hx:absolute hx:-mt-20" id="quake"&gt;&lt;/span&gt;
 &lt;a href="#quake" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The &lt;code&gt;quake&lt;/code&gt; image of the &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/playground/"&gt;playground&lt;/a&gt; runs the
-&lt;a href="https://github.com/go-quake1/engine" target="_blank" rel="noopener"&gt;go-quake1/engine&lt;/a&gt; guest (&lt;code&gt;cmd/quake-wctr&lt;/code&gt;,
-engine v0.19.1) on a surface with &lt;code&gt;--gpu&lt;/code&gt;:&lt;/p&gt;
+&lt;a href="https://github.com/go-quake1/engine" target="_blank" rel="noopener"&gt;go-quake1/engine&lt;/a&gt; guest (&lt;code&gt;cmd/quake-wctr&lt;/code&gt;;
+the playground image tracks its releases) on a surface with &lt;code&gt;--gpu&lt;/code&gt;:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr run --rm --gpu -m 512m quake &lt;span class="c1"&gt;# the main menu&lt;/span&gt;
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr run --rm --gpu -m 512m quake --map e1m1 &lt;span class="c1"&gt;# skip the menu, start on e1m1&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
@@ -216,11 +277,15 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;It draws every frame with the engine&amp;rsquo;s software renderer and presents it on a
-&lt;code&gt;wasi-gfx:surface&lt;/code&gt;. The 8-bit frame and its palette go to the GPU as storage
-buffers, and a loop-free WGSL shader looks up the colours. Keys, the mouse
-buttons and relative mouse motion come from the surface&amp;rsquo;s input streams. There
-is no audio yet. &lt;strong&gt;The default is the main menu&lt;/strong&gt;: Single Player, New Game and
+&lt;p&gt;It presents every frame on a &lt;code&gt;wasi-gfx:surface&lt;/code&gt;. The playground&amp;rsquo;s v0.10.1
+notes record the world drawn on the GPU by default (engine v0.22.0, with GPU
+entities on by default since engine v0.29.0); a frame drawn by the software
+renderer reaches the GPU as the 8-bit frame and its palette in storage buffers,
+where a loop-free WGSL shader looks up the colours. Keys, the mouse
+buttons and relative mouse motion come from the surface&amp;rsquo;s input streams. A
+container run with &lt;code&gt;--audio&lt;/code&gt; plays its sound in the page (playground v0.10.0).
+The game uses the asynchronous submit and the frame the guest does not wait for,
+described above, to keep its sound mix filled while a frame draws. &lt;strong&gt;The default is the main menu&lt;/strong&gt;: Single Player, New Game and
 a skill start LibreQuake&amp;rsquo;s &lt;code&gt;start&lt;/code&gt; hub, whose portals change level (data from
 &lt;a href="https://github.com/go-quake1/freepak" target="_blank" rel="noopener"&gt;go-quake1/freepak&lt;/a&gt; v0.2.0); &lt;code&gt;--map NAME&lt;/code&gt;
 skips the menu. The game asks for the pointer lock: the first click on the pane
@@ -236,7 +301,7 @@ macOS runner, Apple adapter). For fixed view 4 (640x400) the frame the page rece
 has RGBA sha256 &lt;code&gt;f84421f86941b51dbb5afafd0eb2cb6a608314e3064b07100ff83c2fb2b3c8df&lt;/code&gt;,
 the figure the guest computed on the CPU; 150 frames reach the page, 140 of them
 distinct. One CI run measured 58 ms per frame on that runner, one run and not a
-benchmark. The world drawn on the GPU is not done yet.&lt;/p&gt;
+benchmark.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Firefox.&lt;/strong&gt; Quake runs in Firefox where it has WebGPU (141 on Windows, 145 on
 macOS Tahoe with Apple silicon, 147 on older macOS with Apple silicon; the window
 must be headed, since headless Firefox gets no adapter). Until go-wasmcontainers/gpu
@@ -247,6 +312,42 @@ next &lt;code&gt;getCurrentTexture&lt;/code&gt; threw &lt;code&gt;InvalidStateEr
 once, and retries. Two lanes keep it fixed: the playground&amp;rsquo;s &lt;code&gt;TestQuakeFirefox&lt;/code&gt;
 and &lt;code&gt;TestQuakeSoakFirefox&lt;/code&gt; (the real Firefox through geckodriver, on macOS in CI)
 and gpu&amp;rsquo;s &lt;code&gt;TestSurfaceFrames&lt;/code&gt;, which runs the triangle container on Firefox.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="where-a-frames-time-went"&gt;Where a frame&amp;rsquo;s time went&lt;span class="hx:absolute hx:-mt-20" id="where-a-frames-time-went"&gt;&lt;/span&gt;
+&lt;a href="#where-a-frames-time-went" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;When a frame is slow, the module says which part was. All of these are
+measurement aids and change nothing a guest sees.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Slowest host call&lt;/strong&gt; (v0.16.0, v0.18.0). &lt;code&gt;wasigpu.Slowest()&lt;/code&gt; returns the
+import name (&lt;code&gt;[method]context.present&lt;/code&gt;, say) and the duration of the longest
+host call since &lt;code&gt;ResetSlowest()&lt;/code&gt;; &lt;code&gt;batchsink.Sink.Slowest()&lt;/code&gt; does the same for
+the batch module. &lt;code&gt;Sink.Waited()&lt;/code&gt; (v0.19.0) splits a frame&amp;rsquo;s time into the wait
+for the GPU and the time of the idle function.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Slow submits&lt;/strong&gt; (&lt;code&gt;gpubatch&lt;/code&gt;, v0.21.0 to v0.24.0). A submit of 10 ms or more
+(&lt;code&gt;SlowSubmitMin&lt;/code&gt;) is reported to &lt;code&gt;SlowSubmit&lt;/code&gt; with the time it ran and waited,
+the size of its batch, its command count and, for each object it created, the
+kind (buffer, texture, shader module, render pipeline and so on), its size and
+how long it took. &lt;code&gt;Created(n)&lt;/code&gt; counts the objects every submit creates. The
+browser build keeps the list in &lt;code&gt;self.__batchSlow&lt;/code&gt; (at most 400 entries) and the
+counter in &lt;code&gt;self.__batchCreated&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Present phases&lt;/strong&gt; (&lt;code&gt;webgpu&lt;/code&gt;, v0.23.0). A &lt;code&gt;context.present&lt;/code&gt; of 10 ms or more
+(&lt;code&gt;SlowPresentMin&lt;/code&gt;) is split into three times that add up to the call: &lt;code&gt;Paced&lt;/code&gt;,
+the pacer&amp;rsquo;s sleep to the frame&amp;rsquo;s deadline; &lt;code&gt;Acked&lt;/code&gt;, the wait for the page to
+acknowledge an earlier frame; and &lt;code&gt;Handed&lt;/code&gt;, moving the frame out of the canvas
+and giving it to the page. The browser build keeps them in
+&lt;code&gt;self.__presentSlow&lt;/code&gt; (at most 600 entries).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The watchdog line&lt;/strong&gt; (v0.25.0). When a submit overruns its GPU time budget
+(see &lt;a href="#gpu-time-scheduling-budget-sanction-quota"&gt;GPU time&lt;/a&gt;), the host writes
+one line to stderr, which the browser shows as &lt;code&gt;console.error&lt;/code&gt;:
+&lt;code&gt;gpu watchdog: submit #N overran its GPU time budget (waited W of L, K later submit(s) queued behind it, at HH:MM:SS.mmmZ)&lt;/code&gt;, followed by the words saying the
+process&amp;rsquo;s devices are destroyed and the grant revoked. It lets a reader tell a
+slow GPU from a starved completion signal, as in Firefox, whose
+&lt;code&gt;onSubmittedWorkDone&lt;/code&gt; resolves on a 100 ms poll tick.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;go run ./internal/cmd/gpuprobe&lt;/code&gt; reports what adapter a browser offers (vendor,
+architecture, subgroup sizes, features and every numeric limit), for
+&lt;code&gt;--power high-performance|low-power&lt;/code&gt;, and with &lt;code&gt;--executable&lt;/code&gt; it drives a system
+browser. Every &lt;code&gt;requestAdapter&lt;/code&gt; the module makes asks for the high-performance
+adapter, because without it a PC with an integrated and a discrete GPU returns
+the integrated one.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="onnx"&gt;&lt;code&gt;onnx&lt;/code&gt;&lt;span class="hx:absolute hx:-mt-20" id="onnx"&gt;&lt;/span&gt;
 &lt;a href="#onnx" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The ONNX loader runs a model on the CPU. Operators: Add, AveragePool, Concat,
 Constant, Conv, Div, Dropout (inference), Flatten, Gemm, Identity, MatMul,
@@ -280,7 +381,7 @@ scoping is in go-gfx/webgpu v0.10.0 (&lt;code&gt;batch.ErrInvalid&lt;/code&gt;,
 &lt;code&gt;ShaderModule.CompilationMessages&lt;/code&gt;). &lt;code&gt;examples/batchcompute shaders&lt;/code&gt; runs a
 reserved word, a syntax error and a valid control in a container.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="a-language-model-in-a-container"&gt;A language model in a container&lt;span class="hx:absolute hx:-mt-20" id="a-language-model-in-a-container"&gt;&lt;/span&gt;
-&lt;a href="#a-language-model-in-a-container" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;a href="https://github.com/go-wasmcontainers/llm" target="_blank" rel="noopener"&gt;go-wasmcontainers/llm&lt;/a&gt; (v0.5.0)
+&lt;a href="#a-language-model-in-a-container" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;a href="https://github.com/go-wasmcontainers/llm" target="_blank" rel="noopener"&gt;go-wasmcontainers/llm&lt;/a&gt; (v0.5.1 in the playground image)
 runs a GGUF llama-family model, SmolLM2-135M Q4_0 first and Qwen2.5-0.5B
 Q4_0 since v0.4.0, inside a container: the
 module reads &lt;code&gt;/models/NAME.gguf&lt;/code&gt; and generates on the GPU through
