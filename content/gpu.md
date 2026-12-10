@@ -1,7 +1,7 @@
 ---
 title: "GPU"
 weight: 28
-description: "wasi-nn on the CPU and on WebGPU, wasi:webgpu compute and rendering to surfaces, for WASI containers. gpu v0.26.0 (pages written through v0.14.0), with surface input, the batched command stream, loud WGSL errors, and a language model in a container."
+description: "wasi-nn on the CPU and on WebGPU, wasi:webgpu compute and rendering to surfaces, for WASI containers. gpu v0.26.0, with surface input, the batched command stream with an asynchronous submit, a frame the guest does not wait for, loud WGSL errors, frame-time diagnostics, and a language model in a container."
 tags: [gpu]
 ---
 
@@ -11,7 +11,7 @@ rendering, on WebGPU in the browser and on the CPU natively. Pure Go. The design
 and its references are in
 [docs/DESIGN.md](https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md).
 
-**Status (the latest release is gpu v0.26.0; the table and sections below are written through v0.14.0): inference, compute, rendering, surface input and the batched command stream exist.**
+**Status (gpu v0.26.0): inference, compute, rendering, surface input, the batched command stream, and a submit and a frame the guest can start without waiting for them exist.**
 
 | Part | State |
 |---|---|
@@ -20,7 +20,10 @@ and its references are in
 | `nn/webgpu`: wasi-nn on the GPU, WGSL kernels (browser) | done (v0.3.0) |
 | wasi:webgpu compute (host and Go guest), `examples/compute` | done (v0.4.0) |
 | rendering: `wasi-gfx:surface` and `surface-webgpu`, frames to the page, `examples/triangle` | done (v0.5.0); the dashboard (v0.6.0) shows the frames in its Surfaces view |
-| surface input: `on-pointer-up/down/move` and `on-key-up/down` streams for the guest, `webgpu.SurfaceInput` for the page | done (v0.6.0); the dashboard forwards pane events since its v0.8.0 |
+| surface input: `on-pointer-up/down/move` and `on-key-up/down` streams for the guest, `webgpu.SurfaceInput` for the page | done (v0.6.0); the dashboard forwards pane events since its v0.8.0; mouse buttons, relative motion and pointer lock since v0.14.0 |
+| `submit_begin`, `submit_ready`, `submit_end` in `wasi_webgpu_batch`: a submit that does not block the guest, so it can work while the GPU frame runs | done (v0.17.0), see [A submit that does not block](#a-submit-that-does-not-block) |
+| `context.ready-to-present`, and `context.submit-present-begin` / `submit-present-end`: a frame the guest does not wait for (extensions, not in wasi-gfx) | done (v0.15.0 and v0.26.0), see [Rendering: surfaces](#rendering-surfaces) |
+| where a frame's time went: slowest host call, slow submits, creations, present phases, the watchdog line | done (v0.16.0 to v0.25.0), see [Where a frame's time went](#where-a-frames-time-went) |
 | `gpubatch` and `wasigpu/batchsink`: the batched command stream (`wasi_webgpu_batch`), one host call per submit, with read-back; `examples/batchcompute` | done (v0.7.0), see [Batched commands](#batched-commands-wasi_webgpu_batch) |
 | GPU time for the batched stream: fair scheduling, a per-submit budget with a sanction (revoked grant, `gpu-sanction` event), a compute quota | done (v0.10.0), plus a loop budget that cuts runaway shader loops (v0.11.0) and refuses what it cannot bound (v0.12.0), see [GPU time](#gpu-time-scheduling-budget-sanction-quota) |
 | `on-resize` and `on-frame` streams, vertex buffers, depth-stencil | not yet |
@@ -100,6 +103,35 @@ Apple M4 Max at a load below 8 (medians of 30 interleaved rounds): a read-back
 submit takes 315 to 375 µs at 4 KiB and 895 to 1 105 µs at 1 MiB, against 124
 and 155 µs host-only.
 
+### A submit that does not block
+
+`submit` waits for the GPU frame. A guest with work of its own to do meanwhile
+(Quake mixes its sound while the world draws) uses three more imports of
+`wasi_webgpu_batch` (v0.17.0):
+
+- `submit_begin(ctx, frame, frame_len, read, read_len)` starts a frame and
+  returns;
+- `submit_ready(ctx, out)` stores 1 (over) or 0 (still running) at `out` and
+  never waits;
+- `submit_end(ctx)` waits for the frame and returns what `submit` would have,
+  with the read window filled.
+
+One frame may be begun at a time per context; a second begin answers invalid argument.
+In the Go guest, `batchsink.Sink.SetIdle(f)` makes every submit use them and
+call `f` between polls, every `IdleSlice` (2 ms). A guest built with these
+imports needs a host that has them. The sink has a
+mutex, because go-gfx/webgpu sends `Destroy` from a garbage
+collector cleanup goroutine.
+
+Two smaller changes cut copies and allocations per host call. The Canonical ABI
+code builds the cases of an enum, option or result type once per type (an enum
+such as `gpu-texture-format` has 101 labels and used to cost a 2.4 KiB slice per
+call), and `cabi` keeps released argument blocks and reuses them (at most 8
+blocks and 8 MiB; result blocks are never reused, because lifted values alias
+them), which the source puts at 250 KiB of 331 KiB per frame of the quake image
+(go-wasmcontainers/playground#56). Since v0.20.0 a `list<u8>` is lifted without
+a second copy from a memory that already copied it.
+
 ## GPU time: scheduling, budget, sanction, quota
 
 WebGPU has no way to cancel or preempt work already submitted (the spec's
@@ -168,6 +200,29 @@ core modules per the Canonical ABI. The page's events are untrusted and bounded:
 finite coordinates up to 2^16, key text of at most 64 bytes of valid UTF-8, 256
 queued events per stream and 64 streams per surface.
 
+**Frames the guest does not wait for.** `context.present` and `queue.submit` are
+one blocking round trip each, and a browser may hold the host's thread in them
+for tens or hundreds of milliseconds (40 to 271 ms measured on CI, against a
+0.1 s sound queue, per
+[docs/DESIGN.md](https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md)).
+Two extensions of `wasi-gfx:surface-webgpu`, not in upstream wasi-gfx, let a
+guest keep working:
+
+- `context.ready-to-present` (v0.15.0; `wasigpu.Surface.ReadyToPresent`) is true
+  when `present` would not wait: fewer than two frames are unacknowledged, and
+  always for a surface nobody watches. A guest polls it in slices instead of
+  blocking inside `present`.
+- `context.submit-present-begin(queue, command-buffers, done)` and
+  `submit-present-end` (v0.26.0; `wasigpu.Surface.BeginFrame`). Begin returns at
+  once; the host runs the submit and the present on its own goroutine and stores
+  1 at the guest address `done` (an aligned `u32` the guest zeroed) when both are
+  over, error or not. The guest reads that word in its own memory
+  (`PendingFrame.Ready`, an atomic load), so the poll is not a host call that
+  would queue behind the browser's held thread. End waits, at once when the
+  frame is over, and traps if the frame failed. One frame may be begun at a
+  time per process, and no other call that uses the device may come between begin and end.
+  A `done` that is unaligned or outside memory traps at the begin.
+
 `examples/triangle` draws a spinning triangle. On an Apple Metal adapter, the end to
 end test checks 60 frames in order, the clear colour, the triangle, frames that
 change, and a rate within the pacing (one run: 51 frames per second).
@@ -185,19 +240,23 @@ canvas frame from the GPU to the page, to check a browser.
 ### Quake
 
 The `quake` image of the [playground]({{< relref "playground" >}}) runs the
-[go-quake1/engine](https://github.com/go-quake1/engine) guest (`cmd/quake-wctr`,
-engine v0.19.1) on a surface with `--gpu`:
+[go-quake1/engine](https://github.com/go-quake1/engine) guest (`cmd/quake-wctr`;
+the playground image tracks its releases) on a surface with `--gpu`:
 
 ```sh
 wctr run --rm --gpu -m 512m quake            # the main menu
 wctr run --rm --gpu -m 512m quake --map e1m1 # skip the menu, start on e1m1
 ```
 
-It draws every frame with the engine's software renderer and presents it on a
-`wasi-gfx:surface`. The 8-bit frame and its palette go to the GPU as storage
-buffers, and a loop-free WGSL shader looks up the colours. Keys, the mouse
-buttons and relative mouse motion come from the surface's input streams. There
-is no audio yet. **The default is the main menu**: Single Player, New Game and
+It presents every frame on a `wasi-gfx:surface`. The playground's v0.10.1
+notes record the world drawn on the GPU by default (engine v0.22.0, with GPU
+entities on by default since engine v0.29.0); a frame drawn by the software
+renderer reaches the GPU as the 8-bit frame and its palette in storage buffers,
+where a loop-free WGSL shader looks up the colours. Keys, the mouse
+buttons and relative mouse motion come from the surface's input streams. A
+container run with `--audio` plays its sound in the page (playground v0.10.0).
+The game uses the asynchronous submit and the frame the guest does not wait for,
+described above, to keep its sound mix filled while a frame draws. **The default is the main menu**: Single Player, New Game and
 a skill start LibreQuake's `start` hub, whose portals change level (data from
 [go-quake1/freepak](https://github.com/go-quake1/freepak) v0.2.0); `--map NAME`
 skips the menu. The game asks for the pointer lock: the first click on the pane
@@ -214,7 +273,7 @@ macOS runner, Apple adapter). For fixed view 4 (640x400) the frame the page rece
 has RGBA sha256 `f84421f86941b51dbb5afafd0eb2cb6a608314e3064b07100ff83c2fb2b3c8df`,
 the figure the guest computed on the CPU; 150 frames reach the page, 140 of them
 distinct. One CI run measured 58 ms per frame on that runner, one run and not a
-benchmark. The world drawn on the GPU is not done yet.
+benchmark.
 
 **Firefox.** Quake runs in Firefox where it has WebGPU (141 on Windows, 145 on
 macOS Tahoe with Apple silicon, 147 on older macOS with Apple silicon; the window
@@ -226,6 +285,45 @@ next `getCurrentTexture` threw `InvalidStateError: ... Canvas not configured`
 once, and retries. Two lanes keep it fixed: the playground's `TestQuakeFirefox`
 and `TestQuakeSoakFirefox` (the real Firefox through geckodriver, on macOS in CI)
 and gpu's `TestSurfaceFrames`, which runs the triangle container on Firefox.
+
+## Where a frame's time went
+
+When a frame is slow, the module says which part was. All of these are
+measurement aids and change nothing a guest sees.
+
+- **Slowest host call** (v0.16.0, v0.18.0). `wasigpu.Slowest()` returns the
+  import name (`[method]context.present`, say) and the duration of the longest
+  host call since `ResetSlowest()`; `batchsink.Sink.Slowest()` does the same for
+  the batch module. `Sink.Waited()` (v0.19.0) splits a frame's time into the wait
+  for the GPU and the time of the idle function.
+- **Slow submits** (`gpubatch`, v0.21.0 to v0.24.0). A submit of 10 ms or more
+  (`SlowSubmitMin`) is reported to `SlowSubmit` with the time it ran and waited,
+  the size of its batch, its command count and, for each object it created, the
+  kind (buffer, texture, shader module, render pipeline and so on), its size and
+  how long it took. `Created(n)` counts the objects every submit creates. The
+  browser build keeps the list in `self.__batchSlow` (at most 400 entries) and the
+  counter in `self.__batchCreated`.
+- **Present phases** (`webgpu`, v0.23.0). A `context.present` of 10 ms or more
+  (`SlowPresentMin`) is split into three times that add up to the call: `Paced`,
+  the pacer's sleep to the frame's deadline; `Acked`, the wait for the page to
+  acknowledge an earlier frame; and `Handed`, moving the frame out of the canvas
+  and giving it to the page. The browser build keeps them in
+  `self.__presentSlow` (at most 600 entries).
+- **The watchdog line** (v0.25.0). When a submit overruns its GPU time budget
+  (see [GPU time](#gpu-time-scheduling-budget-sanction-quota)), the host writes
+  one line to stderr, which the browser shows as `console.error`:
+  `gpu watchdog: submit #N overran its GPU time budget (waited W of L, K later
+  submit(s) queued behind it, at HH:MM:SS.mmmZ)`, followed by the words saying the
+  process's devices are destroyed and the grant revoked. It lets a reader tell a
+  slow GPU from a starved completion signal, as in Firefox, whose
+  `onSubmittedWorkDone` resolves on a 100 ms poll tick.
+
+`go run ./internal/cmd/gpuprobe` reports what adapter a browser offers (vendor,
+architecture, subgroup sizes, features and every numeric limit), for
+`--power high-performance|low-power`, and with `--executable` it drives a system
+browser. Every `requestAdapter` the module makes asks for the high-performance
+adapter, because without it a PC with an integrated and a discrete GPU returns
+the integrated one.
 
 ## `onnx`
 
@@ -257,7 +355,7 @@ reserved word, a syntax error and a valid control in a container.
 
 ## A language model in a container
 
-[go-wasmcontainers/llm](https://github.com/go-wasmcontainers/llm) (v0.5.0)
+[go-wasmcontainers/llm](https://github.com/go-wasmcontainers/llm) (v0.5.1 in the playground image)
 runs a GGUF llama-family model, SmolLM2-135M Q4_0 first and Qwen2.5-0.5B
 Q4_0 since v0.4.0, inside a container: the
 module reads `/models/NAME.gguf` and generates on the GPU through
