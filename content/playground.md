@@ -10,8 +10,10 @@ containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
 `runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.4**
 (see [What is new in v0.12.0](#what-is-new-in-v0120); v0.12.1 to v0.12.4 are
-dependency updates, and a bound on the audio voices buffer in v0.12.2); the
-sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1, except where a later version is named.
+dependency updates, and a bound on the audio voices buffer in v0.12.2). It is
+built on engine v0.52.0, dashboard v0.15.2, compose v0.7.0 and gpu v0.26.0. The
+notes headed "What was new in" are history: each says what a release added, and
+the sections after them describe the page as it is now.
 
 ## What is new in v0.12.0
 
@@ -253,9 +255,11 @@ engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
 
 `wctr pull`, `run`, `ps`, `logs`, `rm`, `rmi`, `images`, `inspect` and `kill`,
 `start`, `stop`, `restart`, `diff`, `stats`, `events`, `volume`, `network` and
-`system df|prune`, plus `help` and `clear`. `run` takes `--rm`, `-d`, `--name`,
-`-e`, `-w`, `-m`, `--entrypoint`, `-v NAME:/path[:ro]`, `--network NAME` and
-`-p HOST:CONTAINER` (see [Published ports](#published-ports--p)). Exit
+`system df|prune`, plus `help` and `clear`. `exec`, `attach`, `build`,
+`compose` and `models` are there too (see the notes above). `run` takes `--rm`, `-d`, `--name`,
+`-e`, `-w`, `-m`, `--entrypoint`, `-v NAME:/path[:ro]`, `--network NAME`,
+`-p HOST:CONTAINER` (see [Published ports](#published-ports--p)), `-i`/`-t`,
+`--gpu` with `--gpu-memory`, `--model` and `--audio`. Exit
 codes are the native engine's: the container's own, or 125, 126, 127, 134 and 137;
 see [Commands]({{< relref "commands" >}}).
 
@@ -308,7 +312,9 @@ holds, each entry with its project, version and layer size.
   (against wasmtime), `false` when it is
   only mirrored.
 - **Site size**: GitHub Pages refuses a site over 1 GB. The mirror
-  costs about 2.6 MB per image, each image stored separately. The build stops if the layers exceed 700 MiB; the plan beyond that
+  cost about 2.6 MB per image, each image stored separately (measured on
+  2026-10-31 with 43 images: 112 MB of layers, 167 MB for the whole site; not
+  measured since). The build stops if the layers exceed 700 MiB; the plan beyond that
   is to drop the largest, then to shard across a second Pages site.
 - **Page cost**: one `catalog.json` of about 330 bytes per image, read once;
   an image's blobs are fetched only when a command uses it.
