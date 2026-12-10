@@ -116,10 +116,10 @@ and 155 µs host-only.
 - `submit_end(ctx)` waits for the frame and returns what `submit` would have,
   with the read window filled.
 
-One frame may be begun per context; a second begin answers invalid argument.
+One frame may be begun at a time per context; a second begin answers invalid argument.
 In the Go guest, `batchsink.Sink.SetIdle(f)` makes every submit use them and
-call `f` between polls, every `IdleSlice` (2 ms). A host without the three
-imports gets a blocking submit, so the same guest runs on both. The sink has a
+call `f` between polls, every `IdleSlice` (2 ms). A guest built with these
+imports needs a host that has them. The sink has a
 mutex, because go-gfx/webgpu sends `Destroy` from a garbage
 collector cleanup goroutine.
 
@@ -219,8 +219,8 @@ guest keep working:
   over, error or not. The guest reads that word in its own memory
   (`PendingFrame.Ready`, an atomic load), so the poll is not a host call that
   would queue behind the browser's held thread. End waits, at once when the
-  frame is over, and traps if the frame failed. One frame may be begun per
-  process, and no other call that uses the device may come between begin and end.
+  frame is over, and traps if the frame failed. One frame may be begun at a
+  time per process, and no other call that uses the device may come between begin and end.
   A `done` that is unaligned or outside memory traps at the begin.
 
 `examples/triangle` draws a spinning triangle. On an Apple Metal adapter, the end to
@@ -248,11 +248,11 @@ wctr run --rm --gpu -m 512m quake            # the main menu
 wctr run --rm --gpu -m 512m quake --map e1m1 # skip the menu, start on e1m1
 ```
 
-It presents every frame on a `wasi-gfx:surface`. Since the playground's v0.10.1
-the world is drawn on the GPU by default (engine v0.22.0, with GPU entities on by
-default since engine v0.29.0); the first versions drew it with the software
-renderer and sent the 8-bit frame and its palette to the GPU as storage buffers,
-where a loop-free WGSL shader looked up the colours. Keys, the mouse
+It presents every frame on a `wasi-gfx:surface`. The playground's v0.10.1
+notes record the world drawn on the GPU by default (engine v0.22.0, with GPU
+entities on by default since engine v0.29.0); a frame drawn by the software
+renderer reaches the GPU as the 8-bit frame and its palette in storage buffers,
+where a loop-free WGSL shader looks up the colours. Keys, the mouse
 buttons and relative mouse motion come from the surface's input streams. A
 container run with `--audio` plays its sound in the page (playground v0.10.0).
 The game uses the asynchronous submit and the frame the guest does not wait for,
@@ -273,7 +273,7 @@ macOS runner, Apple adapter). For fixed view 4 (640x400) the frame the page rece
 has RGBA sha256 `f84421f86941b51dbb5afafd0eb2cb6a608314e3064b07100ff83c2fb2b3c8df`,
 the figure the guest computed on the CPU; 150 frames reach the page, 140 of them
 distinct. One CI run measured 58 ms per frame on that runner, one run and not a
-benchmark; both date from the image's first version, which drew the world in software.
+benchmark.
 
 **Firefox.** Quake runs in Firefox where it has WebGPU (141 on Windows, 145 on
 macOS Tahoe with Apple silicon, 147 on older macOS with Apple silicon; the window
