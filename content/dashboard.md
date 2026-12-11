@@ -17,7 +17,7 @@ F6 moves between the navigation and the view's main widget, Tab and Shift-Tab
 between controls, the arrows inside lists and tables, and Alt+1…7 switch views.
 While the terminal has focus it gets every key it uses (Ctrl-C, Ctrl-D, Ctrl-L,
 Ctrl-R, arrows, Tab, Alt+key) before any of these shortcuts; F6 leaves it.
-Browsers reserve a few chords, such as Ctrl-W, that no page can take.
+Browsers reserve a few chords that no page can take (see [Limitations](#limitations)).
 
 ## The Topology tab (dashboard v0.14.0; icons from v0.15.0)
 
@@ -51,7 +51,8 @@ On a page that offers `window.__wctrCompose` (the playground), the tab also has
   footer and in the terminal. Stop returns once the container has exited.
 - **Several rows at once** (v0.10.0): Remove, Start, Stop and Restart act on
   every selected row (Shift- or Ctrl-click selects several). Start acts on the
-  stopped containers and Stop on the running ones; Open shell takes one. A row
+  stopped containers and Stop on the running ones, Restart on every selected
+  container (it stops a running one first); Open shell takes one. A row
   that fails is reported and the others still run, and a button's hover text
   shows each command, or the count and the first three. Remove on images,
   volumes and networks acts on the selection too.

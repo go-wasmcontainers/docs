@@ -13,7 +13,9 @@ There is no server: the engine runs in the page (the browser executor,
 dependency updates, and a bound on the audio voices buffer in v0.12.2). It is
 built on engine v0.52.0, dashboard v0.15.2, compose v0.7.0 and gpu v0.26.0. The
 notes headed "What is new in" or "What was new in" say what one release added;
-the sections from "What you can type" on describe the page as it is now.
+the sections from "Published ports" on (published ports, the file server,
+completion and editing, what you can type, images and the rest) describe the page
+as it is now.
 
 ## What is new in v0.12.0
 
@@ -254,8 +256,10 @@ engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
 ## What you can type
 
 `wctr pull`, `run`, `ps`, `logs`, `rm`, `rmi`, `images`, `inspect` and `kill`,
-`start`, `stop`, `restart`, `diff`, `stats`, `events`, `volume`, `network` and
-`system df|prune`, plus `help` and `clear`. `exec`, `attach`, `build`,
+`start`, `stop`, `restart`, `diff`, `stats`, `events`, `volume`, `network`,
+`port`, `version`, `commit`, `tag` and `system df|prune`, plus `help` and
+`clear`. (The page's `help` text does not list `port`, `version`, `commit` and
+`tag`; they are in the engine's `cli` package that the page runs, v0.52.0.) `exec`, `attach`, `build`,
 `compose` are there too, and so is `models`, typed on its own like `help`
 (see the notes above). `run` takes `--rm`, `-d`, `--name`,
 `-e`, `-w`, `-m`, `--entrypoint`, `-v NAME:/path[:ro]`, `--network NAME`,
@@ -280,7 +284,7 @@ $ wctr run --rm -e NAME=you greet
 | `compute` | wasi:webgpu compute (`--gpu`): a 1M-float vector add and a 256x256 matrix product on the GPU, checked against the CPU |
 | `triangle` | wasi-gfx:surface (`--gpu`): a spinning triangle on a surface, shown in the dashboard's **Surfaces** pane |
 | `tone` | sound (`--audio`): a 440 Hz sine through `wctr_audio_out`; click the page once so the browser lets it play |
-| `quake` | Quake level 1 in a container (`--gpu --audio -m 512m`) |
+| `quake` | Quake level 1 in a container (`--gpu -m 512m`; sound is opt-in: add `--audio`) |
 | `shell` | `sh` with Tab completion and the shared line editor, plus 42 coreutils (`wctr run --rm -it shell`) |
 | `mnist` | classifies a handwritten digit with wasi-nn |
 | `llm` | generates text with SmolLM2-135M on the page's WebGPU; weights (92 MB) downloaded once with `--model`, see above |
@@ -319,8 +323,9 @@ holds, each entry with its project, version and layer size.
   only mirrored.
 - **Site size**: GitHub Pages refuses a site over 1 GB. The mirror
   cost about 2.6 MB per image, each image stored separately (measured on
-  2026-10-31 with 43 images: 112 MB of layers, 167 MB for the whole site; not
-  measured since). The build stops if the layers exceed 700 MiB; the plan beyond that
+  2026-10-31 with 43 images: 112 MB of layers, 167 MB for the whole site, as the
+  [playground README](https://github.com/go-wasmcontainers/playground#readme)
+  records under "Site size"). The build stops if the layers exceed 700 MiB; the plan beyond that
   is to drop the largest, then to shard across a second Pages site.
 - **Page cost**: one `catalog.json` of about 330 bytes per image, read once;
   an image's blobs are fetched only when a command uses it.
@@ -348,7 +353,8 @@ update". Only one tab runs the engine at a time; another tab can take over with
 
 ## Limits per container
 
-256 MiB of memory, a 5-minute run, 64 MiB of writes, 4 MiB of logs, and 64
+256 MiB of memory by default (`-m` sets another size: the `quake` image runs
+with `-m 512m`), a 5-minute run, 64 MiB of writes, 4 MiB of logs, and 64
 containers at once.
 
 ## Not yet

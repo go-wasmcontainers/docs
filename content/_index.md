@@ -62,7 +62,7 @@ they will at work.
 
 | Repo | Status |
 | --- | --- |
-| [engine](https://github.com/go-wasmcontainers/engine) | v0.52.0 released (`cmd/wctr` v0.4.0; `lineedit/v0.2.0`) |
+| [engine](https://github.com/go-wasmcontainers/engine) | v0.52.0 released (`cmd/wctr` v0.5.0; `lineedit/v0.2.0`) |
 | [relay](https://github.com/go-wasmcontainers/relay) | v0.4.0 released |
 | [build](https://github.com/go-wasmcontainers/build) | v0.4.0 released (built into `wctr`) |
 | [compose](https://github.com/go-wasmcontainers/compose) | v0.7.0 released (built into `wctr`; ports need engine v0.22.0 or later, restart policies v0.25.0, health checks v0.28.0) |
