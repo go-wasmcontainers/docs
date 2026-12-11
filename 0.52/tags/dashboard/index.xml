@@ -2,11 +2,16 @@
 &lt;p&gt;&lt;strong&gt;A graphical dashboard for the engine — containers, images, volumes, networks
 and a &lt;code&gt;wctr&lt;/code&gt; terminal — built with &lt;a href="https://github.com/go-widgets" target="_blank" rel="noopener"&gt;go-widgets&lt;/a&gt;,
 running in the browser on the same engine and API as &lt;code&gt;wctr&lt;/code&gt;. Every action
-shows the &lt;code&gt;wctr&lt;/code&gt; command it stands for.&lt;/strong&gt; The latest release is dashboard
-v0.15.2. The Topology tab below is from v0.14.0; the other sections were written
-for v0.8.0.&lt;/p&gt;
-&lt;h2 data-hextra-search-id="the-topology-tab-dashboard-v0140"&gt;The Topology tab (dashboard v0.14.0)&lt;span class="hx:absolute hx:-mt-20" id="the-topology-tab-dashboard-v0140"&gt;&lt;/span&gt;
-&lt;a href="#the-topology-tab-dashboard-v0140" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Topology&lt;/strong&gt; (Alt+5) draws the containers, networks and published ports of the
+shows the &lt;code&gt;wctr&lt;/code&gt; command it stands for.&lt;/strong&gt; This page describes dashboard
+v0.15.2, the latest release, which the playground ships.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="keyboard"&gt;Keyboard&lt;span class="hx:absolute hx:-mt-20" id="keyboard"&gt;&lt;/span&gt;
+&lt;a href="#keyboard" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;F6 moves between the navigation and the view&amp;rsquo;s main widget, Tab and Shift-Tab
+between controls, the arrows inside lists and tables, and Alt+1…7 switch views.
+While the terminal has focus it gets every key it uses (Ctrl-C, Ctrl-D, Ctrl-L,
+Ctrl-R, arrows, Tab, Alt+key) before any of these shortcuts; F6 leaves it.
+Browsers reserve a few chords, such as Ctrl-W, that no page can take.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="the-topology-tab-dashboard-v0140-icons-from-v0150"&gt;The Topology tab (dashboard v0.14.0; icons from v0.15.0)&lt;span class="hx:absolute hx:-mt-20" id="the-topology-tab-dashboard-v0140-icons-from-v0150"&gt;&lt;/span&gt;
+&lt;a href="#the-topology-tab-dashboard-v0140-icons-from-v0150" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Topology&lt;/strong&gt; (Alt+5) draws the containers, networks and published ports of the
 engine as a graph you can zoom (Zoom out, Zoom in, Fit):&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;a network is a hub, and a container sits on every network it is attached to,
@@ -33,6 +38,12 @@ has an accessibility tree (a tree item per node, a switch per speaker);&lt;/li&g
 &lt;li&gt;The Start, Stop and Restart buttons use the engine&amp;rsquo;s &lt;code&gt;/start&lt;/code&gt;, &lt;code&gt;/stop&lt;/code&gt; and
 &lt;code&gt;/restart&lt;/code&gt;, and show the matching &lt;code&gt;wctr start|stop|restart NAME&lt;/code&gt; line in the
 footer and in the terminal. Stop returns once the container has exited.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Several rows at once&lt;/strong&gt; (v0.10.0): Remove, Start, Stop and Restart act on
+every selected row (Shift- or Ctrl-click selects several). Start acts on the
+stopped containers and Stop on the running ones; Open shell takes one. A row
+that fails is reported and the others still run, and a button&amp;rsquo;s hover text
+shows each command, or the count and the first three. Remove on images,
+volumes and networks acts on the selection too.&lt;/li&gt;
 &lt;li&gt;The status bar shows the storage, from &lt;code&gt;GET /system/df&lt;/code&gt; (for example
 &lt;code&gt;IndexedDB 2MB of 1GB (persistent)&lt;/code&gt;).&lt;/li&gt;
 &lt;li&gt;It follows &lt;code&gt;GET /events&lt;/code&gt; instead of polling. When the stream drops, it
@@ -60,6 +71,20 @@ character, the modifiers) to the guest, through gpu v0.6.0&amp;rsquo;s
 accent colour); only the focused pane sends keys, and it takes every key except
 F6, which leaves it. Pointer moves are coalesced to one per surface per frame. A
 closed surface takes no input. The playground used dashboard v0.8.0 from playground v0.6.0; it now uses v0.15.2.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mouse buttons and pointer lock&lt;/strong&gt; (v0.11.0, gpu v0.14.0): a pane also sends
+&lt;code&gt;button-down&lt;/code&gt; and &lt;code&gt;button-up&lt;/code&gt; (0 left, 1 middle, 2 right; the left button also
+as a pointer down and up). A guest that asks for the pointer lock is reported to
+the page, and the next press on its pane locks the pointer to the canvas (a
+browser needs a user gesture). That press only grabs the mouse and is not sent
+to the guest, so it does not also press a menu row. While locked the pane sends
+relative motion (&lt;code&gt;dx&lt;/code&gt;, &lt;code&gt;dy&lt;/code&gt; in surface pixels, summed per frame) and no
+absolute moves; buttons go to the frame&amp;rsquo;s centre, and a guest that stops asking
+releases the lock. The browser releases the lock on Escape; the guest&amp;rsquo;s wish stays,
+so the next press locks again, and a pane that closes releases it.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sound per container&lt;/strong&gt; (v0.12.0): each live pane has a sound line, &lt;strong&gt;Vol -&lt;/strong&gt;,
+&lt;strong&gt;Vol +&lt;/strong&gt; (steps of 10) and &lt;strong&gt;Mute&lt;/strong&gt;, for the sound of its container (&lt;code&gt;wctr run --audio&lt;/code&gt;). The level belongs to the container, so two panes of one container
+agree. It reaches the page through &lt;code&gt;window.wctrAudio.setContainer(container, volume 0..1, muted)&lt;/code&gt;, which the playground provides, and a page without it
+ignores the controls. See &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/audio/"&gt;Sound&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Open shell&lt;/strong&gt; (v0.7.0): an &amp;ldquo;Open shell&amp;rdquo; toolbar action and a Shell tab in a
 container&amp;rsquo;s detail, the equivalent of &lt;code&gt;wctr exec -it CONTAINER sh&lt;/code&gt;. It starts a
 TTY exec of &lt;code&gt;/bin/sh&lt;/code&gt; at the terminal&amp;rsquo;s size, sends the keys as raw bytes,
@@ -74,17 +99,32 @@ The container&amp;rsquo;s image needs a &lt;code&gt;/bin/sh&lt;/code&gt;.&lt;/li
 &lt;a href="#the-terminal-widget" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The terminal in the dashboard is the &lt;code&gt;Terminal&lt;/code&gt; widget that go-widgets/toolkit
 v0.342.0 adds: a subset of xterm, safe for untrusted output. It has no reply
 channel (nothing the output prints is ever sent back), and OSC, DCS and APC
-sequences are dropped.&lt;/p&gt;
+sequences are dropped. Since v0.9.0 its session is
+&lt;a href="https://github.com/go-widgets/shellterm" target="_blank" rel="noopener"&gt;go-widgets/shellterm&lt;/a&gt;, the
+line-oriented terminal shared with wasmdesk: history, Ctrl-R, Ctrl-C, Ctrl-L,
+and Tab completion of commands, flags and container names.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limitations"&gt;Limitations&lt;span class="hx:absolute hx:-mt-20" id="limitations"&gt;&lt;/span&gt;
 &lt;a href="#limitations" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;The standalone demo keeps its state in memory: nothing persists across a
 reload. In the &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/playground/"&gt;playground&lt;/a&gt; the dashboard runs
 on the persistent engine worker instead.&lt;/li&gt;
 &lt;li&gt;Browsers keep Ctrl-W, Ctrl-T and Ctrl-N, so the terminal cannot use them.&lt;/li&gt;
-&lt;li&gt;&lt;code&gt;dashboard.wasm&lt;/code&gt; was 20.45 MB raw and 5.32 MB gzipped when measured. Dashboard
-v0.4.2 made it smaller (go-widgets toolkit v0.345.1), and &lt;strong&gt;no newer figure has
-been measured&lt;/strong&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;dashboard.wasm&lt;/code&gt; (&lt;code&gt;-trimpath -ldflags=&amp;quot;-s -w&amp;quot;&lt;/code&gt;) was 19.41 MB raw and 4.93 MB
+gzipped at v0.4.2 (go-widgets toolkit v0.345.1; 22.12 MB and 5.53 MB with
+toolkit v0.344.0). &lt;strong&gt;No newer figure has been measured.&lt;/strong&gt;&lt;/li&gt;
 &lt;/ul&gt;
+&lt;h2 data-hextra-search-id="performance"&gt;Performance&lt;span class="hx:absolute hx:-mt-20" id="performance"&gt;&lt;/span&gt;
+&lt;a href="#performance" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The dashboard repaints only what changed. Since v0.13.0 the scene is a
+go-widgets/webcanvas &lt;code&gt;DamageDrawer&lt;/code&gt;: a label, a list, the terminal&amp;rsquo;s output, the
+status bar and the stats gauge each report their own place and only that is
+painted and put on the canvas. A frame whose only news is a guest&amp;rsquo;s image in the
+Surfaces view paints and puts no scene at all. On the test engine&amp;rsquo;s scene
+(1280×800, native, from the v0.15.2 README), a whole draw is 0.30 ms, a frame
+with one label changed 0.026 ms and a frame with nothing changed 5 ns; an input
+event costs 0.44 ms. In the browser the saved copy and &lt;code&gt;putImageData&lt;/code&gt; of the
+whole canvas come on top. Since v0.12.1 the scene&amp;rsquo;s background is filled with
+doubling copies instead of a pixel loop that cost 4.4 ms of every frame: at
+1280×800 under &lt;code&gt;GOOS=js&lt;/code&gt; (node) the fill went from 6.27 ms to 0.11 ms.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="in-the-playground"&gt;In the playground&lt;span class="hx:absolute hx:-mt-20" id="in-the-playground"&gt;&lt;/span&gt;
 &lt;a href="#in-the-playground" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;The dashboard is the &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/playground/"&gt;playground&lt;/a&gt;&amp;rsquo;s default UI since
 playground v0.3.0 (Containers, Images, Volumes, Networks, Terminal). The
