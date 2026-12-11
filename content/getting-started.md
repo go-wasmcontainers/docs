@@ -18,20 +18,19 @@ and `wctr compose` built in**, so there are two `go install` commands, one per
 module (one command naming both no longer works):
 
 ```sh
-go install github.com/go-wasmcontainers/engine/cmd/wctr@v0.4.0
+go install github.com/go-wasmcontainers/engine/cmd/wctr@v0.5.0
 go install github.com/go-wasmcontainers/engine/cmd/wctrd@v0.52.0
 ```
 
-`cmd/wctr` v0.4.0 requires engine v0.32.0 (with compose v0.6.0 and build v0.4.0),
-so the `wctr` it installs has `run -i/-t`, `attach`, `start -ai` and
-`run --gpu-memory`; the daemon (`wctrd`, engine v0.52.0) serves everything else.
+`cmd/wctr` v0.5.0 requires engine v0.52.0, the same engine as the daemon
+(`wctrd`, engine v0.52.0), so the `wctr` it installs has `run -i/-t`, `attach`,
+`start -ai`, `run --gpu-memory`, `run --model` and `run --audio`.
 **The command line is the engine's `cli` package, compiled into `wctr`**: a
-command or flag added to it after engine v0.32.0 (`run --model`, `run --audio`,
-`network create --internal`, see [Commands]({{< relref "commands" >}})) is in the
-`wctr` you install only once a `cmd/wctr` release requires that engine. There is
-none yet (the latest is `cmd/wctr` v0.4.0), so with these two commands those
-flags reach the daemon's API but not this `wctr`'s command line. (`cmd/wctr`
-v0.2.0 required engine v0.22.0 and has none of the terminal commands.)
+command or flag added to it after the engine version a `cmd/wctr` release requires
+is in the `wctr` you install only once a later `cmd/wctr` release requires that
+engine. (`cmd/wctr` v0.4.0 required engine v0.32.0 and lacked the flags added
+since, such as `run --model`, `run --audio` and `network create --internal`;
+`cmd/wctr` v0.2.0 required engine v0.22.0 and has none of the terminal commands.)
 
 Shell completion for `wctr` (bash, zsh, fish or PowerShell), for example in
 zsh:

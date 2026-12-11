@@ -21,11 +21,11 @@ and its references are in
 | wasi:webgpu compute (host and Go guest), `examples/compute` | done (v0.4.0) |
 | rendering: `wasi-gfx:surface` and `surface-webgpu`, frames to the page, `examples/triangle` | done (v0.5.0); the dashboard (v0.6.0) shows the frames in its Surfaces view |
 | surface input: `on-pointer-up/down/move` and `on-key-up/down` streams for the guest, `webgpu.SurfaceInput` for the page | done (v0.6.0); the dashboard forwards pane events since its v0.8.0; mouse buttons, relative motion and pointer lock since v0.14.0 |
-| `submit_begin`, `submit_ready`, `submit_end` in `wasi_webgpu_batch`: a submit that does not block the guest, so it can work while the GPU frame runs | done (v0.17.0), see [A submit that does not block](#a-submit-that-does-not-block) |
-| `context.ready-to-present`, and `context.submit-present-begin` / `submit-present-end`: a frame the guest does not wait for (extensions, not in wasi-gfx) | done (v0.15.0 and v0.26.0), see [Rendering: surfaces](#rendering-surfaces) |
-| where a frame's time went: slowest host call, slow submits, creations, present phases, the watchdog line | done (v0.16.0 to v0.25.0), see [Where a frame's time went](#where-a-frames-time-went) |
 | `gpubatch` and `wasigpu/batchsink`: the batched command stream (`wasi_webgpu_batch`), one host call per submit, with read-back; `examples/batchcompute` | done (v0.7.0), see [Batched commands](#batched-commands-wasi_webgpu_batch) |
 | GPU time for the batched stream: fair scheduling, a per-submit budget with a sanction (revoked grant, `gpu-sanction` event), a compute quota | done (v0.10.0), plus a loop budget that cuts runaway shader loops (v0.11.0) and refuses what it cannot bound (v0.12.0), see [GPU time](#gpu-time-scheduling-budget-sanction-quota) |
+| `context.ready-to-present`, and `context.submit-present-begin` / `submit-present-end`: a frame the guest does not wait for (extensions, not in wasi-gfx) | done (v0.15.0 and v0.26.0), see [Rendering: surfaces](#rendering-surfaces) |
+| where a frame's time went: slowest host call, slow submits, creations, present phases, the watchdog line | done (v0.16.0 to v0.25.0), see [Where a frame's time went](#where-a-frames-time-went) |
+| `submit_begin`, `submit_ready`, `submit_end` in `wasi_webgpu_batch`: a submit that does not block the guest, so it can work while the GPU frame runs | done (v0.17.0), see [A submit that does not block](#a-submit-that-does-not-block) |
 | `on-resize` and `on-frame` streams, vertex buffers, depth-stencil | not yet |
 
 A container asks for the GPU with `wctr run --gpu` (engine v0.13.0 or later);
