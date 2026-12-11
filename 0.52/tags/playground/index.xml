@@ -4,8 +4,10 @@ containers, images and volumes with a terminal running &lt;code&gt;wctr&lt;/code
 There is no server: the engine runs in the page (the browser executor,
 &lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.12.4&lt;/strong&gt;
 (see &lt;a href="#what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;/a&gt;; v0.12.1 to v0.12.4 are
-dependency updates, and a bound on the audio voices buffer in v0.12.2); the
-sections below the v0.7.0 notes were written for v0.7.0, on engine v0.30.1, except where a later version is named.&lt;/p&gt;
+dependency updates, and a bound on the audio voices buffer in v0.12.2). It is
+built on engine v0.52.0, dashboard v0.15.2, compose v0.7.0 and gpu v0.26.0. The
+notes headed &amp;ldquo;What is new in&amp;rdquo; or &amp;ldquo;What was new in&amp;rdquo; say what one release added;
+the sections from &amp;ldquo;What you can type&amp;rdquo; on describe the page as it is now.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0120"&gt;&lt;/span&gt;
 &lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.12.4.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;Quake plays sound, and the Sound panel&amp;rsquo;s mute covers it&lt;span class="hx:absolute hx:-mt-20" id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;&lt;/span&gt;
@@ -262,16 +264,19 @@ kept per tab (in &lt;code&gt;sessionStorage&lt;/code&gt;). From a keypress to th
 7 to 14 ms in Chromium and 23 ms in Firefox, measured in CI.&lt;/p&gt;
 &lt;p&gt;The line editor and its completion are the package &lt;code&gt;cli/lineedit&lt;/code&gt; of the
 engine: pure Go, usable by anyone who embeds the engine&amp;rsquo;s CLI. Since engine
-v0.31.0, &lt;code&gt;cli/lineedit&lt;/code&gt; is a thin adapter over &lt;code&gt;lineedit&lt;/code&gt;, a module of its own
-(&lt;code&gt;github.com/go-wasmcontainers/engine/lineedit&lt;/code&gt;, tag &lt;code&gt;lineedit/v0.1.0&lt;/code&gt;, standard
-library only) that the guest shell uses too. The playground (v0.12.4) is built on
+v0.31.0, &lt;code&gt;cli/lineedit&lt;/code&gt; is a thin adapter over a line-editor module of its own that the
+guest shell uses too; at engine v0.52.0 that module is
+&lt;code&gt;github.com/go-widgets/lineedit&lt;/code&gt; v0.1.1. The playground (v0.12.4) is built on
 engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-you-can-type"&gt;What you can type&lt;span class="hx:absolute hx:-mt-20" id="what-you-can-type"&gt;&lt;/span&gt;
 &lt;a href="#what-you-can-type" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctr pull&lt;/code&gt;, &lt;code&gt;run&lt;/code&gt;, &lt;code&gt;ps&lt;/code&gt;, &lt;code&gt;logs&lt;/code&gt;, &lt;code&gt;rm&lt;/code&gt;, &lt;code&gt;rmi&lt;/code&gt;, &lt;code&gt;images&lt;/code&gt;, &lt;code&gt;inspect&lt;/code&gt; and &lt;code&gt;kill&lt;/code&gt;,
 &lt;code&gt;start&lt;/code&gt;, &lt;code&gt;stop&lt;/code&gt;, &lt;code&gt;restart&lt;/code&gt;, &lt;code&gt;diff&lt;/code&gt;, &lt;code&gt;stats&lt;/code&gt;, &lt;code&gt;events&lt;/code&gt;, &lt;code&gt;volume&lt;/code&gt;, &lt;code&gt;network&lt;/code&gt; and
-&lt;code&gt;system df|prune&lt;/code&gt;, plus &lt;code&gt;help&lt;/code&gt; and &lt;code&gt;clear&lt;/code&gt;. &lt;code&gt;run&lt;/code&gt; takes &lt;code&gt;--rm&lt;/code&gt;, &lt;code&gt;-d&lt;/code&gt;, &lt;code&gt;--name&lt;/code&gt;,
-&lt;code&gt;-e&lt;/code&gt;, &lt;code&gt;-w&lt;/code&gt;, &lt;code&gt;-m&lt;/code&gt;, &lt;code&gt;--entrypoint&lt;/code&gt;, &lt;code&gt;-v NAME:/path[:ro]&lt;/code&gt;, &lt;code&gt;--network NAME&lt;/code&gt; and
-&lt;code&gt;-p HOST:CONTAINER&lt;/code&gt; (see &lt;a href="#published-ports--p"&gt;Published ports&lt;/a&gt;). Exit
+&lt;code&gt;system df|prune&lt;/code&gt;, plus &lt;code&gt;help&lt;/code&gt; and &lt;code&gt;clear&lt;/code&gt;. &lt;code&gt;exec&lt;/code&gt;, &lt;code&gt;attach&lt;/code&gt;, &lt;code&gt;build&lt;/code&gt;,
+&lt;code&gt;compose&lt;/code&gt; are there too, and so is &lt;code&gt;models&lt;/code&gt;, typed on its own like &lt;code&gt;help&lt;/code&gt;
+(see the notes above). &lt;code&gt;run&lt;/code&gt; takes &lt;code&gt;--rm&lt;/code&gt;, &lt;code&gt;-d&lt;/code&gt;, &lt;code&gt;--name&lt;/code&gt;,
+&lt;code&gt;-e&lt;/code&gt;, &lt;code&gt;-w&lt;/code&gt;, &lt;code&gt;-m&lt;/code&gt;, &lt;code&gt;--entrypoint&lt;/code&gt;, &lt;code&gt;-v NAME:/path[:ro]&lt;/code&gt;, &lt;code&gt;--network NAME&lt;/code&gt;,
+&lt;code&gt;-p HOST:CONTAINER&lt;/code&gt; (see &lt;a href="#published-ports--p"&gt;Published ports&lt;/a&gt;), &lt;code&gt;-i&lt;/code&gt;/&lt;code&gt;-t&lt;/code&gt;,
+&lt;code&gt;--gpu&lt;/code&gt; with &lt;code&gt;--gpu-memory&lt;/code&gt;, &lt;code&gt;--model&lt;/code&gt; and &lt;code&gt;--audio&lt;/code&gt;. Exit
 codes are the native engine&amp;rsquo;s: the container&amp;rsquo;s own, or 125, 126, 127, 134 and 137;
 see &lt;a href="https://go-wasmcontainers.github.io/docs/0.52/commands/"&gt;Commands&lt;/a&gt;.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -313,6 +318,26 @@ data-copied-label="Copied!"
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;fileshare&lt;/code&gt;&lt;/td&gt;
 &lt;td&gt;a WebDAV file server (&lt;a href="https://github.com/go-fileshare/fileshare" target="_blank" rel="noopener"&gt;go-fileshare&lt;/a&gt; v0.32.0, 6.5 MB gzip): share &lt;code&gt;files&lt;/code&gt;, user &lt;code&gt;alice&lt;/code&gt;, password &lt;code&gt;playground&lt;/code&gt; (a demo)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;compute&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;wasi:webgpu compute (&lt;code&gt;--gpu&lt;/code&gt;): a 1M-float vector add and a 256x256 matrix product on the GPU, checked against the CPU&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;triangle&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;wasi-gfx:surface (&lt;code&gt;--gpu&lt;/code&gt;): a spinning triangle on a surface, shown in the dashboard&amp;rsquo;s &lt;strong&gt;Surfaces&lt;/strong&gt; pane&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tone&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;sound (&lt;code&gt;--audio&lt;/code&gt;): a 440 Hz sine through &lt;code&gt;wctr_audio_out&lt;/code&gt;; click the page once so the browser lets it play&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;quake&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Quake level 1 in a container (&lt;code&gt;--gpu --audio -m 512m&lt;/code&gt;)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;shell&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;&lt;code&gt;sh&lt;/code&gt; with Tab completion and the shared line editor, plus 42 coreutils (&lt;code&gt;wctr run --rm -it shell&lt;/code&gt;)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;mnist&lt;/code&gt;&lt;/td&gt;
@@ -359,7 +384,9 @@ the image under the engine and under wasmtime (probes with real input for
 (against wasmtime), &lt;code&gt;false&lt;/code&gt; when it is
 only mirrored.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Site size&lt;/strong&gt;: GitHub Pages refuses a site over 1 GB. The mirror
-costs about 2.6 MB per image, each image stored separately. The build stops if the layers exceed 700 MiB; the plan beyond that
+cost about 2.6 MB per image, each image stored separately (measured on
+2026-10-31 with 43 images: 112 MB of layers, 167 MB for the whole site; not
+measured since). The build stops if the layers exceed 700 MiB; the plan beyond that
 is to drop the largest, then to shard across a second Pages site.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Page cost&lt;/strong&gt;: one &lt;code&gt;catalog.json&lt;/code&gt; of about 330 bytes per image, read once;
 an image&amp;rsquo;s blobs are fetched only when a command uses it.&lt;/li&gt;
