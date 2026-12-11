@@ -9,7 +9,7 @@ v0.15.2, the latest release, which the playground ships.&lt;/p&gt;
 between controls, the arrows inside lists and tables, and Alt+1…7 switch views.
 While the terminal has focus it gets every key it uses (Ctrl-C, Ctrl-D, Ctrl-L,
 Ctrl-R, arrows, Tab, Alt+key) before any of these shortcuts; F6 leaves it.
-Browsers reserve a few chords, such as Ctrl-W, that no page can take.&lt;/p&gt;
+Browsers reserve a few chords that no page can take (see &lt;a href="#limitations"&gt;Limitations&lt;/a&gt;).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="the-topology-tab-dashboard-v0140-icons-from-v0150"&gt;The Topology tab (dashboard v0.14.0; icons from v0.15.0)&lt;span class="hx:absolute hx:-mt-20" id="the-topology-tab-dashboard-v0140-icons-from-v0150"&gt;&lt;/span&gt;
 &lt;a href="#the-topology-tab-dashboard-v0140-icons-from-v0150" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;strong&gt;Topology&lt;/strong&gt; (Alt+5) draws the containers, networks and published ports of the
 engine as a graph you can zoom (Zoom out, Zoom in, Fit):&lt;/p&gt;
@@ -40,7 +40,8 @@ has an accessibility tree (a tree item per node, a switch per speaker);&lt;/li&g
 footer and in the terminal. Stop returns once the container has exited.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Several rows at once&lt;/strong&gt; (v0.10.0): Remove, Start, Stop and Restart act on
 every selected row (Shift- or Ctrl-click selects several). Start acts on the
-stopped containers and Stop on the running ones; Open shell takes one. A row
+stopped containers and Stop on the running ones, Restart on every selected
+container (it stops a running one first); Open shell takes one. A row
 that fails is reported and the others still run, and a button&amp;rsquo;s hover text
 shows each command, or the count and the first three. Remove on images,
 volumes and networks acts on the selection too.&lt;/li&gt;

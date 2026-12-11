@@ -7,7 +7,9 @@ There is no server: the engine runs in the page (the browser executor,
 dependency updates, and a bound on the audio voices buffer in v0.12.2). It is
 built on engine v0.52.0, dashboard v0.15.2, compose v0.7.0 and gpu v0.26.0. The
 notes headed &amp;ldquo;What is new in&amp;rdquo; or &amp;ldquo;What was new in&amp;rdquo; say what one release added;
-the sections from &amp;ldquo;What you can type&amp;rdquo; on describe the page as it is now.&lt;/p&gt;
+the sections from &amp;ldquo;Published ports&amp;rdquo; on (published ports, the file server,
+completion and editing, what you can type, images and the rest) describe the page
+as it is now.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0120"&gt;&lt;/span&gt;
 &lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.12.4.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;Quake plays sound, and the Sound panel&amp;rsquo;s mute covers it&lt;span class="hx:absolute hx:-mt-20" id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;&lt;/span&gt;
@@ -270,8 +272,10 @@ guest shell uses too; at engine v0.52.0 that module is
 engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-you-can-type"&gt;What you can type&lt;span class="hx:absolute hx:-mt-20" id="what-you-can-type"&gt;&lt;/span&gt;
 &lt;a href="#what-you-can-type" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctr pull&lt;/code&gt;, &lt;code&gt;run&lt;/code&gt;, &lt;code&gt;ps&lt;/code&gt;, &lt;code&gt;logs&lt;/code&gt;, &lt;code&gt;rm&lt;/code&gt;, &lt;code&gt;rmi&lt;/code&gt;, &lt;code&gt;images&lt;/code&gt;, &lt;code&gt;inspect&lt;/code&gt; and &lt;code&gt;kill&lt;/code&gt;,
-&lt;code&gt;start&lt;/code&gt;, &lt;code&gt;stop&lt;/code&gt;, &lt;code&gt;restart&lt;/code&gt;, &lt;code&gt;diff&lt;/code&gt;, &lt;code&gt;stats&lt;/code&gt;, &lt;code&gt;events&lt;/code&gt;, &lt;code&gt;volume&lt;/code&gt;, &lt;code&gt;network&lt;/code&gt; and
-&lt;code&gt;system df|prune&lt;/code&gt;, plus &lt;code&gt;help&lt;/code&gt; and &lt;code&gt;clear&lt;/code&gt;. &lt;code&gt;exec&lt;/code&gt;, &lt;code&gt;attach&lt;/code&gt;, &lt;code&gt;build&lt;/code&gt;,
+&lt;code&gt;start&lt;/code&gt;, &lt;code&gt;stop&lt;/code&gt;, &lt;code&gt;restart&lt;/code&gt;, &lt;code&gt;diff&lt;/code&gt;, &lt;code&gt;stats&lt;/code&gt;, &lt;code&gt;events&lt;/code&gt;, &lt;code&gt;volume&lt;/code&gt;, &lt;code&gt;network&lt;/code&gt;,
+&lt;code&gt;port&lt;/code&gt;, &lt;code&gt;version&lt;/code&gt;, &lt;code&gt;commit&lt;/code&gt;, &lt;code&gt;tag&lt;/code&gt; and &lt;code&gt;system df|prune&lt;/code&gt;, plus &lt;code&gt;help&lt;/code&gt; and
+&lt;code&gt;clear&lt;/code&gt;. (The page&amp;rsquo;s &lt;code&gt;help&lt;/code&gt; text does not list &lt;code&gt;port&lt;/code&gt;, &lt;code&gt;version&lt;/code&gt;, &lt;code&gt;commit&lt;/code&gt; and
+&lt;code&gt;tag&lt;/code&gt;; they are in the engine&amp;rsquo;s &lt;code&gt;cli&lt;/code&gt; package that the page runs, v0.52.0.) &lt;code&gt;exec&lt;/code&gt;, &lt;code&gt;attach&lt;/code&gt;, &lt;code&gt;build&lt;/code&gt;,
 &lt;code&gt;compose&lt;/code&gt; are there too, and so is &lt;code&gt;models&lt;/code&gt;, typed on its own like &lt;code&gt;help&lt;/code&gt;
 (see the notes above). &lt;code&gt;run&lt;/code&gt; takes &lt;code&gt;--rm&lt;/code&gt;, &lt;code&gt;-d&lt;/code&gt;, &lt;code&gt;--name&lt;/code&gt;,
 &lt;code&gt;-e&lt;/code&gt;, &lt;code&gt;-w&lt;/code&gt;, &lt;code&gt;-m&lt;/code&gt;, &lt;code&gt;--entrypoint&lt;/code&gt;, &lt;code&gt;-v NAME:/path[:ro]&lt;/code&gt;, &lt;code&gt;--network NAME&lt;/code&gt;,
@@ -333,7 +337,7 @@ data-copied-label="Copied!"
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;quake&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;Quake level 1 in a container (&lt;code&gt;--gpu --audio -m 512m&lt;/code&gt;)&lt;/td&gt;
+&lt;td&gt;Quake level 1 in a container (&lt;code&gt;--gpu -m 512m&lt;/code&gt;; sound is opt-in: add &lt;code&gt;--audio&lt;/code&gt;)&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;shell&lt;/code&gt;&lt;/td&gt;
@@ -385,8 +389,9 @@ the image under the engine and under wasmtime (probes with real input for
 only mirrored.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Site size&lt;/strong&gt;: GitHub Pages refuses a site over 1 GB. The mirror
 cost about 2.6 MB per image, each image stored separately (measured on
-2026-10-31 with 43 images: 112 MB of layers, 167 MB for the whole site; not
-measured since). The build stops if the layers exceed 700 MiB; the plan beyond that
+2026-10-31 with 43 images: 112 MB of layers, 167 MB for the whole site, as the
+&lt;a href="https://github.com/go-wasmcontainers/playground#readme" target="_blank" rel="noopener"&gt;playground README&lt;/a&gt;
+records under &amp;ldquo;Site size&amp;rdquo;). The build stops if the layers exceed 700 MiB; the plan beyond that
 is to drop the largest, then to shard across a second Pages site.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Page cost&lt;/strong&gt;: one &lt;code&gt;catalog.json&lt;/code&gt; of about 330 bytes per image, read once;
 an image&amp;rsquo;s blobs are fetched only when a command uses it.&lt;/li&gt;
@@ -409,7 +414,8 @@ update&amp;rdquo;. Only one tab runs the engine at a time; another tab can take 
 &amp;ldquo;Use it here&amp;rdquo;. The engine was ready in 130–190 ms on a first visit in Chromium,
 80–115 ms after a reload, and 75 ms offline.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="limits-per-container"&gt;Limits per container&lt;span class="hx:absolute hx:-mt-20" id="limits-per-container"&gt;&lt;/span&gt;
-&lt;a href="#limits-per-container" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;256 MiB of memory, a 5-minute run, 64 MiB of writes, 4 MiB of logs, and 64
+&lt;a href="#limits-per-container" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;256 MiB of memory by default (&lt;code&gt;-m&lt;/code&gt; sets another size: the &lt;code&gt;quake&lt;/code&gt; image runs
+with &lt;code&gt;-m 512m&lt;/code&gt;), a 5-minute run, 64 MiB of writes, 4 MiB of logs, and 64
 containers at once.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="not-yet"&gt;Not yet&lt;span class="hx:absolute hx:-mt-20" id="not-yet"&gt;&lt;/span&gt;
 &lt;a href="#not-yet" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;One &lt;code&gt;wctr&lt;/code&gt; command per line (pipes need the &lt;code&gt;shell&lt;/code&gt; image&amp;rsquo;s &lt;code&gt;sh&lt;/code&gt;); vertex buffers and
