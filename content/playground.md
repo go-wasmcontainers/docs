@@ -12,8 +12,8 @@ There is no server: the engine runs in the page (the browser executor,
 (see [What is new in v0.12.0](#what-is-new-in-v0120); v0.12.1 to v0.12.4 are
 dependency updates, and a bound on the audio voices buffer in v0.12.2). It is
 built on engine v0.52.0, dashboard v0.15.2, compose v0.7.0 and gpu v0.26.0. The
-notes headed "What was new in" are history: each says what a release added, and
-the sections after them describe the page as it is now.
+notes headed "What is new in" or "What was new in" say what one release added;
+the sections from "What you can type" on describe the page as it is now.
 
 ## What is new in v0.12.0
 
@@ -246,9 +246,9 @@ kept per tab (in `sessionStorage`). From a keypress to the line on screen took
 
 The line editor and its completion are the package `cli/lineedit` of the
 engine: pure Go, usable by anyone who embeds the engine's CLI. Since engine
-v0.31.0, `cli/lineedit` is a thin adapter over `lineedit`, a module of its own
-(`github.com/go-wasmcontainers/engine/lineedit`, tag `lineedit/v0.1.0`, standard
-library only) that the guest shell uses too. The playground (v0.12.4) is built on
+v0.31.0, `cli/lineedit` is a thin adapter over a line-editor module of its own that the
+guest shell uses too; at engine v0.52.0 that module is
+`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.12.4) is built on
 engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
 
 ## What you can type
@@ -256,7 +256,8 @@ engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
 `wctr pull`, `run`, `ps`, `logs`, `rm`, `rmi`, `images`, `inspect` and `kill`,
 `start`, `stop`, `restart`, `diff`, `stats`, `events`, `volume`, `network` and
 `system df|prune`, plus `help` and `clear`. `exec`, `attach`, `build`,
-`compose` and `models` are there too (see the notes above). `run` takes `--rm`, `-d`, `--name`,
+`compose` are there too, and so is `models`, typed on its own like `help`
+(see the notes above). `run` takes `--rm`, `-d`, `--name`,
 `-e`, `-w`, `-m`, `--entrypoint`, `-v NAME:/path[:ro]`, `--network NAME`,
 `-p HOST:CONTAINER` (see [Published ports](#published-ports--p)), `-i`/`-t`,
 `--gpu` with `--gpu-memory`, `--model` and `--audio`. Exit
@@ -276,6 +277,11 @@ $ wctr run --rm -e NAME=you greet
 | `lab` | a module with subcommands: `echo`, `env`, `pwd`, `ls`, `cat`, `write`, `count`, `sleep`, `spin`, `hog`, `bench`, `fs`, `exit`, `esc` |
 | `net` | a networking probe: `serve`, `get`, `bench`, `udp-echo`, `udp`, `lookup`, `dial` |
 | `fileshare` | a WebDAV file server ([go-fileshare](https://github.com/go-fileshare/fileshare) v0.32.0, 6.5 MB gzip): share `files`, user `alice`, password `playground` (a demo) |
+| `compute` | wasi:webgpu compute (`--gpu`): a 1M-float vector add and a 256x256 matrix product on the GPU, checked against the CPU |
+| `triangle` | wasi-gfx:surface (`--gpu`): a spinning triangle on a surface, shown in the dashboard's **Surfaces** pane |
+| `tone` | sound (`--audio`): a 440 Hz sine through `wctr_audio_out`; click the page once so the browser lets it play |
+| `quake` | Quake level 1 in a container (`--gpu --audio -m 512m`) |
+| `shell` | `sh` with Tab completion and the shared line editor, plus 42 coreutils (`wctr run --rm -it shell`) |
 | `mnist` | classifies a handwritten digit with wasi-nn |
 | `llm` | generates text with SmolLM2-135M on the page's WebGPU; weights (92 MB) downloaded once with `--model`, see above |
 | every [pkgx](https://github.com/go-pkgx) `wasip1/wasm` bottle (`yq`, `gojq`, `jj`, `shfmt`, `actionlint`, `age`, `lua`, `luac`, `sqlite3`, `zstd`, `simdjson-minify` and more; `wctr images` lists them all) | derived from pkgx's signed catalogue at build time, see below |
