@@ -8,7 +8,7 @@
 
 A [Hugo](https://gohugo.io/) site with the [tannevaled/hextra](https://github.com/tannevaled/hextra)
 fork of the [Hextra](https://github.com/imfing/hextra) theme, pinned at its
-**v0.20.0** tag, built the same way as the
+**v0.26.0** tag, built the same way as the
 [go-slides documentation](https://github.com/go-slides/docs), with
 go-wasmcontainers' branding. It documents
 [`go-wasmcontainers/engine`](https://github.com/go-wasmcontainers/engine),
