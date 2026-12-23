@@ -8,7 +8,7 @@
 
 A [Hugo](https://gohugo.io/) site with the [tannevaled/hextra](https://github.com/tannevaled/hextra)
 fork of the [Hextra](https://github.com/imfing/hextra) theme, pinned at its
-**v0.20.0** tag, built the same way as the
+**v0.26.0** tag, built the same way as the
 [go-slides documentation](https://github.com/go-slides/docs), with
 go-wasmcontainers' branding. It documents
 [`go-wasmcontainers/engine`](https://github.com/go-wasmcontainers/engine),
@@ -41,7 +41,7 @@ against that release.
 | `layouts/_partials/custom/content-begin.html` | the outdated-version banner |
 | `layouts/_partials/favicons.html` | the brand's favicons |
 | `assets/css/custom.css` | the brand cyan as Hextra's primary colour, with its contrast measured |
-| `themes/hextra` | submodule: tannevaled/hextra at tag v0.20.0 |
+| `themes/hextra` | submodule: tannevaled/hextra at tag v0.26.0 |
 | `branding` | submodule: [go-wasmcontainers/brand](https://github.com/go-wasmcontainers/brand) |
 | `scripts/publish-version.sh` | puts one build into a `gh-pages` checkout and rewrites `versions.json`, `latest` and the root redirect |
 
