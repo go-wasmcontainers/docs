@@ -125,8 +125,8 @@ opposed to the data plane that carries the containers&amp;rsquo; bytes).&lt;/p&g
 &lt;/table&gt;
 &lt;p&gt;The docs repository has no ADR convention, so these tables are the decision record.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="topology"&gt;Topology&lt;span class="hx:absolute hx:-mt-20" id="topology"&gt;&lt;/span&gt;
-&lt;a href="#topology" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div role="img" aria-label="Diagram"&gt;
-&lt;pre class="mermaid hx:mt-6"&gt;
+&lt;a href="#topology" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div&gt;
+&lt;pre class="mermaid hx:mt-6" data-label="Diagram"&gt;
 flowchart LR
 subgraph A[&amp;#34;Student A&amp;#39;s browser&amp;#34;]
 A1[&amp;#34;container web&amp;lt;br/&amp;gt;10.42.1.2&amp;#34;]
@@ -795,8 +795,8 @@ connection. Control payloads are protobuf messages from the same &lt;code&gt;.pr
 cannot fill the relay&amp;rsquo;s memory for a slow reader. The relay rewrites every
 source address: a frame names a stream or a port the session owns, never an
 address the browser chose.&lt;/p&gt;
-&lt;div role="img" aria-label="Diagram"&gt;
-&lt;pre class="mermaid hx:mt-6"&gt;
+&lt;div&gt;
+&lt;pre class="mermaid hx:mt-6" data-label="Diagram"&gt;
 sequenceDiagram
 participant A as alice/curl (engine A)
 participant R as wctr-relay
