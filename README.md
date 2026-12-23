@@ -41,7 +41,7 @@ against that release.
 | `layouts/_partials/custom/content-begin.html` | the outdated-version banner |
 | `layouts/_partials/favicons.html` | the brand's favicons |
 | `assets/css/custom.css` | the brand cyan as Hextra's primary colour, with its contrast measured |
-| `themes/hextra` | submodule: tannevaled/hextra at tag v0.20.0 |
+| `themes/hextra` | submodule: tannevaled/hextra at tag v0.26.0 |
 | `branding` | submodule: [go-wasmcontainers/brand](https://github.com/go-wasmcontainers/brand) |
 | `scripts/publish-version.sh` | puts one build into a `gh-pages` checkout and rewrites `versions.json`, `latest` and the root redirect |
 
