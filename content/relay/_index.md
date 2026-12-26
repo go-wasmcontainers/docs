@@ -9,17 +9,22 @@ tags: [relay, networking]
 through one relay that is also a **firewall**, with security groups modelled
 on OpenStack Neutron. It runs on the teacher's laptop for a classroom LAN, or
 on a server for remote students with OpenID Connect sign-in. Release
-**v0.2.0** of [go-wasmcontainers/relay](https://github.com/go-wasmcontainers/relay)
+**v0.4.7** of [go-wasmcontainers/relay](https://github.com/go-wasmcontainers/relay)
 covers milestones M-relay-1, M-relay-2 and M-relay-2b (the
 [live flow map]({{< relref "flowmap" >}})) of the
-[design]({{< relref "design/classroom-network" >}}).
+[design]({{< relref "design/classroom-network" >}}), and, since v0.4.0,
+[outbound egress]({{< relref "networking" >}}#outbound-egress-relay-v040-engine-v0520)
+to exact allowlisted hosts.
 
 {{< callout type="info" >}}
 **What works today**: the relay, its firewall, its control API, the
-`wctr-relay` command and the live flow map, tested natively and, for the
-flow map, in Chromium and Firefox. The engine does not use the relay yet (its
-network driver is being written), so containers in the playground cannot
-reach each other through it yet.
+`wctr-relay` command and the live flow map. The engine joins a class since
+v0.10.0 (`wctrd --relay`, see [Networking]({{< relref "networking" >}})), and
+the [playground]({{< relref "playground" >}}) since v0.3.0 (**Join class**), so
+the containers of two students can reach each other through the relay. For the
+playground, start the relay with
+`--cors-origin https://go-wasmcontainers.github.io` (relay v0.3.0 or later),
+and make sure each browser trusts the relay's certificate.
 {{< /callout >}}
 
 ## Install
@@ -29,7 +34,7 @@ Download the binary for your system from the
 the flow map), or build it:
 
 ```sh
-go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.2.0   # without the flow map page
+go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.7   # without the flow map page
 ```
 
 Pure Go, `CGO_ENABLED=0`; Linux, macOS and Windows.

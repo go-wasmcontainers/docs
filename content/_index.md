@@ -4,7 +4,7 @@ linkTitle: "Home"
 type: docs
 cascade:
   type: docs
-description: "A container engine whose containers are WASI modules, compatible with the Docker Engine API, in pure Go (CGO=0), with an in-browser playground planned for cloud and container training labs."
+description: "A container engine whose containers are WASI modules, compatible with the Docker Engine API, in pure Go (CGO=0), with an in-browser playground for cloud and container training labs."
 ---
 
 **go-wasmcontainers runs WASI modules as containers.** A container here is a
@@ -44,7 +44,7 @@ they will at work.
 - [Dashboard]({{< relref "dashboard" >}}): a graphical dashboard for the engine (v0.17.5)
 - [Getting started]({{< relref "getting-started" >}}): install, and a real session
 - [Networking]({{< relref "networking" >}}): sockets, DNS by container name and networks
-- [Build]({{< relref "build" >}}): `wctr build` from a Containerfile (build v0.4.0)
+- [Build]({{< relref "build" >}}): `wctr build` from a Containerfile (build v0.4.1)
 - [Compose]({{< relref "compose" >}}): multi-container applications, YAML, JSON or HCL2, with ports, restart policies and health checks (compose v0.7.0)
 - [Shell]({{< relref "shell" >}}): a POSIX shell for WASI containers (shell v0.5.1, coreutils v0.6.0)
 - [GPU]({{< relref "gpu" >}}): wasi-nn on the CPU and WebGPU, wasi:webgpu compute, rendering to surfaces and surface input (gpu v0.28.2)

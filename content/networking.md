@@ -189,15 +189,18 @@ userland proxy does, not iptables). UDP keeps one session per client, ended afte
   time, and at most 1024 bindings per container; the parsers are fuzzed.
 - No SCTP, and the source address the guest sees is its own, not the client's.
 
-**In the browser, `-p` is not available yet**: it is in progress, through a second
-origin (the host would be the page, not a machine). Engine v0.24.0 adds the
-groundwork, `portmap.Virtual`, published ports with no sockets, for an engine that
-runs in a page.
+**In the browser, `-p` works in the playground since v0.5.0**, with no sockets: the
+host is the page, not a machine. The engine keeps the published ports in
+`portmap.Virtual` (engine v0.24.0), and a second origin serves the container's
+pages in a tab of their own; see
+[Published ports in the playground]({{< relref "playground" >}}#published-ports--p).
 
 ## In the browser
 
-In the playground, nothing leaves the page: there is no route to the Internet or
-to the machine. Measured by `net bench` (200 sequential GETs, then one 8 MiB GET,
+In the playground, nothing leaves the page unless it joins a class: there is no
+route to the Internet or to the machine. A page that joins a class reaches the
+class network through the [relay]({{< relref "relay" >}}), within the rules the
+teacher sets. Measured by `net bench` (200 sequential GETs, then one 8 MiB GET,
 between two containers on the bridge) on an Apple M4 Max, under a load of 16 to
 19, so **indicative only**:
 
@@ -214,8 +217,8 @@ open item.
 
 ## Limitations
 
-- **`-p` is not in the browser yet** (in progress, through a second origin);
-  natively it exists since engine v0.22.0 (see above).
+- **In the browser, a port published with `-p` is reachable from that browser only**,
+  through the playground's second origin; no socket is opened on the machine.
 - A container on several networks binds to its primary address or to all of them
   (`0.0.0.0`), not to a secondary address alone.
 - Aliases work on in-engine networks only; no IPv6 on in-engine networks; no
