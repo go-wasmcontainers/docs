@@ -125,24 +125,18 @@ object.
 on an internal network when the network is created, when the driver is added and
 at every attach, even for a class whose relay says `policy: none`.
 
+**The class firewall refuses unreachable addresses too** (relay v0.4.7). An
+address the gateway would never dial (private, loopback, link-local or reserved,
+in the class network, or under `--egress-deny`) is refused by the firewall
+itself, whatever the class rules allow, and counted in `denied_private_range`.
+
 **Known limits.** Open follow-ups, to be read before relying on egress:
-[relay#20](https://github.com/go-wasmcontainers/relay/issues/20) (a refused
-CONNECT renews a pin),
-[#21](https://github.com/go-wasmcontainers/relay/issues/21) (one flow event per
-refused lookup frame),
-[#22](https://github.com/go-wasmcontainers/relay/issues/22) (the 443 egress
-firewall rule has no remote prefix),
-[#23](https://github.com/go-wasmcontainers/relay/issues/23) (HelloRetryRequest
-detection assumes an unsplit server record),
-[#24](https://github.com/go-wasmcontainers/relay/issues/24) (`deniedTLS` takes
-`Relay.mu` on the agent read goroutine),
-[#25](https://github.com/go-wasmcontainers/relay/issues/25) (`FuzzServeEgress`
-has no committed corpus),
-[#26](https://github.com/go-wasmcontainers/relay/issues/26) (the cut waits for a
-guest refresh and is lost on a relay restart), and
+[relay#26](https://github.com/go-wasmcontainers/relay/issues/26) (the cut waits
+for a guest refresh and is lost on a relay restart) and
 [engine#96](https://github.com/go-wasmcontainers/engine/issues/96) (late-Remote
-drivers, string cleaner, `LastDenied.Host`). The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.0/README.md#outbound-egress)
+drivers, string cleaner, `LastDenied.Host`). Run relay v0.4.7 or later: earlier
+versions have other egress defects, fixed since. The relay's
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.7/README.md#outbound-egress)
 has the full list of limits.
 
 ## The WASI host
