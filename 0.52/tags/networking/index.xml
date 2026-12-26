@@ -1552,25 +1552,24 @@ object.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;A relay network is never internal&lt;/strong&gt; (engine v0.52.0): a relay driver is refused
 on an internal network when the network is created, when the driver is added and
 at every attach, even for a class whose relay says &lt;code&gt;policy: none&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The class firewall refuses unreachable addresses too&lt;/strong&gt; (relay v0.4.7). An
+address that belongs to no container of the class, and that the gateway would
+never dial (private, loopback, link-local or reserved, an unassigned address of
+the class network, or one under &lt;code&gt;--egress-deny&lt;/code&gt;), is refused by the firewall
+itself, even when the class rules allow the flow. Such a flow is counted in
+&lt;code&gt;denied_private_range&lt;/code&gt;; one that the class rules already refuse is counted in
+&lt;code&gt;denied_not_allowlisted&lt;/code&gt;. Traffic between containers of the class is not
+affected: it follows the class rules.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Known limits.&lt;/strong&gt; Open follow-ups, to be read before relying on egress:
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/20" target="_blank" rel="noopener"&gt;relay#20&lt;/a&gt; (a refused
-CONNECT renews a pin),
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/21" target="_blank" rel="noopener"&gt;#21&lt;/a&gt; (one flow event per
-refused lookup frame),
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/22" target="_blank" rel="noopener"&gt;#22&lt;/a&gt; (the 443 egress
-firewall rule has no remote prefix),
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/23" target="_blank" rel="noopener"&gt;#23&lt;/a&gt; (HelloRetryRequest
-detection assumes an unsplit server record),
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/24" target="_blank" rel="noopener"&gt;#24&lt;/a&gt; (&lt;code&gt;deniedTLS&lt;/code&gt; takes
-&lt;code&gt;Relay.mu&lt;/code&gt; on the agent read goroutine),
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/25" target="_blank" rel="noopener"&gt;#25&lt;/a&gt; (&lt;code&gt;FuzzServeEgress&lt;/code&gt;
-has no committed corpus),
-&lt;a href="https://github.com/go-wasmcontainers/relay/issues/26" target="_blank" rel="noopener"&gt;#26&lt;/a&gt; (the cut waits for a
-guest refresh and is lost on a relay restart), and
+&lt;a href="https://github.com/go-wasmcontainers/relay/issues/26" target="_blank" rel="noopener"&gt;relay#26&lt;/a&gt; (the cut waits
+for a guest refresh and is lost on a relay restart) and
 &lt;a href="https://github.com/go-wasmcontainers/engine/issues/96" target="_blank" rel="noopener"&gt;engine#96&lt;/a&gt; (late-Remote
-drivers, string cleaner, &lt;code&gt;LastDenied.Host&lt;/code&gt;). The relay&amp;rsquo;s
-&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.0/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
-has the full list of limits.&lt;/p&gt;
+drivers, string cleaner, &lt;code&gt;LastDenied.Host&lt;/code&gt;). Write &lt;code&gt;--egress-deny&lt;/code&gt; prefixes in
+plain IPv4 form: an IPv4-mapped one (&lt;code&gt;::ffff:93.184.216.0/120&lt;/code&gt;) is accepted but
+denies nothing. Run relay v0.4.7 or later: earlier versions have other egress
+defects, fixed since. The relay&amp;rsquo;s
+&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.7/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
+describes the design limits.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="the-wasi-host"&gt;The WASI host&lt;span class="hx:absolute hx:-mt-20" id="the-wasi-host"&gt;&lt;/span&gt;
 &lt;a href="#the-wasi-host" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctrd --wasi engine&lt;/code&gt; is the default, because sockets need it. &lt;code&gt;wctrd --wasi wazero&lt;/code&gt; gives no network.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="published-ports-engine-v0220-native"&gt;Published ports (engine v0.22.0, native)&lt;span class="hx:absolute hx:-mt-20" id="published-ports-engine-v0220-native"&gt;&lt;/span&gt;
