@@ -7,10 +7,10 @@ tags: [limits]
 
 ## Playground
 
-The playground (v0.12.4) takes one `wctr` command per
+The playground (v0.12.12) takes one `wctr` command per
 line, with no pipes in that line. It has `exec`, a shell (the `shell` image),
 typing into `exec -i`, and `run -it` and `start -ai` (its end-to-end test runs
-`wctr run --rm -it shell`). Its dashboard is v0.15.2, so GPU panes send input
+`wctr run --rm -it shell`). Its dashboard is v0.17.4, so GPU panes send input
 there (click a pane to focus it; vertex buffers and depth-stencil are not served). `-p` works in the
 browser since v0.5.0, in a tab of its own, for HTTP and (v0.6.0) WebDAV methods;
 there is no UDP and no raw TCP from outside the page. Networks

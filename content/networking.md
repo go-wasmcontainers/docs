@@ -70,8 +70,9 @@ $ wctr run -d --name db --network backend netprobe serve 5432
   (remote endpoint) network cannot be internal: it is refused.
 - **It stays closed** (engine v0.53.0). A driver that turns out to be a remote
   one after a container joined is refused from the next operation on, and the
-  container's open sockets on that network are closed then. A `Read` or `Accept`
-  already waiting, with nothing else happening, waits until that next operation.
+  container's open sockets on that network are closed then. With nothing else
+  happening, a waiting `Read` or `Accept` keeps waiting until that next
+  operation; a connection that an `Accept` then receives is refused.
 - **No published ports.** A container whose networks are all internal publishes
   no port (`-p` is silently inert, as in Docker), on start and as networks are
   connected and disconnected while it runs.
@@ -128,9 +129,10 @@ object.
 **The last refusal** is `Counters.LastDenied`: a `Host`, a `Reason` and a time.
 Since engine v0.53.0, `Host` is a host name, an IP address or empty, and a
 refusal the relay reports with a reason but no host is shown with an empty
-`Host`; before, it was not shown at all. The relay names no host outside the
-allowlist, so expect an empty `Host` for those. The names and reasons come from
-the relay and stay untrusted text: the engine removes characters that could
+`Host`; before, it was not shown at all. The relay names only allowlisted host
+names and IP addresses: a refused name outside the allowlist is shown with an
+empty `Host`, a refused address is shown as it is. The names and reasons come
+from the relay and stay untrusted text: the engine removes characters that could
 disguise them, but a program that displays them must still escape them.
 
 **A relay network is never internal** (engine v0.52.0): a relay driver is refused

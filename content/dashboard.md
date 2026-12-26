@@ -9,7 +9,8 @@ tags: [dashboard]
 and a `wctr` terminal — built with [go-widgets](https://github.com/go-widgets),
 running in the browser on the same engine and API as `wctr`. Every action
 shows the `wctr` command it stands for.** This page describes dashboard
-v0.15.2, the latest release, which the playground ships.
+v0.15.2. The latest release is v0.17.5, and the playground ships v0.17.4; the
+main addition since is a choice of theme, kept between visits (v0.17.0).
 
 ## Keyboard
 
@@ -82,7 +83,7 @@ On a page that offers `window.__wctrCompose` (the playground), the tab also has
   `webgpu.SurfaceInput`. A press on a pane's frame gives it the focus (drawn in the
   accent colour); only the focused pane sends keys, and it takes every key except
   F6, which leaves it. Pointer moves are coalesced to one per surface per frame. A
-  closed surface takes no input. The playground used dashboard v0.8.0 from playground v0.6.0; it now uses v0.15.2.
+  closed surface takes no input. The playground used dashboard v0.8.0 from playground v0.6.0; it now uses v0.17.4.
 - **Mouse buttons and pointer lock** (v0.11.0, gpu v0.14.0): a pane also sends
   `button-down` and `button-up` (0 left, 1 middle, 2 right; the left button also
   as a pointer down and up). A guest that asks for the pointer lock is reported to

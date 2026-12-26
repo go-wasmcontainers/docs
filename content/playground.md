@@ -1,17 +1,18 @@
 ---
 title: "Playground"
 weight: 5
-description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.12.4: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
+description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.12.12: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
 tags: [playground]
 ---
 
 **<https://go-wasmcontainers.github.io/playground/>** is a dashboard of WASI
 containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.4**
-(see [What is new in v0.12.0](#what-is-new-in-v0120); v0.12.1 to v0.12.4 are
-dependency updates, and a bound on the audio voices buffer in v0.12.2). It is
-built on engine v0.52.0, dashboard v0.15.2, compose v0.7.0 and gpu v0.26.0. The
+`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.12.12**
+(see [What is new in v0.12.0](#what-is-new-in-v0120); the releases since are
+fixes and dependency updates, with a bound on the audio voices buffer in v0.12.2
+and a choice of theme, kept between visits, from dashboard v0.17.0 in v0.12.6).
+It is built on engine v0.52.3, dashboard v0.17.4, compose v0.7.0 and gpu v0.28.2. The
 notes headed "What is new in" or "What was new in" say what one release added;
 the sections from "Published ports" on (published ports, the file server,
 completion and editing, what you can type, images and the rest) describe the page
@@ -19,7 +20,7 @@ as it is now.
 
 ## What is new in v0.12.0
 
-This section describes v0.12.0; the live playground is v0.12.4.
+This section describes v0.12.0; the live playground is v0.12.12.
 
 ### Quake plays sound, and the Sound panel's mute covers it
 
@@ -31,7 +32,7 @@ container's stream. Sound stays opt-in (`--audio`).
 
 ## What is new in v0.11.0
 
-This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.12.4.
+This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.12.12.
 
 ### Compose import and export in the Topology tab
 
@@ -250,8 +251,8 @@ The line editor and its completion are the package `cli/lineedit` of the
 engine: pure Go, usable by anyone who embeds the engine's CLI. Since engine
 v0.31.0, `cli/lineedit` is a thin adapter over a line-editor module of its own that the
 guest shell uses too; at engine v0.52.0 that module is
-`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.12.4) is built on
-engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
+`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.12.12) is built on
+engine v0.52.3 (dashboard v0.17.4, compose v0.7.0, gpu v0.28.2).
 
 ## What you can type
 
@@ -259,7 +260,7 @@ engine v0.52.0 (dashboard v0.15.2, compose v0.7.0, gpu v0.26.0).
 `start`, `stop`, `restart`, `diff`, `stats`, `events`, `volume`, `network`,
 `port`, `version`, `commit`, `tag` and `system df|prune`, plus `help` and
 `clear`. (The page's `help` text does not list `port`, `version`, `commit` and
-`tag`; they are in the engine's `cli` package that the page runs, v0.52.0.) `exec`, `attach`, `build`,
+`tag`; they are in the engine's `cli` package that the page runs, v0.52.3.) `exec`, `attach`, `build`,
 `compose` are there too, and so is `models`, typed on its own like `help`
 (see the notes above). `run` takes `--rm`, `-d`, `--name`,
 `-e`, `-w`, `-m`, `--entrypoint`, `-v NAME:/path[:ro]`, `--network NAME`,

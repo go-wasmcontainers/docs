@@ -11,7 +11,7 @@ rendering, on WebGPU in the browser and on the CPU natively. Pure Go. The design
 and its references are in
 [docs/DESIGN.md](https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md).
 
-**Status (gpu v0.26.0): inference, compute, rendering, surface input, the batched command stream, and a submit and a frame the guest can start without waiting for them exist.**
+**Status (gpu v0.26.0): inference, compute, rendering, surface input, the batched command stream, and a submit and a frame the guest can start without waiting for them exist.** The latest release is v0.28.2.
 
 | Part | State |
 |---|---|
