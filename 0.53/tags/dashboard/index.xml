@@ -3,8 +3,10 @@
 and a &lt;code&gt;wctr&lt;/code&gt; terminal — built with &lt;a href="https://github.com/go-widgets" target="_blank" rel="noopener"&gt;go-widgets&lt;/a&gt;,
 running in the browser on the same engine and API as &lt;code&gt;wctr&lt;/code&gt;. Every action
 shows the &lt;code&gt;wctr&lt;/code&gt; command it stands for.&lt;/strong&gt; This page describes dashboard
-v0.15.2. The latest release is v0.17.5, and the playground ships v0.17.4; the
-main addition since is a choice of theme, kept between visits (v0.17.0).&lt;/p&gt;
+v0.15.2. The latest release is v0.17.6, and the playground ships v0.17.4; the
+main addition since is a choice of theme, kept between visits (v0.17.0). From
+v0.17.6, a sound change made from a Surfaces pane that the page refuses is shown
+on the error line.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="keyboard"&gt;Keyboard&lt;span class="hx:absolute hx:-mt-20" id="keyboard"&gt;&lt;/span&gt;
 &lt;a href="#keyboard" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;F6 moves between the navigation and the view&amp;rsquo;s main widget, Tab and Shift-Tab
 between controls, the arrows inside lists and tables, and Alt+1…7 switch views.
@@ -22,7 +24,8 @@ shows each network&amp;rsquo;s egress policy and its allowed ports, and an engin
 reports no policy shows &lt;code&gt;no egress reported&lt;/code&gt;;&lt;/li&gt;
 &lt;li&gt;select a node or an edge for its detail in the right pane. What a relay reports
 (its operator, the last denied host) is text from a third party: it is cleaned
-and the denied host is labelled &lt;em&gt;unverified text&lt;/em&gt;;&lt;/li&gt;
+and the denied host is labelled &lt;em&gt;unverified text&lt;/em&gt;. From v0.17.6, on engine
+v0.53.0 or later, a refusal the relay reports without a host is shown with its reason, as &lt;code&gt;unnamed host&lt;/code&gt;;&lt;/li&gt;
 &lt;li&gt;a container with a sound stream shows a speaker toggle (on, or crossed out when
 muted) and its level; &lt;strong&gt;Mute&lt;/strong&gt;, &lt;strong&gt;Mute project&lt;/strong&gt; and &lt;strong&gt;Mute all&lt;/strong&gt; use the gain
 nodes of the Surfaces panes (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/audio/"&gt;Sound&lt;/a&gt;);&lt;/li&gt;

@@ -1,7 +1,8 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>go-wasmcontainers – Build</title><link>https://go-wasmcontainers.github.io/docs/0.53/tags/build/</link><description>Recent content in Build on go-wasmcontainers</description><generator>Hugo -- gohugo.io</generator><language>en</language><atom:link href="https://go-wasmcontainers.github.io/docs/0.53/tags/build/index.xml" rel="self" type="application/rss+xml"/><item><title>Build</title><link>https://go-wasmcontainers.github.io/docs/0.53/build/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://go-wasmcontainers.github.io/docs/0.53/build/</guid><description>
 &lt;p&gt;&lt;strong&gt;&lt;code&gt;wctr build&lt;/code&gt; builds OCI images from a Containerfile (or a Dockerfile, same
 syntax) for the engine.&lt;/strong&gt; It is the separate module
-&lt;a href="https://github.com/go-wasmcontainers/build" target="_blank" rel="noopener"&gt;go-wasmcontainers/build&lt;/a&gt; (v0.4.0),
+&lt;a href="https://github.com/go-wasmcontainers/build" target="_blank" rel="noopener"&gt;go-wasmcontainers/build&lt;/a&gt; (latest
+release v0.4.1, which only updates its dependencies; &lt;code&gt;wctr&lt;/code&gt; v0.5.1 has v0.4.0 built in),
 which drives the engine through its API, the way BuildKit sits beside a
 container daemon: each step runs in a container made from the previous step&amp;rsquo;s
 image, which is then committed. Pure Go, so it also runs in the browser.&lt;/p&gt;

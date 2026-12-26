@@ -421,7 +421,9 @@ containers at once.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="not-yet"&gt;Not yet&lt;span class="hx:absolute hx:-mt-20" id="not-yet"&gt;&lt;/span&gt;
 &lt;a href="#not-yet" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;One &lt;code&gt;wctr&lt;/code&gt; command per line (pipes need the &lt;code&gt;shell&lt;/code&gt; image&amp;rsquo;s &lt;code&gt;sh&lt;/code&gt;); vertex buffers and
 depth-stencil are not served to GPU guests; published ports are HTTP and WebDAV only, shown
-in a tab, with no UDP and no raw TCP from outside the page. Networks stay inside the page: there is no route to the Internet. Ctrl-C
+in a tab, with no UDP and no raw TCP from outside the page. Containers&amp;rsquo; networks stay inside the page, with no route to the
+Internet; once the page joins a class, the containers run on the class network
+(&lt;code&gt;--network class&lt;/code&gt;), and only those, reach it. Ctrl-C
 stops waiting for a container but leaves it running. See
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/limitations/"&gt;Limitations&lt;/a&gt; and the &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/roadmap/"&gt;roadmap&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="speed"&gt;Speed&lt;span class="hx:absolute hx:-mt-20" id="speed"&gt;&lt;/span&gt;

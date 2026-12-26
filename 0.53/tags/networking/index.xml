@@ -1630,10 +1630,15 @@ host is the page, not a machine. The engine keeps the published ports in
 pages in a tab of their own; see
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#published-ports--p"&gt;Published ports in the playground&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="in-the-browser"&gt;In the browser&lt;span class="hx:absolute hx:-mt-20" id="in-the-browser"&gt;&lt;/span&gt;
-&lt;a href="#in-the-browser" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In the playground, nothing leaves the page unless it joins a class: there is no
-route to the Internet or to the machine. A page that joins a class reaches the
-class network through the &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/"&gt;relay&lt;/a&gt;, within the rules the
-teacher sets. Measured by &lt;code&gt;net bench&lt;/code&gt; (200 sequential GETs, then one 8 MiB GET,
+&lt;a href="#in-the-browser" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In the playground, containers&amp;rsquo; traffic stays inside the page: they have no route
+to the Internet or to the machine. Once the page joins a class, the containers run
+on the class network (&lt;code&gt;--network class&lt;/code&gt;), and only those, reach it through the
+&lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/"&gt;relay&lt;/a&gt;, within the rules the teacher sets.
+Within those same rules, the other members of the class can reach these containers
+too. The page itself does make requests of its own:
+for one, it downloads a language model&amp;rsquo;s weights from Hugging Face the first time
+a container asks for them with &lt;code&gt;--model&lt;/code&gt; (see
+&lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/"&gt;Playground&lt;/a&gt;). Measured by &lt;code&gt;net bench&lt;/code&gt; (200 sequential GETs, then one 8 MiB GET,
 between two containers on the bridge) on an Apple M4 Max, under a load of 16 to
 19, so &lt;strong&gt;indicative only&lt;/strong&gt;:&lt;/p&gt;
 &lt;table&gt;
