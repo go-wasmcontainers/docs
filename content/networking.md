@@ -125,25 +125,25 @@ object.
 on an internal network when the network is created, when the driver is added and
 at every attach, even for a class whose relay says `policy: none`.
 
+**The class firewall refuses unreachable addresses too** (relay v0.4.7). An
+address that belongs to no container of the class, and that the gateway would
+never dial (private, loopback, link-local or reserved, an unassigned address of
+the class network, or one under `--egress-deny`), is refused by the firewall
+itself, even when the class rules allow the flow. Such a flow is counted in
+`denied_private_range`; one that the class rules already refuse is counted in
+`denied_not_allowlisted`. Traffic between containers of the class is not
+affected: it follows the class rules.
+
 **Known limits.** Open follow-ups, to be read before relying on egress:
-[relay#20](https://github.com/go-wasmcontainers/relay/issues/20) (a refused
-CONNECT renews a pin),
-[#21](https://github.com/go-wasmcontainers/relay/issues/21) (one flow event per
-refused lookup frame),
-[#22](https://github.com/go-wasmcontainers/relay/issues/22) (the 443 egress
-firewall rule has no remote prefix),
-[#23](https://github.com/go-wasmcontainers/relay/issues/23) (HelloRetryRequest
-detection assumes an unsplit server record),
-[#24](https://github.com/go-wasmcontainers/relay/issues/24) (`deniedTLS` takes
-`Relay.mu` on the agent read goroutine),
-[#25](https://github.com/go-wasmcontainers/relay/issues/25) (`FuzzServeEgress`
-has no committed corpus),
-[#26](https://github.com/go-wasmcontainers/relay/issues/26) (the cut waits for a
-guest refresh and is lost on a relay restart), and
+[relay#26](https://github.com/go-wasmcontainers/relay/issues/26) (the cut waits
+for a guest refresh and is lost on a relay restart) and
 [engine#96](https://github.com/go-wasmcontainers/engine/issues/96) (late-Remote
-drivers, string cleaner, `LastDenied.Host`). The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.0/README.md#outbound-egress)
-has the full list of limits.
+drivers, string cleaner, `LastDenied.Host`). Write `--egress-deny` prefixes in
+plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
+denies nothing. Run relay v0.4.7 or later: earlier versions have other egress
+defects, fixed since. The relay's
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.7/README.md#outbound-egress)
+describes the design limits.
 
 ## The WASI host
 
