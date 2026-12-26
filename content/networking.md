@@ -68,6 +68,11 @@ $ wctr run -d --name db --network backend netprobe serve 5432
 - **It fails closed.** An internal network accepts only a driver that positively
   declares it has no egress; a driver that says nothing is refused. A relay
   (remote endpoint) network cannot be internal: it is refused.
+- **It stays closed** (engine v0.53.0). A driver that turns out to be a remote
+  one after a container joined is refused from the next operation on, and the
+  container's open sockets on that network are closed then. With nothing else
+  happening, a waiting `Read` or `Accept` keeps waiting until that next
+  operation; a connection that an `Accept` then receives is refused.
 - **No published ports.** A container whose networks are all internal publishes
   no port (`-p` is silently inert, as in Docker), on start and as networks are
   connected and disconnected while it runs.
@@ -118,8 +123,17 @@ extension; Docker has none): `Policy` (`none`, `internal`, `gateway` or
 `unknown`), `Gateway` (the relay's origin, the operator, `up` or `down`, and that
 destinations are logged), `Allowlist`, `Limits` and `Counters`. **`Limits`,
 `Counters` and `Allowlist` are as of join**: the relay states its egress once, in
-its Welcome, and v0.4.0 has no refresh message. `GET /networks` carries the same
+its Welcome, and has no message to refresh it. `GET /networks` carries the same
 object.
+
+**The last refusal** is `Counters.LastDenied`: a `Host`, a `Reason` and a time.
+Since engine v0.53.0, `Host` is a host name, an IP address or empty, and a
+refusal the relay reports with a reason but no host is shown with an empty
+`Host`; before, it was not shown at all. The relay names only allowlisted host
+names and IP addresses: a refused name outside the allowlist is shown with an
+empty `Host`, a refused address is shown as it is. The names and reasons come
+from the relay and stay untrusted text: the engine removes characters that could
+disguise them, but a program that displays them must still escape them.
 
 **A relay network is never internal** (engine v0.52.0): a relay driver is refused
 on an internal network when the network is created, when the driver is added and
@@ -137,8 +151,9 @@ affected: it follows the class rules.
 **Known limits.** Open follow-ups, to be read before relying on egress:
 [relay#26](https://github.com/go-wasmcontainers/relay/issues/26) (the cut waits
 for a guest refresh and is lost on a relay restart) and
-[engine#96](https://github.com/go-wasmcontainers/engine/issues/96) (late-Remote
-drivers, string cleaner, `LastDenied.Host`). Write `--egress-deny` prefixes in
+[engine#96](https://github.com/go-wasmcontainers/engine/issues/96) (the state is
+as of join, a relay's refusal has no state of its own, and the port of the last
+refusal is not reported). Write `--egress-deny` prefixes in
 plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
 denies nothing. Run relay v0.4.7 or later: earlier versions have other egress
 defects, fixed since. The relay's
@@ -174,15 +189,18 @@ userland proxy does, not iptables). UDP keeps one session per client, ended afte
   time, and at most 1024 bindings per container; the parsers are fuzzed.
 - No SCTP, and the source address the guest sees is its own, not the client's.
 
-**In the browser, `-p` is not available yet**: it is in progress, through a second
-origin (the host would be the page, not a machine). Engine v0.24.0 adds the
-groundwork, `portmap.Virtual`, published ports with no sockets, for an engine that
-runs in a page.
+**In the browser, `-p` works in the playground since v0.5.0**, with no sockets: the
+host is the page, not a machine. The engine keeps the published ports in
+`portmap.Virtual` (engine v0.24.0), and a second origin serves the container's
+pages in a tab of their own; see
+[Published ports in the playground]({{< relref "playground" >}}#published-ports--p).
 
 ## In the browser
 
-In the playground, nothing leaves the page: there is no route to the Internet or
-to the machine. Measured by `net bench` (200 sequential GETs, then one 8 MiB GET,
+In the playground, nothing leaves the page unless it joins a class: there is no
+route to the Internet or to the machine. A page that joins a class reaches the
+class network through the [relay]({{< relref "relay" >}}), within the rules the
+teacher sets. Measured by `net bench` (200 sequential GETs, then one 8 MiB GET,
 between two containers on the bridge) on an Apple M4 Max, under a load of 16 to
 19, so **indicative only**:
 
@@ -199,8 +217,8 @@ open item.
 
 ## Limitations
 
-- **`-p` is not in the browser yet** (in progress, through a second origin);
-  natively it exists since engine v0.22.0 (see above).
+- **In the browser, a port published with `-p` is reachable from that browser only**,
+  through the playground's second origin; no socket is opened on the machine.
 - A container on several networks binds to its primary address or to all of them
   (`0.0.0.0`), not to a secondary address alone.
 - Aliases work on in-engine networks only; no IPv6 on in-engine networks; no
