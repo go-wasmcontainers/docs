@@ -197,10 +197,15 @@ pages in a tab of their own; see
 
 ## In the browser
 
-In the playground, nothing leaves the page unless it joins a class: there is no
-route to the Internet or to the machine. A page that joins a class reaches the
-class network through the [relay]({{< relref "relay" >}}), within the rules the
-teacher sets. Measured by `net bench` (200 sequential GETs, then one 8 MiB GET,
+In the playground, containers' traffic stays inside the page: they have no route
+to the Internet or to the machine. Once the page joins a class, the containers run
+on the class network (`--network class`), and only those, reach it through the
+[relay]({{< relref "relay" >}}), within the rules the teacher sets.
+Within those same rules, the other members of the class can reach these containers
+too. The page itself does make requests of its own:
+for one, it downloads a language model's weights from Hugging Face the first time
+a container asks for them with `--model` (see
+[Playground]({{< relref "playground" >}})). Measured by `net bench` (200 sequential GETs, then one 8 MiB GET,
 between two containers on the bridge) on an Apple M4 Max, under a load of 16 to
 19, so **indicative only**:
 

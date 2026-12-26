@@ -9,8 +9,10 @@ tags: [dashboard]
 and a `wctr` terminal — built with [go-widgets](https://github.com/go-widgets),
 running in the browser on the same engine and API as `wctr`. Every action
 shows the `wctr` command it stands for.** This page describes dashboard
-v0.15.2. The latest release is v0.17.5, and the playground ships v0.17.4; the
-main addition since is a choice of theme, kept between visits (v0.17.0).
+v0.15.2. The latest release is v0.17.6, and the playground ships v0.17.4; the
+main addition since is a choice of theme, kept between visits (v0.17.0). From
+v0.17.6, a sound change made from a Surfaces pane that the page refuses is shown
+on the error line.
 
 ## Keyboard
 
@@ -32,7 +34,8 @@ engine as a graph you can zoom (Zoom out, Zoom in, Fit):
   reports no policy shows `no egress reported`;
 - select a node or an edge for its detail in the right pane. What a relay reports
   (its operator, the last denied host) is text from a third party: it is cleaned
-  and the denied host is labelled *unverified text*;
+  and the denied host is labelled *unverified text*. From v0.17.6, on engine
+  v0.53.0 or later, a refusal the relay reports without a host is shown with its reason, as `unnamed host`;
 - a container with a sound stream shows a speaker toggle (on, or crossed out when
   muted) and its level; **Mute**, **Mute project** and **Mute all** use the gain
   nodes of the Surfaces panes (see [Sound]({{< relref "audio" >}}));

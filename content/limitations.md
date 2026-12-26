@@ -13,8 +13,9 @@ typing into `exec -i`, and `run -it` and `start -ai` (its end-to-end test runs
 `wctr run --rm -it shell`). Its dashboard is v0.17.4, so GPU panes send input
 there (click a pane to focus it; vertex buffers and depth-stencil are not served). `-p` works in the
 browser since v0.5.0, in a tab of its own, for HTTP and (v0.6.0) WebDAV methods;
-there is no UDP and no raw TCP from outside the page. Networks
-stay inside the page: no Internet. Ctrl-C stops waiting for a container but leaves it running.
+there is no UDP and no raw TCP from outside the page. Containers' networks
+stay inside the page, with no Internet; once the page joins a class, the containers
+run on the class network (`--network class`), and only those, reach it. Ctrl-C stops waiting for a container but leaves it running.
 Each container is bounded: 256 MiB of memory, a 5-minute run, 64 MiB of writes,
 4 MiB of logs, and 64 containers at once.
 

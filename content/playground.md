@@ -362,7 +362,9 @@ containers at once.
 
 One `wctr` command per line (pipes need the `shell` image's `sh`); vertex buffers and
 depth-stencil are not served to GPU guests; published ports are HTTP and WebDAV only, shown
-in a tab, with no UDP and no raw TCP from outside the page. Networks stay inside the page: there is no route to the Internet. Ctrl-C
+in a tab, with no UDP and no raw TCP from outside the page. Containers' networks stay inside the page, with no route to the
+Internet; once the page joins a class, the containers run on the class network
+(`--network class`), and only those, reach it. Ctrl-C
 stops waiting for a container but leaves it running. See
 [Limitations]({{< relref "limitations" >}}) and the [roadmap]({{< relref "roadmap" >}}).
 

@@ -41,7 +41,7 @@ they will at work.
 ## Pages
 
 - [Playground]({{< relref "playground" >}}): `wctr` in a browser tab
-- [Dashboard]({{< relref "dashboard" >}}): a graphical dashboard for the engine (v0.17.5)
+- [Dashboard]({{< relref "dashboard" >}}): a graphical dashboard for the engine (v0.17.6)
 - [Getting started]({{< relref "getting-started" >}}): install, and a real session
 - [Networking]({{< relref "networking" >}}): sockets, DNS by container name and networks
 - [Build]({{< relref "build" >}}): `wctr build` from a Containerfile (build v0.4.1)
@@ -69,7 +69,7 @@ they will at work.
 | [shell](https://github.com/go-wasmcontainers/shell) | v0.5.1 released (a line editor on a terminal, now the engine's shared `lineedit`, with Tab completion; `wasix/v0.1.1` with `wasix/exec`; runs on engine v0.17.0 or later; public base image `ghcr.io/go-wasmcontainers/shell:0.5.1` (`:0.5.0` stays published), with coreutils v0.6.0) |
 | [gpu](https://github.com/go-wasmcontainers/gpu) | v0.28.2 released (wasi-nn, wasi:webgpu compute, rendering to surfaces, surface input, the batched command stream) |
 | [playground](https://github.com/go-wasmcontainers/playground) | v0.12.12 released, live in the browser |
-| [dashboard](https://github.com/go-wasmcontainers/dashboard) | v0.17.5 released (Topology tab, sound controls, Open shell; surface input for GPU panes); [live demo](https://go-wasmcontainers.github.io/dashboard/) |
+| [dashboard](https://github.com/go-wasmcontainers/dashboard) | v0.17.6 released (Topology tab, sound controls, Open shell; surface input for GPU panes); [live demo](https://go-wasmcontainers.github.io/dashboard/) |
 | [docs](https://github.com/go-wasmcontainers/docs) | this site |
 | [go-wasmcontainers.github.io](https://github.com/go-wasmcontainers/go-wasmcontainers.github.io) | the landing page |
 | [brand](https://github.com/go-wasmcontainers/brand) | logo, icons and social images |

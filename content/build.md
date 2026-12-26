@@ -1,13 +1,14 @@
 ---
 title: "Build"
 weight: 24
-description: "wctr build: OCI images from a Containerfile or Dockerfile, for WASI. Build v0.4.0, built into wctr, with shell-form RUN and live step output."
+description: "wctr build: OCI images from a Containerfile or Dockerfile, for WASI. Built into wctr, with shell-form RUN and live step output."
 tags: [build]
 ---
 
 **`wctr build` builds OCI images from a Containerfile (or a Dockerfile, same
 syntax) for the engine.** It is the separate module
-[go-wasmcontainers/build](https://github.com/go-wasmcontainers/build) (v0.4.0),
+[go-wasmcontainers/build](https://github.com/go-wasmcontainers/build) (latest
+release v0.4.1, which only updates its dependencies; `wctr` v0.5.1 has v0.4.0 built in),
 which drives the engine through its API, the way BuildKit sits beside a
 container daemon: each step runs in a container made from the previous step's
 image, which is then committed. Pure Go, so it also runs in the browser.
