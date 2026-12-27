@@ -216,12 +216,19 @@ v0.53.3).
 A stopping `wctrd` does not remove the socket of a new daemon that has taken its
 path in the meantime (engine v0.53.3).
 
-**One `wctrd` per data root** (engine v0.53.4). `wctrd` locks its data root
-before it reads or writes anything there. One started while another holds the
-lock waits up to 30 seconds for it to stop, so that it can replace a daemon that
-is still stopping. If the lock is still held, it refuses to start (`another
-wctrd uses data root …`) and leaves the first one's containers alone. To run two
-daemons, give each its own `--data-root` and its own socket (`-H`).
+### One `wctrd` per data root
+
+Since engine v0.53.4, `wctrd` locks its data root before it reads or writes
+anything there. One started while another holds the lock prints
+`…; waiting up to 30s for it to stop` and waits, so that it can replace a daemon
+that is still stopping. If the lock is still held after that, it refuses to start
+(`another wctrd uses data root … (still locked after 30s)`) and leaves the first
+one's containers alone.
+
+If you did not mean to run two daemons, stop the first one (see
+[Stopping `wctrd`](#stopping-wctrd)), then start again. To run two, give each its
+own `--data-root` and its own socket (`-H`), and point `wctr` at the second
+socket with `WCTR_HOST`. The second data root starts with no images.
 
 The operating system drops the lock when the process dies, however it dies. The
 lock is on `wctrd.lock` in the data root: leave that file in place. A data root
@@ -231,7 +238,10 @@ package gets no lock and has to see to it itself.
 
 **When you upgrade from v0.53.3 or earlier**, stop the old `wctrd` and wait
 until it has exited before you start the new one. The old one takes no lock, so
-the new one cannot see it.
+the new one cannot see it: it records the old one's running containers as exited
+and removes the `--rm` ones, even when it then refuses to start with `another
+daemon is listening on …`. The other way round is no safer: an older `wctrd`
+started while a newer one runs ignores the lock.
 
 ### Bounds on untrusted content
 
