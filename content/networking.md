@@ -22,7 +22,7 @@ engine's repository, not a published image. Build it once, with Go and a running
 `wctrd` (see [Getting started]({{< relref "getting-started" >}})):
 
 ```sh
-git clone --depth 1 --branch v0.53.5 https://github.com/go-wasmcontainers/engine
+git clone --depth 1 --branch v0.53.6 https://github.com/go-wasmcontainers/engine
 cd engine/testdata/wasm/netprobe
 GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
 printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
@@ -305,7 +305,8 @@ yet sent when the wait ends, and a UDP reply still inside a published port's
 proxy. On a relay network, the container's own connections, to other members or
 outside, are cut when it is detached, so the 1-second wait does not protect them.
 If the data matters, have the program wait for the other side to confirm that it
-has everything before it exits.
+has everything before it exits. Before you run `wctr stop`, let the program
+finish what it is sending.
 
 ## In the browser
 

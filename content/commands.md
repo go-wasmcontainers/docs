@@ -69,7 +69,7 @@ process its own stdin and terminal. They use Docker's fields `Config.Tty`,
   blocks on stdin (v0.29.1).
 - These commands are in engine v0.30.0's `cli` package. `cmd/wctr` v0.2.0
   required engine v0.22.0 and does not have them; **`cmd/wctr` v0.3.0 requires
-  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.5) serves the API.
+  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.6) serves the API.
 
 ## For builders (v0.12.0, API only for now)
 
@@ -199,7 +199,7 @@ image (the [shell]({{< relref "shell" >}}) image has one).
 | Flag | Meaning | Default |
 |---|---|---|
 | `-H`, `--host unix:///path` | the socket to serve (unix only; TCP is refused, the API has no authentication) | `unix:///var/run/wctr.sock` |
-| `--data-root` | where images and containers are kept; one `wctrd` at a time (engine v0.53.4) | `$XDG_DATA_HOME/wasmcontainers`, else `~/.local/share/wasmcontainers` |
+| `--data-root` | where images, containers, volumes, networks and the relay session token are kept; one `wctrd` at a time (engine v0.53.4) | `$XDG_DATA_HOME/wasmcontainers`, else `~/.local/share/wasmcontainers` |
 | `--memory` | linear-memory limit per container | `256m` |
 | `--run-timeout` | wall-clock limit per run (`0` = none) | `10m` |
 | `--storage-quota` | bytes a container may write | `256m` |
@@ -240,10 +240,20 @@ package gets no lock and has to see to it itself.
 
 **When you upgrade from v0.53.3 or earlier**, stop the old `wctrd` and wait
 until it has exited before you start the new one. The old one takes no lock, so
-the new one cannot see it: it records the old one's running containers as exited
-and removes the `--rm` ones, even when it then refuses to start with `another
-daemon is listening on …`. The other way round is no safer: an older `wctrd`
-started while a newer one runs ignores the lock.
+the new one can see it only through the socket:
+
+- **Same socket**: since engine v0.53.6, the new one refuses to start (`another
+  daemon is listening on …`) and leaves the old one's containers alone. v0.53.4
+  and v0.53.5 refuse too, but only after the damage described next.
+- **Another socket, same data root**: the new one records the old one's running
+  containers as exited and removes the `--rm` ones.
+
+The other way round is no safer: an older `wctrd` started while a newer one runs
+ignores the lock and does the same damage, even on the same socket.
+
+Two daemons with different data roots, started at the same instant on the same
+socket, can both start, and one of them is then unreachable. Start them one
+after the other, each on its own socket.
 
 ### Bounds on untrusted content
 
