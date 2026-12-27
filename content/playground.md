@@ -1,22 +1,23 @@
 ---
 title: "Playground"
 weight: 5
-description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.13.4: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
+description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.13.5: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
 tags: [playground]
 ---
 
 **<https://go-wasmcontainers.github.io/playground/>** is a dashboard of WASI
 containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.13.4**
+`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.13.5**
 (see [What is new in v0.12.0](#what-is-new-in-v0120); the releases since are
 fixes and dependency updates, with a bound on the audio voices buffer in v0.12.2,
 a choice of theme, kept between visits, from dashboard v0.17.0 in v0.12.6, and
 a handshake between a port's tab and the usercontent origin in v0.13.0, see
 [Published ports](#published-ports--p), fixes to updates in v0.13.1 and
-v0.13.2, see [Offline and updates](#offline-and-updates), and messages for
-refused compose file drops in v0.13.3 and v0.13.4, see
-[Compose import](#compose-import-and-export-in-the-topology-tab)).
+v0.13.2, see [Offline and updates](#offline-and-updates), messages for
+refused compose file drops in v0.13.3 to v0.13.5, see
+[Compose import](#compose-import-and-export-in-the-topology-tab), and a cleaner
+stop of the GPU when another tab takes over in v0.13.5).
 It is built on engine v0.52.3, dashboard v0.17.4, compose v0.7.0 and gpu v0.28.2. The
 notes headed "What is new in" or "What was new in" say what one release added;
 the sections from "Published ports" on (published ports, the file server,
@@ -25,7 +26,7 @@ as it is now.
 
 ## What is new in v0.12.0
 
-This section describes v0.12.0; the live playground is v0.13.4.
+This section describes v0.12.0; the live playground is v0.13.5.
 
 ### Quake plays sound, and the Sound panel's mute covers it
 
@@ -37,7 +38,7 @@ container's stream. Sound stays opt-in (`--audio`).
 
 ## What is new in v0.11.0
 
-This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.4.
+This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.5.
 
 ### Compose import and export in the Topology tab
 
@@ -51,7 +52,8 @@ import control that v0.4.0 lacked:
   is too large, the dashboard not ready, or `?ui=terminal`), its header says why.
   Since v0.13.4 it also does so for a folder or a file the browser cannot read,
   and drops made one after the other are imported in that order: a later one waits
-  for the earlier one. If a file never finishes loading, reload the page, then
+  for the earlier one. Since v0.13.5 the "waiting" line of an earlier drop no
+  longer replaces the message about a refused one. If a file never finishes loading, reload the page, then
   import your files again: a reload empties the in-memory directory.
   Ctrl+Shift+X dismisses the message.
 - **Export compose** saves a project's resolved compose text as
@@ -272,7 +274,7 @@ The line editor and its completion are the package `cli/lineedit` of the
 engine: pure Go, usable by anyone who embeds the engine's CLI. Since engine
 v0.31.0, `cli/lineedit` is a thin adapter over a line-editor module of its own that the
 guest shell uses too; at engine v0.52.0 that module is
-`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.13.4) is built on
+`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.13.5) is built on
 engine v0.52.3 (dashboard v0.17.4, compose v0.7.0, gpu v0.28.2).
 
 ## What you can type
@@ -376,7 +378,8 @@ the remaining tabs reloads the page onto the new build. Since v0.13.2, a
 deployment that lands while an earlier update is still being installed no longer
 deletes the files stored for the newer version, which could keep the playground
 from opening offline. Only one tab runs the engine at a time; another tab can take over with
-"Use it here". The engine was ready in 130–190 ms on a first visit in Chromium,
+"Use it here". Since v0.13.5 this also stops the GPU worker of the tab that gives
+the engine up. The engine was ready in 130–190 ms on a first visit in Chromium,
 80–115 ms after a reload, and 75 ms offline.
 
 ## Limits per container

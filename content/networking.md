@@ -243,7 +243,7 @@ refusal is not reported). Write `--egress-deny` prefixes in
 plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
 denies nothing. Run relay v0.4.11 or later: earlier versions have other
 defects, fixed since. The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.11/README.md#outbound-egress)
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.12/README.md#outbound-egress)
 describes the design limits.
 
 ## The WASI host
