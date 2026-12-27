@@ -252,8 +252,8 @@ The other way round is no safer: an older `wctrd` started while a newer one runs
 ignores the lock and does the same damage, even on the same socket.
 
 Two daemons with different data roots, started at the same instant on the same
-socket, can both start, and one of them is then unreachable. Start them one
-after the other, each on its own socket.
+socket, can both start, and one of them is then unreachable. Give each daemon
+its own socket.
 
 ### Bounds on untrusted content
 

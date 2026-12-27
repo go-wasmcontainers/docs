@@ -51,7 +51,8 @@ import control that v0.4.0 lacked:
   is too large, the dashboard not ready, or `?ui=terminal`), its header says why.
   Since v0.13.4 it also does so for a folder or a file the browser cannot read,
   and drops made one after the other are imported in that order: a later one waits
-  for the earlier one. If a file never finishes loading, reload the page.
+  for the earlier one. If a file never finishes loading, reload the page, then
+  import your files again: a reload empties the in-memory directory.
   Ctrl+Shift+X dismisses the message.
 - **Export compose** saves a project's resolved compose text as
   `<project>.compose.yaml`. It exports the imported project only; nothing is
