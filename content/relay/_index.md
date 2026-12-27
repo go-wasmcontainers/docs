@@ -9,12 +9,17 @@ tags: [relay, networking]
 through one relay that is also a **firewall**, with security groups modelled
 on OpenStack Neutron. It runs on the teacher's laptop for a classroom LAN, or
 on a server for remote students with OpenID Connect sign-in. Release
-**v0.4.11** of [go-wasmcontainers/relay](https://github.com/go-wasmcontainers/relay)
+**v0.4.12** of [go-wasmcontainers/relay](https://github.com/go-wasmcontainers/relay)
 covers milestones M-relay-1, M-relay-2 and M-relay-2b (the
 [live flow map]({{< relref "flowmap" >}})) of the
 [design]({{< relref "design/classroom-network" >}}), and, since v0.4.0,
 [outbound egress]({{< relref "networking" >}}#outbound-egress-relay-v040-engine-v0520)
 to exact allowlisted hosts.
+
+v0.4.12 changes the Go driver that engines use to join a class: when the relay
+stops reading, closing a connection returns after 2 to 4 s instead of about 30 s,
+and dialling stops when its context ends. Engine v0.53.6 still uses the driver of
+relay v0.4.11, so `wctrd` does not have this yet.
 
 {{< callout type="info" >}}
 **What works today**: the relay, its firewall, its control API, the
@@ -34,7 +39,7 @@ Download the binary for your system from the
 the flow map), or build it:
 
 ```sh
-go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.11  # without the flow map page
+go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.12  # without the flow map page
 ```
 
 Pure Go, `CGO_ENABLED=0`; Linux, macOS and Windows.
