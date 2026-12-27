@@ -22,7 +22,7 @@ engine's repository, not a published image. Build it once, with Go and a running
 `wctrd` (see [Getting started]({{< relref "getting-started" >}})):
 
 ```sh
-git clone --depth 1 --branch v0.53.3 https://github.com/go-wasmcontainers/engine
+git clone --depth 1 --branch v0.53.4 https://github.com/go-wasmcontainers/engine
 cd engine/testdata/wasm/netprobe
 GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
 printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
@@ -114,7 +114,7 @@ gives each student two things:
   when the relay has a publicly trusted certificate: leave out `--relay-ca` then.
 
 The student first stops the `wctrd` that is already running: two daemons cannot
-share a socket. In the terminal that started it as in Getting started, `kill
+share a socket, nor a data root. In the terminal that started it as in Getting started, `kill
 %wctrd` stops it, whatever its job number is, and `wait %wctrd` waits until it
 has exited; if the shell answers `no such job` (bash) or `job not found` (zsh),
 it has already stopped (see

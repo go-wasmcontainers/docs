@@ -61,6 +61,7 @@ tags: [roadmap]
 | **Port tabs check who frames them**: the page of a published port checks the window that frames it, its origin and a one-time number before it answers; see [Playground]({{< relref "playground" >}}#published-ports--p) | playground v0.13.0 |
 | **Safe engine close**: closing the engine while a module is being compiled no longer crashes the process | engine v0.53.2 |
 | **Stopping `wctrd`**: a successor keeps its socket, the wait for a compiling module is bounded, a second signal ends it at once; see [Commands]({{< relref "commands" >}}#stopping-wctrd) | engine v0.53.3 |
+| **One `wctrd` per data root**: the daemon locks its data root, so a second one cannot touch the first one's containers; see [Commands]({{< relref "commands" >}}#stopping-wctrd) | engine v0.53.4 |
 | **Playground updates**: "Reload to update" stays until taken, and an update that lands during another keeps the newer files; see [Playground]({{< relref "playground" >}}#offline-and-updates) | playground v0.13.1, v0.13.2 |
 | **Shell v0.5.0**: Tab completion in `sh`; **v0.5.1**: dependency and CI updates | shell v0.5.0, v0.5.1 |
 | **Playground v0.12.4**, **dashboard v0.15.2**: Topology tab, per-container volume and mute, Quake with sound | playground v0.11.0 to v0.12.4 (Topology tab from v0.11.0), dashboard v0.14.0 to v0.15.2 |

@@ -67,7 +67,7 @@ process its own stdin and terminal. They use Docker's fields `Config.Tty`,
   blocks on stdin (v0.29.1).
 - These commands are in engine v0.30.0's `cli` package. `cmd/wctr` v0.2.0
   required engine v0.22.0 and does not have them; **`cmd/wctr` v0.3.0 requires
-  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.3) serves the API.
+  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.4) serves the API.
 
 ## For builders (v0.12.0, API only for now)
 
@@ -197,7 +197,7 @@ image (the [shell]({{< relref "shell" >}}) image has one).
 | Flag | Meaning | Default |
 |---|---|---|
 | `-H`, `--host unix:///path` | the socket to serve (unix only; TCP is refused, the API has no authentication) | `unix:///var/run/wctr.sock` |
-| `--data-root` | where images are kept | `$XDG_DATA_HOME/wasmcontainers`, else `~/.local/share/wasmcontainers` |
+| `--data-root` | where images and containers are kept; one `wctrd` at a time (engine v0.53.4) | `$XDG_DATA_HOME/wasmcontainers`, else `~/.local/share/wasmcontainers` |
 | `--memory` | linear-memory limit per container | `256m` |
 | `--run-timeout` | wall-clock limit per run (`0` = none) | `10m` |
 | `--storage-quota` | bytes a container may write | `256m` |
@@ -215,6 +215,23 @@ v0.53.3).
 
 A stopping `wctrd` does not remove the socket of a new daemon that has taken its
 path in the meantime (engine v0.53.3).
+
+**One `wctrd` per data root** (engine v0.53.4). `wctrd` locks its data root
+before it reads or writes anything there. One started while another holds the
+lock waits up to 30 seconds for it to stop, so that it can replace a daemon that
+is still stopping. If the lock is still held, it refuses to start (`another
+wctrd uses data root …`) and leaves the first one's containers alone. To run two
+daemons, give each its own `--data-root` and its own socket (`-H`).
+
+The operating system drops the lock when the process dies, however it dies. The
+lock is on `wctrd.lock` in the data root: leave that file in place. A data root
+that cannot be locked (no write access, a filesystem without locks) stops
+`wctrd` with `cannot lock data root …`. A program that embeds the `daemon`
+package gets no lock and has to see to it itself.
+
+**When you upgrade from v0.53.3 or earlier**, stop the old `wctrd` and wait
+until it has exited before you start the new one. The old one takes no lock, so
+the new one cannot see it.
 
 ### Bounds on untrusted content
 
