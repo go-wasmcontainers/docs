@@ -273,7 +273,7 @@ the page shows the last 200.&lt;/p&gt;</description></item><item><title>Relay</t
 through one relay that is also a &lt;strong&gt;firewall&lt;/strong&gt;, with security groups modelled
 on OpenStack Neutron. It runs on the teacher&amp;rsquo;s laptop for a classroom LAN, or
 on a server for remote students with OpenID Connect sign-in. Release
-&lt;strong&gt;v0.4.9&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
+&lt;strong&gt;v0.4.11&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
 covers milestones M-relay-1, M-relay-2 and M-relay-2b (the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/flowmap/"&gt;live flow map&lt;/a&gt;) of the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/design/classroom-network/"&gt;design&lt;/a&gt;, and, since v0.4.0,
@@ -297,7 +297,7 @@ and make sure each browser trusts the relay&amp;rsquo;s certificate.&lt;/div&gt;
 &lt;a href="https://github.com/go-wasmcontainers/relay/releases" target="_blank" rel="noopener"&gt;releases&lt;/a&gt; (it includes
 the flow map), or build it:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.9 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.11 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
 title="Copy code"

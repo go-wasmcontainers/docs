@@ -1330,7 +1330,7 @@ registrars; RFC 2136 for a school&amp;rsquo;s own DNS server)?&lt;/li&gt;
 through one relay that is also a &lt;strong&gt;firewall&lt;/strong&gt;, with security groups modelled
 on OpenStack Neutron. It runs on the teacher&amp;rsquo;s laptop for a classroom LAN, or
 on a server for remote students with OpenID Connect sign-in. Release
-&lt;strong&gt;v0.4.9&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
+&lt;strong&gt;v0.4.11&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
 covers milestones M-relay-1, M-relay-2 and M-relay-2b (the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/flowmap/"&gt;live flow map&lt;/a&gt;) of the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/design/classroom-network/"&gt;design&lt;/a&gt;, and, since v0.4.0,
@@ -1354,7 +1354,7 @@ and make sure each browser trusts the relay&amp;rsquo;s certificate.&lt;/div&gt;
 &lt;a href="https://github.com/go-wasmcontainers/relay/releases" target="_blank" rel="noopener"&gt;releases&lt;/a&gt; (it includes
 the flow map), or build it:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.9 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.11 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
 title="Copy code"
@@ -1449,7 +1449,7 @@ data-copied-label="Copied!"
 engine&amp;rsquo;s repository, not a published image. Build it once, with Go and a running
 &lt;code&gt;wctrd&lt;/code&gt; (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/getting-started/"&gt;Getting started&lt;/a&gt;):&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.4 https://github.com/go-wasmcontainers/engine
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.5 https://github.com/go-wasmcontainers/engine
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; engine/testdata/wasm/netprobe
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;GOOS&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasip1 &lt;span class="nv"&gt;GOARCH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasm go build -o netprobe.wasm .
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT [&amp;#34;/netprobe.wasm&amp;#34;]\n&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
@@ -1721,9 +1721,9 @@ for a guest refresh and is lost on a relay restart) and
 as of join, a relay&amp;rsquo;s refusal has no state of its own, and the port of the last
 refusal is not reported). Write &lt;code&gt;--egress-deny&lt;/code&gt; prefixes in
 plain IPv4 form: an IPv4-mapped one (&lt;code&gt;::ffff:93.184.216.0/120&lt;/code&gt;) is accepted but
-denies nothing. Run relay v0.4.9 or later: earlier versions have other
+denies nothing. Run relay v0.4.11 or later: earlier versions have other
 defects, fixed since. The relay&amp;rsquo;s
-&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.9/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
+&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.11/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
 describes the design limits.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="the-wasi-host"&gt;The WASI host&lt;span class="hx:absolute hx:-mt-20" id="the-wasi-host"&gt;&lt;/span&gt;
 &lt;a href="#the-wasi-host" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctrd --wasi engine&lt;/code&gt; is the default, because sockets need it. &lt;code&gt;wctrd --wasi wazero&lt;/code&gt; gives no network.&lt;/p&gt;
@@ -1757,13 +1757,37 @@ Docker does.&lt;/strong&gt; &lt;code&gt;-p 8080:80&lt;/code&gt; makes the contai
 A container on &lt;code&gt;--network none&lt;/code&gt; cannot publish.&lt;/li&gt;
 &lt;li&gt;Bounds: each binding proxies at most 128 connections and 256 UDP clients at a
 time, and at most 1024 bindings per container; the parsers are fuzzed.&lt;/li&gt;
-&lt;li&gt;No SCTP, and the source address the guest sees is its own, not the client&amp;rsquo;s.&lt;/li&gt;
+&lt;li&gt;No SCTP, and the guest never sees the client&amp;rsquo;s address: it sees its own as the
+source, or a link-local one when it is only on a relay network (next point).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A container that is only on a relay network&lt;/strong&gt; answers on its published ports,
+and reaches its own &lt;code&gt;localhost&lt;/code&gt;, since engine v0.53.5. That traffic stays
+inside the engine. A published connection arrives from a link-local
+&lt;code&gt;169.254.127.x&lt;/code&gt; address. If a program in the container filters on client
+addresses, allow &lt;code&gt;169.254.127.0/30&lt;/code&gt; there; every published client comes from
+that range, so such a filter cannot tell them apart.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;&lt;strong&gt;In the browser, &lt;code&gt;-p&lt;/code&gt; works in the playground since v0.5.0&lt;/strong&gt;, with no sockets: the
 host is the page, not a machine. The engine keeps the published ports in
 &lt;code&gt;portmap.Virtual&lt;/code&gt; (engine v0.24.0), and a second origin serves the container&amp;rsquo;s
 pages in a tab of their own; see
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#published-ports--p"&gt;Published ports in the playground&lt;/a&gt;.&lt;/p&gt;
+&lt;h3 data-hextra-search-id="bytes-sent-just-before-an-exit"&gt;Bytes sent just before an exit&lt;span class="hx:absolute hx:-mt-20" id="bytes-sent-just-before-an-exit"&gt;&lt;/span&gt;
+&lt;a href="#bytes-sent-just-before-an-exit" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Since engine v0.53.5:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A process that exits by itself&lt;/strong&gt;: the engine waits up to 1 second in all for
+what its sockets and published TCP replies had already sent. The container
+shows as running meanwhile.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A forced end&lt;/strong&gt; (&lt;code&gt;stop&lt;/code&gt;, &lt;code&gt;kill&lt;/code&gt;, &lt;code&gt;restart&lt;/code&gt;, &lt;code&gt;rm -f&lt;/code&gt;, the run timeout, daemon
+shutdown) waits for nothing. &lt;code&gt;wctr stop&lt;/code&gt; kills at once, whatever &lt;code&gt;-t&lt;/code&gt; says.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;A program that keeps running and closes a socket&lt;/strong&gt; has up to 10 seconds to
+send what is left, for at most 128 such sockets per container.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Bytes can still be lost: those of sockets closed beyond that number, those not
+yet sent when the wait ends, and a UDP reply still inside a published port&amp;rsquo;s
+proxy. On a relay network, the container&amp;rsquo;s own connections, to other members or
+outside, are cut when it is detached, so the 1-second wait does not protect them.
+If the data matters, have the program wait for the other side to confirm that it
+has everything before it exits.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="in-the-browser"&gt;In the browser&lt;span class="hx:absolute hx:-mt-20" id="in-the-browser"&gt;&lt;/span&gt;
 &lt;a href="#in-the-browser" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In the playground, containers&amp;rsquo; traffic stays inside the page: they have no route
 to the Internet or to the machine. Once the page joins a class, only containers

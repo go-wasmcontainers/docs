@@ -2,20 +2,22 @@
 &lt;p&gt;&lt;strong&gt;&lt;a href="https://go-wasmcontainers.github.io/playground/" target="_blank" rel="noopener"&gt;https://go-wasmcontainers.github.io/playground/&lt;/a&gt;&lt;/strong&gt; is a dashboard of WASI
 containers, images and volumes with a terminal running &lt;code&gt;wctr&lt;/code&gt;, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.13.2&lt;/strong&gt;
+&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.13.3&lt;/strong&gt;
 (see &lt;a href="#what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;/a&gt;; the releases since are
 fixes and dependency updates, with a bound on the audio voices buffer in v0.12.2,
 a choice of theme, kept between visits, from dashboard v0.17.0 in v0.12.6, and
 a handshake between a port&amp;rsquo;s tab and the usercontent origin in v0.13.0, see
-&lt;a href="#published-ports--p"&gt;Published ports&lt;/a&gt;, and fixes to updates in v0.13.1 and
-v0.13.2, see &lt;a href="#offline-and-updates"&gt;Offline and updates&lt;/a&gt;).
+&lt;a href="#published-ports--p"&gt;Published ports&lt;/a&gt;, fixes to updates in v0.13.1 and
+v0.13.2, see &lt;a href="#offline-and-updates"&gt;Offline and updates&lt;/a&gt;, and a message for a
+refused compose file drop in v0.13.3, see
+&lt;a href="#compose-import-and-export-in-the-topology-tab"&gt;Compose import&lt;/a&gt;).
 It is built on engine v0.52.3, dashboard v0.17.4, compose v0.7.0 and gpu v0.28.2. The
 notes headed &amp;ldquo;What is new in&amp;rdquo; or &amp;ldquo;What was new in&amp;rdquo; say what one release added;
 the sections from &amp;ldquo;Published ports&amp;rdquo; on (published ports, the file server,
 completion and editing, what you can type, images and the rest) describe the page
 as it is now.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0120"&gt;&lt;/span&gt;
-&lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.13.2.&lt;/p&gt;
+&lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.13.3.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;Quake plays sound, and the Sound panel&amp;rsquo;s mute covers it&lt;span class="hx:absolute hx:-mt-20" id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;&lt;/span&gt;
 &lt;a href="#quake-plays-sound-and-the-sound-panels-mute-covers-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;wctr run --rm --gpu --audio -m 512m quake&lt;/code&gt; now plays Quake&amp;rsquo;s sound in the page:
 the game sends its voices through &lt;code&gt;wctr_audio_out&lt;/code&gt; and the page mixes them
@@ -23,14 +25,16 @@ the game sends its voices through &lt;code&gt;wctr_audio_out&lt;/code&gt; and th
 The per-container volume and mute of the &lt;em&gt;Sound&lt;/em&gt; panel apply to it like to any other
 container&amp;rsquo;s stream. Sound stays opt-in (&lt;code&gt;--audio&lt;/code&gt;).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0110"&gt;What is new in v0.11.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0110"&gt;&lt;/span&gt;
-&lt;a href="#what-is-new-in-v0110" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.2.&lt;/p&gt;
+&lt;a href="#what-is-new-in-v0110" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.3.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="compose-import-and-export-in-the-topology-tab"&gt;Compose import and export in the Topology tab&lt;span class="hx:absolute hx:-mt-20" id="compose-import-and-export-in-the-topology-tab"&gt;&lt;/span&gt;
 &lt;a href="#compose-import-and-export-in-the-topology-tab" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;Topology&lt;/strong&gt; tab (Alt+5, see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/dashboard/"&gt;Dashboard&lt;/a&gt;) now has the
 import control that v0.4.0 lacked:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;Import compose…&lt;/strong&gt; (the button, or dropping files on the page) fills the page&amp;rsquo;s
 in-memory directory. Before it replaces files already held, the page asks you to
-confirm. A &lt;strong&gt;&lt;code&gt;compose config&lt;/code&gt; preview&lt;/strong&gt; shows what the files resolve to.&lt;/li&gt;
+confirm. A &lt;strong&gt;&lt;code&gt;compose config&lt;/code&gt; preview&lt;/strong&gt; shows what the files resolve to.
+Since v0.13.3, when the page refuses a dropped file (too many files, a file that
+is too large, the dashboard not ready, or &lt;code&gt;?ui=terminal&lt;/code&gt;), its header says why.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Export compose&lt;/strong&gt; saves a project&amp;rsquo;s resolved compose text as
 &lt;code&gt;&amp;lt;project&amp;gt;.compose.yaml&lt;/code&gt;. It exports the imported project only; nothing is
 persisted.&lt;/li&gt;
@@ -281,7 +285,7 @@ kept per tab (in &lt;code&gt;sessionStorage&lt;/code&gt;). From a keypress to th
 engine: pure Go, usable by anyone who embeds the engine&amp;rsquo;s CLI. Since engine
 v0.31.0, &lt;code&gt;cli/lineedit&lt;/code&gt; is a thin adapter over a line-editor module of its own that the
 guest shell uses too; at engine v0.52.0 that module is
-&lt;code&gt;github.com/go-widgets/lineedit&lt;/code&gt; v0.1.1. The playground (v0.13.2) is built on
+&lt;code&gt;github.com/go-widgets/lineedit&lt;/code&gt; v0.1.1. The playground (v0.13.3) is built on
 engine v0.52.3 (dashboard v0.17.4, compose v0.7.0, gpu v0.28.2).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-you-can-type"&gt;What you can type&lt;span class="hx:absolute hx:-mt-20" id="what-you-can-type"&gt;&lt;/span&gt;
 &lt;a href="#what-you-can-type" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctr pull&lt;/code&gt;, &lt;code&gt;run&lt;/code&gt;, &lt;code&gt;ps&lt;/code&gt;, &lt;code&gt;logs&lt;/code&gt;, &lt;code&gt;rm&lt;/code&gt;, &lt;code&gt;rmi&lt;/code&gt;, &lt;code&gt;images&lt;/code&gt;, &lt;code&gt;inspect&lt;/code&gt; and &lt;code&gt;kill&lt;/code&gt;,

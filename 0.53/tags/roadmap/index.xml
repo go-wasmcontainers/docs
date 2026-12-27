@@ -221,6 +221,10 @@
 &lt;td&gt;engine v0.53.4&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Published ports on relay-only containers, and a wait for bytes sent before a natural exit&lt;/strong&gt;; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/networking/#published-ports-engine-v0220-native"&gt;Networking&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;engine v0.53.5&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Playground updates&lt;/strong&gt;: &amp;ldquo;Reload to update&amp;rdquo; stays until taken, and an update that lands during another keeps the newer files; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#offline-and-updates"&gt;Playground&lt;/a&gt;&lt;/td&gt;
 &lt;td&gt;playground v0.13.1, v0.13.2&lt;/td&gt;
 &lt;/tr&gt;
