@@ -7,8 +7,10 @@ tags: [gpu]
 
 [go-wasmcontainers/gpu](https://github.com/go-wasmcontainers/gpu) is the module
 for GPU access from WASI containers: wasi-nn inference, wasi:webgpu compute and
-rendering, on WebGPU in the browser and on the CPU natively. Pure Go. The design
-and its references are in
+rendering. The WebGPU backends run in the browser. The wasi-nn CPU backend also
+builds natively, but the released `wctrd` does not register the module: a
+program that embeds the engine adds it. Pure Go. The design and its references
+are in
 [docs/DESIGN.md](https://github.com/go-wasmcontainers/gpu/blob/main/docs/DESIGN.md).
 
 **Status (gpu v0.26.0): inference, compute, rendering, surface input, the batched command stream, and a submit and a frame the guest can start without waiting for them exist.** The latest release is v0.28.2.
