@@ -15,7 +15,7 @@ pure-Go WebAssembly runtime, instead of in a Linux kernel. `wctrd` serves a
 subset of the Docker Engine API.
 
 {{< callout type="info" >}}
-**Engine v0.53.4 is released** (v0.53.4: [one `wctrd` per data root]({{< relref "commands" >}}#one-wctrd-per-data-root), read it before you upgrade; v0.53.3: a stopping `wctrd` leaves its successor's socket alone, and a second signal ends it at once; v0.53.2: closing the engine while a module compiles no longer crashes it; v0.53.1: joining a class follows no HTTP redirect; v0.53.0: stricter internal networks, and the relay's last refusal shown even without a host; v0.52.0: the relay's egress state in `wctr network inspect`; v0.51.0: internal networks; v0.40.0: `run --audio`; v0.37.0: `run --model`; v0.32.0: `run --gpu-memory`; v0.31.0: `lineedit`, a line editor module that `wctr` and the guest shell share). Up to v0.30.0: `run -i` and `-t`, `wctr attach` and `start -ai` (a container's own stdin and terminal, detach keys, resizes), health checks (`run --health-cmd`, `State.Health`, `health_status` events), restart policies (`run --restart`), published ports (`run -p`, `wctr port`), `wctr exec` (in the browser executor too, and `exec -t` follows window resizes), the WASIX process subset (`sh`,
+**Engine v0.53.5 is released** (v0.53.5: [published ports]({{< relref "networking" >}}#published-ports-engine-v0220-native) work for a container that is only on a relay network, and the engine waits up to 1 second for the bytes already sent when a process exits by itself; v0.53.4: [one `wctrd` per data root]({{< relref "commands" >}}#one-wctrd-per-data-root), read it before you upgrade; v0.53.3: a stopping `wctrd` leaves its successor's socket alone, and a second signal ends it at once; v0.53.2: closing the engine while a module compiles no longer crashes it; v0.53.1: joining a class follows no HTTP redirect; v0.53.0: stricter internal networks, and the relay's last refusal shown even without a host; v0.52.0: the relay's egress state in `wctr network inspect`; v0.51.0: internal networks; v0.40.0: `run --audio`; v0.37.0: `run --model`; v0.32.0: `run --gpu-memory`; v0.31.0: `lineedit`, a line editor module that `wctr` and the guest shell share). Up to v0.30.0: `run -i` and `-t`, `wctr attach` and `start -ai` (a container's own stdin and terminal, detach keys, resizes), health checks (`run --health-cmd`, `State.Health`, `health_status` events), restart policies (`run --restart`), published ports (`run -p`, `wctr port`), `wctr exec` (in the browser executor too, and `exec -t` follows window resizes), the WASIX process subset (`sh`,
 pipelines, shell-form `RUN`), networks with aliases and several networks per
 container, `wctr commit` and `tag`, `wctr build` and `wctr compose` built into
 `wctr`, networking ([Networking]({{< relref "networking" >}})), `tar+zstd` layers,
@@ -28,7 +28,7 @@ pages, <https://go-wasmcontainers-usercontent.github.io/>, serves the pages of p
 in a tab of its own, with no sockets): see
 [Limitations]({{< relref "limitations" >}}). Everything on the
 [roadmap]({{< relref "roadmap" >}}) under "Planned" is **planned**. These pages
-describe engine v0.53.4.
+describe engine v0.53.5.
 {{< /callout >}}
 
 ## Why
@@ -52,7 +52,7 @@ they will at work.
 - [Architecture]({{< relref "architecture" >}}): the engine, its API, the executors, the images
 - [Performance]({{< relref "performance" >}}): what was measured
 - [Limitations]({{< relref "limitations" >}}): what the engine does not do
-- [Relay]({{< relref "relay" >}}): `wctr-relay`, the classroom relay and firewall (v0.4.9)
+- [Relay]({{< relref "relay" >}}): `wctr-relay`, the classroom relay and firewall (v0.4.11)
 - [Design]({{< relref "design" >}}): design documents for planned parts, such as the [classroom network]({{< relref "design/classroom-network" >}})
 - [Roadmap]({{< relref "roadmap" >}}): what is planned
 - [FAQ]({{< relref "faq" >}}): why `wctr`, and not `docker` or `ctr`
@@ -62,8 +62,8 @@ they will at work.
 
 | Repo | Status |
 | --- | --- |
-| [engine](https://github.com/go-wasmcontainers/engine) | v0.53.4 released (`cmd/wctr` v0.5.1; `lineedit/v0.2.0`) |
-| [relay](https://github.com/go-wasmcontainers/relay) | v0.4.9 released |
+| [engine](https://github.com/go-wasmcontainers/engine) | v0.53.5 released (`cmd/wctr` v0.5.1; `lineedit/v0.2.0`) |
+| [relay](https://github.com/go-wasmcontainers/relay) | v0.4.11 released |
 | [build](https://github.com/go-wasmcontainers/build) | v0.4.1 released (`wctr` v0.5.1 has v0.4.0 built in) |
 | [compose](https://github.com/go-wasmcontainers/compose) | v0.7.0 released (built into `wctr`; ports need engine v0.22.0 or later, restart policies v0.25.0, health checks v0.28.0) |
 | [shell](https://github.com/go-wasmcontainers/shell) | v0.5.1 released (a line editor on a terminal, now the engine's shared `lineedit`, with Tab completion; `wasix/v0.1.1` with `wasix/exec`; runs on engine v0.17.0 or later; public base image `ghcr.io/go-wasmcontainers/shell:0.5.1` (`:0.5.0` stays published), with coreutils v0.6.0) |

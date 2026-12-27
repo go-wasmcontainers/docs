@@ -22,7 +22,7 @@ engine's repository, not a published image. Build it once, with Go and a running
 `wctrd` (see [Getting started]({{< relref "getting-started" >}})):
 
 ```sh
-git clone --depth 1 --branch v0.53.4 https://github.com/go-wasmcontainers/engine
+git clone --depth 1 --branch v0.53.5 https://github.com/go-wasmcontainers/engine
 cd engine/testdata/wasm/netprobe
 GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
 printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
@@ -241,9 +241,9 @@ for a guest refresh and is lost on a relay restart) and
 as of join, a relay's refusal has no state of its own, and the port of the last
 refusal is not reported). Write `--egress-deny` prefixes in
 plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
-denies nothing. Run relay v0.4.9 or later: earlier versions have other
+denies nothing. Run relay v0.4.11 or later: earlier versions have other
 defects, fixed since. The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.9/README.md#outbound-egress)
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.11/README.md#outbound-egress)
 describes the design limits.
 
 ## The WASI host
@@ -274,6 +274,22 @@ userland proxy does, not iptables). UDP keeps one session per client, ended afte
 - Bounds: each binding proxies at most 128 connections and 256 UDP clients at a
   time, and at most 1024 bindings per container; the parsers are fuzzed.
 - No SCTP, and the source address the guest sees is its own, not the client's.
+- **A container that is only on a relay network** answers on its published ports,
+  and reaches its own `localhost`, since engine v0.53.5. That traffic stays
+  inside the engine. A published connection arrives from a link-local
+  `169.254.127.x` address: check any allow list in the container that filters
+  on client addresses.
+
+**Bytes sent just before an exit** (engine v0.53.5). After a process exits by
+itself, the engine waits up to 1 second in all for what its sockets and published
+TCP replies had already sent; the container shows as running meanwhile. A forced
+end (`kill`, `rm -f`, restart, a stop that reached its timeout, daemon shutdown)
+waits for nothing. A program that keeps running and closes a socket has up to 10
+seconds to send what is left, for at most 128 such sockets per container. Bytes
+can still be lost: those of sockets closed beyond that number, those the other side has not read
+when the wait ends, and a UDP reply still inside a published port's proxy. On a
+relay network, the container's own connections, to other members or outside, are
+cut when it is detached, so the 1-second wait does not protect them.
 
 **In the browser, `-p` works in the playground since v0.5.0**, with no sockets: the
 host is the page, not a machine. The engine keeps the published ports in
