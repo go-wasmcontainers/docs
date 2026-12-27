@@ -19,13 +19,13 @@ module (one command naming both no longer works):
 
 ```sh
 go install github.com/go-wasmcontainers/engine/cmd/wctr@v0.5.1
-go install github.com/go-wasmcontainers/engine/cmd/wctrd@v0.53.1
+go install github.com/go-wasmcontainers/engine/cmd/wctrd@v0.53.3
 ```
 
 `cmd/wctr` v0.5.1 requires engine v0.52.0, so the `wctr` it installs has
 `run -i/-t`, `attach`, `start -ai`, `run --gpu-memory`, `run --model` and
-`run --audio`. Engines v0.53.0 and v0.53.1 add no command and no flag: their
-changes are in the daemon.
+`run --audio`. Engines v0.53.0 to v0.53.3 add no command and no flag: their
+changes are in the daemon and the engine.
 **The command line is the engine's `cli` package, compiled into `wctr`**: a
 command or flag added to it after the engine version a `cmd/wctr` release requires
 is in the `wctr` you install only once a later `cmd/wctr` release requires that

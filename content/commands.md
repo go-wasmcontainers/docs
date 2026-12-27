@@ -67,7 +67,7 @@ process its own stdin and terminal. They use Docker's fields `Config.Tty`,
   blocks on stdin (v0.29.1).
 - These commands are in engine v0.30.0's `cli` package. `cmd/wctr` v0.2.0
   required engine v0.22.0 and does not have them; **`cmd/wctr` v0.3.0 requires
-  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.1) serves the API.
+  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.3) serves the API.
 
 ## For builders (v0.12.0, API only for now)
 
@@ -203,6 +203,18 @@ image (the [shell]({{< relref "shell" >}}) image has one).
 | `--storage-quota` | bytes a container may write | `256m` |
 | `--max-containers` | containers at once | `256` |
 | `--insecure-registry host:port` | allow plain HTTP to that registry (loopback registries are always plain HTTP) | none |
+
+### Stopping `wctrd`
+
+SIGINT (Ctrl-C in its terminal) or SIGTERM (`kill`) asks `wctrd` for a clean
+stop, and it prints `wctrd: shutting down`. The stop can take up to about 20
+seconds: up to 10 to stop its containers and end its requests, then up to 10 to
+close the runtime, which waits for a module that is still being compiled. A
+second signal ends `wctrd` at once, without finishing the clean stop (engine
+v0.53.3).
+
+A stopping `wctrd` does not remove the socket of a new daemon that has taken its
+path in the meantime (engine v0.53.3).
 
 ### Bounds on untrusted content
 

@@ -1,13 +1,13 @@
 ---
 title: "Limitations"
 weight: 25
-description: "What the engine (v0.53.1) and the playground do not do."
+description: "What the engine (v0.53.3) and the playground do not do."
 tags: [limits]
 ---
 
 ## Playground
 
-The playground (v0.13.0) takes one `wctr` command per
+The playground (v0.13.2) takes one `wctr` command per
 line, with no pipes in that line. It has `exec`, a shell (the `shell` image),
 typing into `exec -i`, and `run -it` and `start -ai` (its end-to-end test runs
 `wctr run --rm -it shell`). Its dashboard is v0.17.4, so GPU panes send input
@@ -27,7 +27,7 @@ page is at `?ui=terminal`.
 
 ## Engine
 
-Engine v0.53.1 does **not** have:
+Engine v0.53.3 does **not** have:
 
 - CPU accounting: a WebAssembly guest gives none, so `wctr stats` shows CPU as
   `--`;
