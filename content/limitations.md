@@ -37,7 +37,7 @@ Engine v0.53.5 does **not** have:
   process has its own stdin and terminal since v0.30.0: `run -it`, `attach`);
 - **published ports with sockets in the browser** (`-p` works natively since v0.22.0, and
   in the playground since v0.5.0 with no socket, through `portmap.Virtual` (v0.24.0) and a second origin; natively there is no SCTP,
-  and the source address the guest sees is its own). A container on several networks binds to its
+  and the source address the guest sees is never the client's). A container on several networks binds to its
   primary address or to all (`0.0.0.0`), not to a secondary address alone;
   aliases work on in-engine networks only; no IPv6 on in-engine networks; the DNS
   shadows a container's own UDP server on port 53 at the resolver addresses (see

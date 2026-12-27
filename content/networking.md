@@ -273,29 +273,39 @@ userland proxy does, not iptables). UDP keeps one session per client, ended afte
   A container on `--network none` cannot publish.
 - Bounds: each binding proxies at most 128 connections and 256 UDP clients at a
   time, and at most 1024 bindings per container; the parsers are fuzzed.
-- No SCTP, and the source address the guest sees is its own, not the client's.
+- No SCTP, and the guest never sees the client's address: it sees its own as the
+  source, or a link-local one when it is only on a relay network (next point).
 - **A container that is only on a relay network** answers on its published ports,
   and reaches its own `localhost`, since engine v0.53.5. That traffic stays
   inside the engine. A published connection arrives from a link-local
-  `169.254.127.x` address: check any allow list in the container that filters
-  on client addresses.
-
-**Bytes sent just before an exit** (engine v0.53.5). After a process exits by
-itself, the engine waits up to 1 second in all for what its sockets and published
-TCP replies had already sent; the container shows as running meanwhile. A forced
-end (`kill`, `rm -f`, restart, a stop that reached its timeout, daemon shutdown)
-waits for nothing. A program that keeps running and closes a socket has up to 10
-seconds to send what is left, for at most 128 such sockets per container. Bytes
-can still be lost: those of sockets closed beyond that number, those the other side has not read
-when the wait ends, and a UDP reply still inside a published port's proxy. On a
-relay network, the container's own connections, to other members or outside, are
-cut when it is detached, so the 1-second wait does not protect them.
+  `169.254.127.x` address. If a program in the container filters on client
+  addresses, allow `169.254.127.0/30` there; every published client comes from
+  that range, so such a filter cannot tell them apart.
 
 **In the browser, `-p` works in the playground since v0.5.0**, with no sockets: the
 host is the page, not a machine. The engine keeps the published ports in
 `portmap.Virtual` (engine v0.24.0), and a second origin serves the container's
 pages in a tab of their own; see
 [Published ports in the playground]({{< relref "playground" >}}#published-ports--p).
+
+### Bytes sent just before an exit
+
+Since engine v0.53.5:
+
+- **A process that exits by itself**: the engine waits up to 1 second in all for
+  what its sockets and published TCP replies had already sent. The container
+  shows as running meanwhile.
+- **A forced end** (`stop`, `kill`, `restart`, `rm -f`, the run timeout, daemon
+  shutdown) waits for nothing. `wctr stop` kills at once, whatever `-t` says.
+- **A program that keeps running and closes a socket** has up to 10 seconds to
+  send what is left, for at most 128 such sockets per container.
+
+Bytes can still be lost: those of sockets closed beyond that number, those not
+yet sent when the wait ends, and a UDP reply still inside a published port's
+proxy. On a relay network, the container's own connections, to other members or
+outside, are cut when it is detached, so the 1-second wait does not protect them.
+If the data matters, have the program wait for the other side to confirm that it
+has everything before it exits.
 
 ## In the browser
 

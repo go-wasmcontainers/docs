@@ -46,7 +46,9 @@ The client. It finds the daemon at `-H unix:///path`, else `$WCTR_HOST`, else
 `wctr run` pulls an image it does not have.
 
 A WebAssembly guest has no signals, so `wctr stop` kills the container at once:
-`-t` is accepted for compatibility and ignored. In the API, `/attach` is a plain
+`-t` is accepted for compatibility and ignored. A reply still being sent is cut
+(see [Bytes sent just before an exit]({{< relref "networking" >}}#bytes-sent-just-before-an-exit)).
+In the API, `/attach` is a plain
 streamed response, not a hijacked connection.
 
 ## Terminals and input (v0.30.0)
