@@ -11,11 +11,11 @@ live in the [playground]({{< relref "playground" >}}) since playground v0.3.0**
 
 ```console
 $ wctr network create lab
-$ wctr run -d --name web --network lab netprobe serve 80
-$ wctr run --rm --network lab netprobe get http://web/class
+$ wctr run -d --name labweb --network lab netprobe serve 80
+$ wctr run --rm --network lab netprobe get http://labweb/class
 ```
 
-The second container reaches `web` by its name, through the network's DNS.
+The second container reaches `labweb` by its name, through the network's DNS.
 
 `netprobe`, used in the examples of this page, is a small test program from the
 engine's repository, not a published image. Build it once, with Go and a running
@@ -113,7 +113,10 @@ gives each student two things:
 - the file `ca.pem`, made with `wctr-relay ca export > ca.pem`. It is not needed
   when the relay has a publicly trusted certificate: leave out `--relay-ca` then.
 
-The student joins and starts a server:
+The student first stops the `wctrd` that is already running, with `kill %1` in the
+terminal that started it as in Getting started: two daemons cannot share a socket.
+Its images are kept, `netprobe` included. The student then joins and starts a
+server:
 
 ```console
 $ chmod 600 code.txt
@@ -136,7 +139,7 @@ netprobe: Get "http://web/class": dial tcp 10.42.1.2:80: connect: Connection ref
 
 The teacher opens port 80. `<class>` is the class id, and `wctr-relay port list
 --class <class>` shows each container as `<container>.<student>.class`. The
-student's name is the host name of the student's machine, here `laptop`:
+student's name comes from the host name of the student's machine, here `laptop`:
 
 ```sh
 wctr-relay sg create web --class <class>
@@ -246,8 +249,8 @@ wazero` gives no network.
 ## Published ports (engine v0.22.0, native)
 
 ```console
-$ wctr run -d --name web -p 8080:80 netprobe serve 80
-$ wctr port web
+$ wctr run -d --name pubweb -p 8080:80 netprobe serve 80
+$ wctr port pubweb
 80/tcp -> 127.0.0.1:8080
 ```
 
