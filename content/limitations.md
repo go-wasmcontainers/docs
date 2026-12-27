@@ -1,7 +1,7 @@
 ---
 title: "Limitations"
 weight: 25
-description: "What the engine (v0.53.3) and the playground do not do."
+description: "What the engine (v0.53.4) and the playground do not do."
 tags: [limits]
 ---
 
@@ -27,7 +27,7 @@ page is at `?ui=terminal`.
 
 ## Engine
 
-Engine v0.53.3 does **not** have:
+Engine v0.53.4 does **not** have:
 
 - CPU accounting: a WebAssembly guest gives none, so `wctr stats` shows CPU as
   `--`;
