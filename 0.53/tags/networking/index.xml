@@ -1449,7 +1449,7 @@ data-copied-label="Copied!"
 engine&amp;rsquo;s repository, not a published image. Build it once, with Go and a running
 &lt;code&gt;wctrd&lt;/code&gt; (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/getting-started/"&gt;Getting started&lt;/a&gt;):&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.3 https://github.com/go-wasmcontainers/engine
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.4 https://github.com/go-wasmcontainers/engine
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; engine/testdata/wasm/netprobe
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;GOOS&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasip1 &lt;span class="nv"&gt;GOARCH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasm go build -o netprobe.wasm .
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT [&amp;#34;/netprobe.wasm&amp;#34;]\n&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
@@ -1547,9 +1547,9 @@ gives each student two things:&lt;/p&gt;
 when the relay has a publicly trusted certificate: leave out &lt;code&gt;--relay-ca&lt;/code&gt; then.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;The student first stops the &lt;code&gt;wctrd&lt;/code&gt; that is already running: two daemons cannot
-share a socket. In the terminal that started it as in Getting started, &lt;code&gt;kill %wctrd&lt;/code&gt; stops it, whatever its job number is, and &lt;code&gt;wait %wctrd&lt;/code&gt; waits until it
-has exited; if the shell answers &lt;code&gt;no such job&lt;/code&gt; (bash) or &lt;code&gt;job not found&lt;/code&gt; (zsh),
-it has already stopped (see
+share a socket, nor a data root. In the terminal that started it as in Getting
+started, &lt;code&gt;kill %wctrd&lt;/code&gt; stops it, whatever its job number is, and &lt;code&gt;wait %wctrd&lt;/code&gt;
+waits until it has exited; if the shell answers &lt;code&gt;no such job&lt;/code&gt; (bash) or &lt;code&gt;job not found&lt;/code&gt; (zsh), it has already stopped (see
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/commands/#stopping-wctrd"&gt;Stopping &lt;code&gt;wctrd&lt;/code&gt;&lt;/a&gt;).
 Its images are kept, &lt;code&gt;netprobe&lt;/code&gt; included. Its containers are kept too, but
 &lt;code&gt;labweb&lt;/code&gt; and &lt;code&gt;db&lt;/code&gt; from the examples above are now &lt;code&gt;exited&lt;/code&gt;. The student then

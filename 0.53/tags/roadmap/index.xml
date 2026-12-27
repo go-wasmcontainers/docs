@@ -217,6 +217,10 @@
 &lt;td&gt;engine v0.53.3&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;One &lt;code&gt;wctrd&lt;/code&gt; per data root&lt;/strong&gt;: the daemon locks its data root, so a second one cannot touch the first one&amp;rsquo;s containers; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/commands/#one-wctrd-per-data-root"&gt;Commands&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;engine v0.53.4&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Playground updates&lt;/strong&gt;: &amp;ldquo;Reload to update&amp;rdquo; stays until taken, and an update that lands during another keeps the newer files; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#offline-and-updates"&gt;Playground&lt;/a&gt;&lt;/td&gt;
 &lt;td&gt;playground v0.13.1, v0.13.2&lt;/td&gt;
 &lt;/tr&gt;
