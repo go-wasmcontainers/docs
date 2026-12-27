@@ -46,7 +46,9 @@ The client. It finds the daemon at `-H unix:///path`, else `$WCTR_HOST`, else
 `wctr run` pulls an image it does not have.
 
 A WebAssembly guest has no signals, so `wctr stop` kills the container at once:
-`-t` is accepted for compatibility and ignored. In the API, `/attach` is a plain
+`-t` is accepted for compatibility and ignored. A reply still being sent is cut
+(see [Bytes sent just before an exit]({{< relref "networking" >}}#bytes-sent-just-before-an-exit)).
+In the API, `/attach` is a plain
 streamed response, not a hijacked connection.
 
 ## Terminals and input (v0.30.0)
@@ -67,7 +69,7 @@ process its own stdin and terminal. They use Docker's fields `Config.Tty`,
   blocks on stdin (v0.29.1).
 - These commands are in engine v0.30.0's `cli` package. `cmd/wctr` v0.2.0
   required engine v0.22.0 and does not have them; **`cmd/wctr` v0.3.0 requires
-  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.4) serves the API.
+  engine v0.30.0 and does**. The daemon (`wctrd`, engine v0.53.5) serves the API.
 
 ## For builders (v0.12.0, API only for now)
 

@@ -22,7 +22,7 @@ engine's repository, not a published image. Build it once, with Go and a running
 `wctrd` (see [Getting started]({{< relref "getting-started" >}})):
 
 ```sh
-git clone --depth 1 --branch v0.53.4 https://github.com/go-wasmcontainers/engine
+git clone --depth 1 --branch v0.53.5 https://github.com/go-wasmcontainers/engine
 cd engine/testdata/wasm/netprobe
 GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
 printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
@@ -241,9 +241,9 @@ for a guest refresh and is lost on a relay restart) and
 as of join, a relay's refusal has no state of its own, and the port of the last
 refusal is not reported). Write `--egress-deny` prefixes in
 plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
-denies nothing. Run relay v0.4.9 or later: earlier versions have other
+denies nothing. Run relay v0.4.11 or later: earlier versions have other
 defects, fixed since. The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.9/README.md#outbound-egress)
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.11/README.md#outbound-egress)
 describes the design limits.
 
 ## The WASI host
@@ -273,13 +273,39 @@ userland proxy does, not iptables). UDP keeps one session per client, ended afte
   A container on `--network none` cannot publish.
 - Bounds: each binding proxies at most 128 connections and 256 UDP clients at a
   time, and at most 1024 bindings per container; the parsers are fuzzed.
-- No SCTP, and the source address the guest sees is its own, not the client's.
+- No SCTP, and the guest never sees the client's address: it sees its own as the
+  source, or a link-local one when it is only on a relay network (next point).
+- **A container that is only on a relay network** answers on its published ports,
+  and reaches its own `localhost`, since engine v0.53.5. That traffic stays
+  inside the engine. A published connection arrives from a link-local
+  `169.254.127.x` address. If a program in the container filters on client
+  addresses, allow `169.254.127.0/30` there; every published client comes from
+  that range, so such a filter cannot tell them apart.
 
 **In the browser, `-p` works in the playground since v0.5.0**, with no sockets: the
 host is the page, not a machine. The engine keeps the published ports in
 `portmap.Virtual` (engine v0.24.0), and a second origin serves the container's
 pages in a tab of their own; see
 [Published ports in the playground]({{< relref "playground" >}}#published-ports--p).
+
+### Bytes sent just before an exit
+
+Since engine v0.53.5:
+
+- **A process that exits by itself**: the engine waits up to 1 second in all for
+  what its sockets and published TCP replies had already sent. The container
+  shows as running meanwhile.
+- **A forced end** (`stop`, `kill`, `restart`, `rm -f`, the run timeout, daemon
+  shutdown) waits for nothing. `wctr stop` kills at once, whatever `-t` says.
+- **A program that keeps running and closes a socket** has up to 10 seconds to
+  send what is left, for at most 128 such sockets per container.
+
+Bytes can still be lost: those of sockets closed beyond that number, those not
+yet sent when the wait ends, and a UDP reply still inside a published port's
+proxy. On a relay network, the container's own connections, to other members or
+outside, are cut when it is detached, so the 1-second wait does not protect them.
+If the data matters, have the program wait for the other side to confirm that it
+has everything before it exits.
 
 ## In the browser
 

@@ -1,13 +1,13 @@
 ---
 title: "Limitations"
 weight: 25
-description: "What the engine (v0.53.4) and the playground do not do."
+description: "What the engine (v0.53.5) and the playground do not do."
 tags: [limits]
 ---
 
 ## Playground
 
-The playground (v0.13.2) takes one `wctr` command per
+The playground (v0.13.3) takes one `wctr` command per
 line, with no pipes in that line. It has `exec`, a shell (the `shell` image),
 typing into `exec -i`, and `run -it` and `start -ai` (its end-to-end test runs
 `wctr run --rm -it shell`). Its dashboard is v0.17.4, so GPU panes send input
@@ -27,7 +27,7 @@ page is at `?ui=terminal`.
 
 ## Engine
 
-Engine v0.53.4 does **not** have:
+Engine v0.53.5 does **not** have:
 
 - CPU accounting: a WebAssembly guest gives none, so `wctr stats` shows CPU as
   `--`;
@@ -37,7 +37,7 @@ Engine v0.53.4 does **not** have:
   process has its own stdin and terminal since v0.30.0: `run -it`, `attach`);
 - **published ports with sockets in the browser** (`-p` works natively since v0.22.0, and
   in the playground since v0.5.0 with no socket, through `portmap.Virtual` (v0.24.0) and a second origin; natively there is no SCTP,
-  and the source address the guest sees is its own). A container on several networks binds to its
+  and the source address the guest sees is never the client's). A container on several networks binds to its
   primary address or to all (`0.0.0.0`), not to a secondary address alone;
   aliases work on in-engine networks only; no IPv6 on in-engine networks; the DNS
   shadows a container's own UDP server on port 53 at the resolver addresses (see
