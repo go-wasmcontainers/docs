@@ -218,7 +218,7 @@
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;One &lt;code&gt;wctrd&lt;/code&gt; per data root&lt;/strong&gt;: the daemon locks its data root, so a second one cannot touch the first one&amp;rsquo;s containers; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/commands/#one-wctrd-per-data-root"&gt;Commands&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;engine v0.53.4&lt;/td&gt;
+&lt;td&gt;engine v0.53.4, v0.53.6&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Published ports on relay-only containers, and a wait for bytes sent before a natural exit&lt;/strong&gt;; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/networking/#published-ports-engine-v0220-native"&gt;Networking&lt;/a&gt;&lt;/td&gt;
@@ -227,6 +227,10 @@
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Playground updates&lt;/strong&gt;: &amp;ldquo;Reload to update&amp;rdquo; stays until taken, and an update that lands during another keeps the newer files; see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#offline-and-updates"&gt;Playground&lt;/a&gt;&lt;/td&gt;
 &lt;td&gt;playground v0.13.1, v0.13.2&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Compose file drops&lt;/strong&gt;: the page says why it refused a file (v0.13.3) or a folder (v0.13.4), and imports successive drops in order (v0.13.4); see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#compose-import-and-export-in-the-topology-tab"&gt;Playground&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;playground v0.13.3, v0.13.4&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Shell v0.5.0&lt;/strong&gt;: Tab completion in &lt;code&gt;sh&lt;/code&gt;; &lt;strong&gt;v0.5.1&lt;/strong&gt;: dependency and CI updates&lt;/td&gt;

@@ -155,7 +155,7 @@ the response streams the output. &lt;code&gt;POST /containers/{id}/resize&lt;/co
 blocks on stdin (v0.29.1).&lt;/li&gt;
 &lt;li&gt;These commands are in engine v0.30.0&amp;rsquo;s &lt;code&gt;cli&lt;/code&gt; package. &lt;code&gt;cmd/wctr&lt;/code&gt; v0.2.0
 required engine v0.22.0 and does not have them; &lt;strong&gt;&lt;code&gt;cmd/wctr&lt;/code&gt; v0.3.0 requires
-engine v0.30.0 and does&lt;/strong&gt;. The daemon (&lt;code&gt;wctrd&lt;/code&gt;, engine v0.53.5) serves the API.&lt;/li&gt;
+engine v0.30.0 and does&lt;/strong&gt;. The daemon (&lt;code&gt;wctrd&lt;/code&gt;, engine v0.53.6) serves the API.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 data-hextra-search-id="for-builders-v0120-api-only-for-now"&gt;For builders (v0.12.0, API only for now)&lt;span class="hx:absolute hx:-mt-20" id="for-builders-v0120-api-only-for-now"&gt;&lt;/span&gt;
 &lt;a href="#for-builders-v0120-api-only-for-now" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ul&gt;
@@ -298,7 +298,7 @@ image (the &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/shell/"&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;code&gt;--data-root&lt;/code&gt;&lt;/td&gt;
-&lt;td&gt;where images and containers are kept; one &lt;code&gt;wctrd&lt;/code&gt; at a time (engine v0.53.4)&lt;/td&gt;
+&lt;td&gt;where images, containers, volumes, networks and the relay session token are kept; one &lt;code&gt;wctrd&lt;/code&gt; at a time (engine v0.53.4)&lt;/td&gt;
 &lt;td&gt;&lt;code&gt;$XDG_DATA_HOME/wasmcontainers&lt;/code&gt;, else &lt;code&gt;~/.local/share/wasmcontainers&lt;/code&gt;&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
@@ -355,9 +355,18 @@ that cannot be locked (no write access, a filesystem without locks) stops
 package gets no lock and has to see to it itself.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;When you upgrade from v0.53.3 or earlier&lt;/strong&gt;, stop the old &lt;code&gt;wctrd&lt;/code&gt; and wait
 until it has exited before you start the new one. The old one takes no lock, so
-the new one cannot see it: it records the old one&amp;rsquo;s running containers as exited
-and removes the &lt;code&gt;--rm&lt;/code&gt; ones, even when it then refuses to start with &lt;code&gt;another daemon is listening on …&lt;/code&gt;. The other way round is no safer: an older &lt;code&gt;wctrd&lt;/code&gt;
-started while a newer one runs ignores the lock.&lt;/p&gt;
+the new one can see it only through the socket:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Same socket&lt;/strong&gt;: since engine v0.53.6, the new one refuses to start (&lt;code&gt;another daemon is listening on …&lt;/code&gt;) and leaves the old one&amp;rsquo;s containers alone. v0.53.4
+and v0.53.5 refuse too, but only after the damage described next.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Another socket, same data root&lt;/strong&gt;: the new one records the old one&amp;rsquo;s running
+containers as exited and removes the &lt;code&gt;--rm&lt;/code&gt; ones.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The other way round is no safer: an older &lt;code&gt;wctrd&lt;/code&gt; started while a newer one runs
+ignores the lock and does the same damage, even on the same socket.&lt;/p&gt;
+&lt;p&gt;Two daemons with different data roots, started at the same instant on the same
+socket, can both start, and one of them is then unreachable. Give each daemon
+its own socket.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="bounds-on-untrusted-content"&gt;Bounds on untrusted content&lt;span class="hx:absolute hx:-mt-20" id="bounds-on-untrusted-content"&gt;&lt;/span&gt;
 &lt;a href="#bounds-on-untrusted-content" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;table&gt;
 &lt;thead&gt;

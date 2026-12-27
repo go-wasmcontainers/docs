@@ -1449,7 +1449,7 @@ data-copied-label="Copied!"
 engine&amp;rsquo;s repository, not a published image. Build it once, with Go and a running
 &lt;code&gt;wctrd&lt;/code&gt; (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/getting-started/"&gt;Getting started&lt;/a&gt;):&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.5 https://github.com/go-wasmcontainers/engine
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.6 https://github.com/go-wasmcontainers/engine
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; engine/testdata/wasm/netprobe
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;GOOS&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasip1 &lt;span class="nv"&gt;GOARCH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasm go build -o netprobe.wasm .
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT [&amp;#34;/netprobe.wasm&amp;#34;]\n&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
@@ -1787,7 +1787,8 @@ yet sent when the wait ends, and a UDP reply still inside a published port&amp;r
 proxy. On a relay network, the container&amp;rsquo;s own connections, to other members or
 outside, are cut when it is detached, so the 1-second wait does not protect them.
 If the data matters, have the program wait for the other side to confirm that it
-has everything before it exits.&lt;/p&gt;
+has everything before it exits. Before you run &lt;code&gt;wctr stop&lt;/code&gt;, let the program
+finish what it is sending.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="in-the-browser"&gt;In the browser&lt;span class="hx:absolute hx:-mt-20" id="in-the-browser"&gt;&lt;/span&gt;
 &lt;a href="#in-the-browser" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In the playground, containers&amp;rsquo; traffic stays inside the page: they have no route
 to the Internet or to the machine. Once the page joins a class, only containers
