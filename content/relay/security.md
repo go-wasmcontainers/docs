@@ -79,6 +79,11 @@ are `0600` files of the relay's user, refused if anyone else can read them,
 never on a command line, in an environment variable or in a URL. The internal
 CA is name-constrained: even its key cannot sign for another site.
 
+**Tokens go only to the address you gave** (relay v0.4.8 and v0.4.9). Neither
+`wctr-relay --server` nor the Go driver's data channel follows an HTTP redirect.
+`--server` sends its token over plain HTTP only to this machine, judged on the host
+really contacted, and refuses an address that contains a user name or a password.
+
 ## What the relay keeps about students
 
 Per session: the display name typed, a derived DNS label, and — with OpenID

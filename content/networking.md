@@ -89,6 +89,29 @@ read it; the session token is kept with mode 0600 and refreshed. Since engine
 v0.11.0 a host can also add and remove such a network at run time, which is what
 the playground's "Join class" does.
 
+```console
+$ wctrd --relay https://relay.local:8443 --relay-join-code-file code.txt --relay-ca ca.pem
+$ wctr run -d --name web --network class netprobe serve 80
+```
+
+**A new class is isolated.** Nothing reaches a student's containers, and they reach
+the teacher's subnet only, until the teacher
+[opens flows]({{< relref "relay" >}}#start-a-class-teacher).
+
+**Give the relay's final address** (engine v0.53.1). The engine follows no HTTP
+redirect to a relay, so that the join code and the session token go only to the
+address you wrote. When that address redirects, `wctrd` does not start, and says:
+
+```text
+the relay answered with a redirect; redirects are refused: give the relay's final address with --relay
+```
+
+- Write `https://…` yourself; do not rely on a redirect from `http://`.
+- If `wctrd` then asks for a join code after a restart, keep the `relay-session`
+  file in its data root, give the final address, and restart.
+- If only the relay's API paths redirect, joining may have worked before while a
+  refresh fails: no message is shown, and the session ends when its token expires.
+
 ## Outbound egress (relay v0.4.0, engine v0.52.0)
 
 A class can let its containers reach a short list of public hosts. **The relay
@@ -155,9 +178,9 @@ for a guest refresh and is lost on a relay restart) and
 as of join, a relay's refusal has no state of its own, and the port of the last
 refusal is not reported). Write `--egress-deny` prefixes in
 plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
-denies nothing. Run relay v0.4.7 or later: earlier versions have other egress
+denies nothing. Run relay v0.4.9 or later: earlier versions have other
 defects, fixed since. The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.7/README.md#outbound-egress)
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.9/README.md#outbound-egress)
 describes the design limits.
 
 ## The WASI host
@@ -198,9 +221,9 @@ pages in a tab of their own; see
 ## In the browser
 
 In the playground, containers' traffic stays inside the page: they have no route
-to the Internet or to the machine. Once the page joins a class, the containers run
-on the class network (`--network class`), and only those, reach it through the
-[relay]({{< relref "relay" >}}), within the rules the teacher sets.
+to the Internet or to the machine. Once the page joins a class, only containers
+started with `--network class` reach it, through the
+[relay]({{< relref "relay" >}}) and within the rules the teacher sets.
 Within those same rules, the other members of the class can reach these containers
 too. The page itself does make requests of its own:
 for one, it downloads a language model's weights from Hugging Face the first time
