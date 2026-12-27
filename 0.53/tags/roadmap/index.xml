@@ -229,8 +229,8 @@
 &lt;td&gt;playground v0.13.1, v0.13.2&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td&gt;&lt;strong&gt;Compose file drops&lt;/strong&gt;: the page says why it refused a file (v0.13.3) or a folder (v0.13.4), and imports successive drops in order (v0.13.4); see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#compose-import-and-export-in-the-topology-tab"&gt;Playground&lt;/a&gt;&lt;/td&gt;
-&lt;td&gt;playground v0.13.3, v0.13.4&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;Compose file drops&lt;/strong&gt;: the page says why it refused a file (v0.13.3) or a folder (v0.13.4), imports successive drops in order (v0.13.4), and keeps a refusal on screen while an earlier drop waits (v0.13.5); see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#compose-import-and-export-in-the-topology-tab"&gt;Playground&lt;/a&gt;&lt;/td&gt;
+&lt;td&gt;playground v0.13.3 to v0.13.5&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td&gt;&lt;strong&gt;Shell v0.5.0&lt;/strong&gt;: Tab completion in &lt;code&gt;sh&lt;/code&gt;; &lt;strong&gt;v0.5.1&lt;/strong&gt;: dependency and CI updates&lt;/td&gt;
