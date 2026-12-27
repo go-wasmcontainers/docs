@@ -115,8 +115,10 @@ gives each student two things:
 
 The student first stops the `wctrd` that is already running: two daemons cannot
 share a socket. In the terminal that started it as in Getting started, `kill
-%wctrd` stops it, whatever its job number is, and `wait %wctrd` returns once it
-has exited (see [Stopping `wctrd`]({{< relref "commands" >}}#stopping-wctrd)).
+%wctrd` stops it, whatever its job number is, and `wait %wctrd` waits until it
+has exited; if the shell answers `no such job` (bash) or `job not found` (zsh),
+it has already stopped (see
+[Stopping `wctrd`]({{< relref "commands" >}}#stopping-wctrd)).
 Its images are kept, `netprobe` included. Its containers are kept too, but
 `labweb` and `db` from the examples above are now `exited`. The student then
 joins and starts a server:
