@@ -1,20 +1,22 @@
 ---
 title: "Playground"
 weight: 5
-description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.13.2: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
+description: "A dashboard of WASI containers with a wctr terminal, in a browser tab, with no server. Playground v0.13.3: sound, a Topology tab, a WebDAV file server in the tab (fileshare, explore :PORT), published ports (-p) in a tab of their own, run -it, GPU surfaces, a shell, WASIX, networking, Join class, wasi-nn."
 tags: [playground]
 ---
 
 **<https://go-wasmcontainers.github.io/playground/>** is a dashboard of WASI
 containers, images and volumes with a terminal running `wctr`, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.13.2**
+`runtime/browser`, new in engine v0.2.0). The live page is **playground v0.13.3**
 (see [What is new in v0.12.0](#what-is-new-in-v0120); the releases since are
 fixes and dependency updates, with a bound on the audio voices buffer in v0.12.2,
 a choice of theme, kept between visits, from dashboard v0.17.0 in v0.12.6, and
 a handshake between a port's tab and the usercontent origin in v0.13.0, see
-[Published ports](#published-ports--p), and fixes to updates in v0.13.1 and
-v0.13.2, see [Offline and updates](#offline-and-updates)).
+[Published ports](#published-ports--p), fixes to updates in v0.13.1 and
+v0.13.2, see [Offline and updates](#offline-and-updates), and a message for a
+refused compose file drop in v0.13.3, see
+[Compose import](#compose-import-and-export-in-the-topology-tab)).
 It is built on engine v0.52.3, dashboard v0.17.4, compose v0.7.0 and gpu v0.28.2. The
 notes headed "What is new in" or "What was new in" say what one release added;
 the sections from "Published ports" on (published ports, the file server,
@@ -23,7 +25,7 @@ as it is now.
 
 ## What is new in v0.12.0
 
-This section describes v0.12.0; the live playground is v0.13.2.
+This section describes v0.12.0; the live playground is v0.13.3.
 
 ### Quake plays sound, and the Sound panel's mute covers it
 
@@ -35,7 +37,7 @@ container's stream. Sound stays opt-in (`--audio`).
 
 ## What is new in v0.11.0
 
-This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.2.
+This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.3.
 
 ### Compose import and export in the Topology tab
 
@@ -45,6 +47,8 @@ import control that v0.4.0 lacked:
 - **Import compose…** (the button, or dropping files on the page) fills the page's
   in-memory directory. Before it replaces files already held, the page asks you to
   confirm. A **`compose config` preview** shows what the files resolve to.
+  Since v0.13.3, when the page refuses a dropped file (too many files, a file that
+  is too large, the dashboard not ready, or `?ui=terminal`), its header says why.
 - **Export compose** saves a project's resolved compose text as
   `<project>.compose.yaml`. It exports the imported project only; nothing is
   persisted.
@@ -263,7 +267,7 @@ The line editor and its completion are the package `cli/lineedit` of the
 engine: pure Go, usable by anyone who embeds the engine's CLI. Since engine
 v0.31.0, `cli/lineedit` is a thin adapter over a line-editor module of its own that the
 guest shell uses too; at engine v0.52.0 that module is
-`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.13.2) is built on
+`github.com/go-widgets/lineedit` v0.1.1. The playground (v0.13.3) is built on
 engine v0.52.3 (dashboard v0.17.4, compose v0.7.0, gpu v0.28.2).
 
 ## What you can type
