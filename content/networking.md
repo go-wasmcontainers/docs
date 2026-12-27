@@ -22,7 +22,7 @@ engine's repository, not a published image. Build it once, with Go and a running
 `wctrd` (see [Getting started]({{< relref "getting-started" >}})):
 
 ```sh
-git clone --depth 1 --branch v0.53.1 https://github.com/go-wasmcontainers/engine
+git clone --depth 1 --branch v0.53.3 https://github.com/go-wasmcontainers/engine
 cd engine/testdata/wasm/netprobe
 GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
 printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
@@ -113,10 +113,13 @@ gives each student two things:
 - the file `ca.pem`, made with `wctr-relay ca export > ca.pem`. It is not needed
   when the relay has a publicly trusted certificate: leave out `--relay-ca` then.
 
-The student first stops the `wctrd` that is already running, with `kill %1` in the
-terminal that started it as in Getting started: two daemons cannot share a socket.
-Its images are kept, `netprobe` included. The student then joins and starts a
-server:
+The student first stops the `wctrd` that is already running: two daemons cannot
+share a socket. In the terminal that started it as in Getting started, `kill
+%wctrd` stops it, whatever its job number is, and `wait %wctrd` returns once it
+has exited (see [Stopping `wctrd`]({{< relref "commands" >}}#stopping-wctrd)).
+Its images are kept, `netprobe` included. Its containers are kept too, but
+`labweb` and `db` from the examples above are now `exited`. The student then
+joins and starts a server:
 
 ```console
 $ chmod 600 code.txt
