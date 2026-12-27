@@ -189,8 +189,9 @@ script it.
   back, and then answers the playground's origin only. The view tab itself refuses
   to run in a frame.
 - **If a port's tab stays empty, then says to update the playground** (after 10 s),
-  use "Reload to update" in the playground tab and open the port again: the two
-  origins are updated separately, and that tab runs an older build.
+  the browser still holds an older copy of that tab's script: the two origins are
+  updated separately. Wait ten minutes and open the port again. If it stays empty,
+  close every playground tab, then open the playground again.
 
 Measured in Chromium: 8 MiB from a container to its page, through every hop, in
 32 ms (about 265 MB/s).

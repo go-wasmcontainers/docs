@@ -17,6 +17,22 @@ $ wctr run --rm --network lab netprobe get http://web/class
 
 The second container reaches `web` by its name, through the network's DNS.
 
+`netprobe`, used in the examples of this page, is a small test program from the
+engine's repository, not a published image. Build it once, with Go and a running
+`wctrd` (see [Getting started]({{< relref "getting-started" >}})):
+
+```sh
+git clone --depth 1 --branch v0.53.1 https://github.com/go-wasmcontainers/engine
+cd engine/testdata/wasm/netprobe
+GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
+printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
+  > Dockerfile
+wctr build -t netprobe .
+```
+
+`wctrd` stops any container after 10 minutes, a server too. Start it with
+`--run-timeout 0` to remove that limit.
+
 ## Sockets for guests
 
 A guest opens sockets with the WasmEdge socket extension of
@@ -89,14 +105,52 @@ read it; the session token is kept with mode 0600 and refreshed. Since engine
 v0.11.0 a host can also add and remove such a network at run time, which is what
 the playground's "Join class" does.
 
+The teacher [starts the class]({{< relref "relay" >}}#start-a-class-teacher) and
+gives each student two things:
+
+- the join code printed by `wctr-relay class create`, which the student saves as
+  `code.txt`;
+- the file `ca.pem`, made with `wctr-relay ca export > ca.pem`. It is not needed
+  when the relay has a publicly trusted certificate: leave out `--relay-ca` then.
+
+The student joins and starts a server:
+
 ```console
-$ wctrd --relay https://relay.local:8443 --relay-join-code-file code.txt --relay-ca ca.pem
+$ chmod 600 code.txt
+$ export WCTR_HOST=unix://$HOME/wctr.sock
+$ wctrd -H "$WCTR_HOST" --relay https://relay.local:8443 \
+    --relay-join-code-file code.txt --relay-ca ca.pem &
+wctrd: joined the class network "class" through https://relay.local:8443 (session s-3)
 $ wctr run -d --name web --network class netprobe serve 80
 ```
 
-**A new class is isolated.** Nothing reaches a student's containers, and they reach
-the teacher's subnet only, until the teacher
-[opens flows]({{< relref "relay" >}}#start-a-class-teacher).
+**A new class is isolated.** Nothing reaches a student's containers, not even
+another container of the same student. They may send to the teacher's subnet, but
+the teacher's containers accept nothing either until a rule allows it. So this
+request fails:
+
+```console
+$ wctr run --rm --network class netprobe get http://web/class
+netprobe: Get "http://web/class": dial tcp 10.42.1.2:80: connect: Connection refused
+```
+
+The teacher opens port 80. `<class>` is the class id, and `wctr-relay port list
+--class <class>` shows each container as `<container>.<student>.class`. The
+student's name is the host name of the student's machine, here `laptop`:
+
+```sh
+wctr-relay sg create web --class <class>
+wctr-relay rule add web --class <class> --ingress --proto tcp --port 80
+wctr-relay rule add default --class <class> --egress --proto tcp --port 80
+wctr-relay port set laptop/web --class <class> --sg default,web
+```
+
+The same request now works:
+
+```console
+$ wctr run --rm --network class netprobe get http://web/class
+hello class from 10.42.1.3:49152
+```
 
 **Give the relay's final address** (engine v0.53.1). The engine follows no HTTP
 redirect to a relay, so that the join code and the session token go only to the
@@ -109,8 +163,9 @@ the relay answered with a redirect; redirects are refused: give the relay's fina
 - Write `https://…` yourself; do not rely on a redirect from `http://`.
 - If `wctrd` then asks for a join code after a restart, keep the `relay-session`
   file in its data root, give the final address, and restart.
-- If only the relay's API paths redirect, joining may have worked before while a
-  refresh fails: no message is shown, and the session ends when its token expires.
+- For whoever runs the relay behind a proxy: do not redirect the relay's API paths
+  either. A student may then join, but the session cannot be refreshed: it ends
+  when its token expires, and no message says so.
 
 ## Outbound egress (relay v0.4.0, engine v0.52.0)
 
