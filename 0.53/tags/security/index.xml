@@ -1426,6 +1426,10 @@ which covered only the WebSocket and allowed the Pages host by default.&lt;/p&gt
 are &lt;code&gt;0600&lt;/code&gt; files of the relay&amp;rsquo;s user, refused if anyone else can read them,
 never on a command line, in an environment variable or in a URL. The internal
 CA is name-constrained: even its key cannot sign for another site.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tokens go only to the address you gave&lt;/strong&gt; (relay v0.4.8 and v0.4.9). Neither
+&lt;code&gt;wctr-relay --server&lt;/code&gt; nor the Go driver&amp;rsquo;s data channel follows an HTTP redirect.
+&lt;code&gt;--server&lt;/code&gt; sends its token over plain HTTP only to this machine, judged on the host
+really contacted, and refuses an address that contains a user name or a password.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-the-relay-keeps-about-students"&gt;What the relay keeps about students&lt;span class="hx:absolute hx:-mt-20" id="what-the-relay-keeps-about-students"&gt;&lt;/span&gt;
 &lt;a href="#what-the-relay-keeps-about-students" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Per session: the display name typed, a derived DNS label, and — with OpenID
 Connect — a pseudonymous hash of issuer and subject (never the token, the

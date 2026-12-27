@@ -1330,7 +1330,7 @@ registrars; RFC 2136 for a school&amp;rsquo;s own DNS server)?&lt;/li&gt;
 through one relay that is also a &lt;strong&gt;firewall&lt;/strong&gt;, with security groups modelled
 on OpenStack Neutron. It runs on the teacher&amp;rsquo;s laptop for a classroom LAN, or
 on a server for remote students with OpenID Connect sign-in. Release
-&lt;strong&gt;v0.4.7&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
+&lt;strong&gt;v0.4.9&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
 covers milestones M-relay-1, M-relay-2 and M-relay-2b (the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/flowmap/"&gt;live flow map&lt;/a&gt;) of the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/design/classroom-network/"&gt;design&lt;/a&gt;, and, since v0.4.0,
@@ -1354,7 +1354,7 @@ and make sure each browser trusts the relay&amp;rsquo;s certificate.&lt;/div&gt;
 &lt;a href="https://github.com/go-wasmcontainers/relay/releases" target="_blank" rel="noopener"&gt;releases&lt;/a&gt; (it includes
 the flow map), or build it:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.7 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.9 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
 title="Copy code"
@@ -1430,8 +1430,8 @@ live in the &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground
 (engine v0.10.0 there), and joining a teacher&amp;rsquo;s class from the page works.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr network create lab
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run -d --name web --network lab netprobe serve &lt;span class="m"&gt;80&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run --rm --network lab netprobe get http://web/class
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run -d --name labweb --network lab netprobe serve &lt;span class="m"&gt;80&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run --rm --network lab netprobe get http://labweb/class
 &lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
@@ -1444,7 +1444,30 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;The second container reaches &lt;code&gt;web&lt;/code&gt; by its name, through the network&amp;rsquo;s DNS.&lt;/p&gt;
+&lt;p&gt;The second container reaches &lt;code&gt;labweb&lt;/code&gt; by its name, through the network&amp;rsquo;s DNS.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;netprobe&lt;/code&gt;, used in the examples of this page, is a small test program from the
+engine&amp;rsquo;s repository, not a published image. Build it once, with Go and a running
+&lt;code&gt;wctrd&lt;/code&gt; (see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/getting-started/"&gt;Getting started&lt;/a&gt;):&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;git clone --depth &lt;span class="m"&gt;1&lt;/span&gt; --branch v0.53.1 https://github.com/go-wasmcontainers/engine
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;cd&lt;/span&gt; engine/testdata/wasm/netprobe
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nv"&gt;GOOS&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasip1 &lt;span class="nv"&gt;GOARCH&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;wasm go build -o netprobe.wasm .
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="nb"&gt;printf&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT [&amp;#34;/netprobe.wasm&amp;#34;]\n&amp;#39;&lt;/span&gt; &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt; &amp;gt; Dockerfile
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr build -t netprobe .&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;code&gt;wctrd&lt;/code&gt; stops any container after 10 minutes, a server too. Start it with
+&lt;code&gt;--run-timeout 0&lt;/code&gt; to remove that limit.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="sockets-for-guests"&gt;Sockets for guests&lt;span class="hx:absolute hx:-mt-20" id="sockets-for-guests"&gt;&lt;/span&gt;
 &lt;a href="#sockets-for-guests" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A guest opens sockets with the WasmEdge socket extension of
 &lt;code&gt;wasi_snapshot_preview1&lt;/code&gt; (its V2 form, as stealthrocket/wasi-go serves it) and
@@ -1515,6 +1538,114 @@ firewall. The join code is read from a file, which is refused if other users can
 read it; the session token is kept with mode 0600 and refreshed. Since engine
 v0.11.0 a host can also add and remove such a network at run time, which is what
 the playground&amp;rsquo;s &amp;ldquo;Join class&amp;rdquo; does.&lt;/p&gt;
+&lt;p&gt;The teacher &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/#start-a-class-teacher"&gt;starts the class&lt;/a&gt; and
+gives each student two things:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;the join code printed by &lt;code&gt;wctr-relay class create&lt;/code&gt;, which the student saves as
+&lt;code&gt;code.txt&lt;/code&gt;;&lt;/li&gt;
+&lt;li&gt;the file &lt;code&gt;ca.pem&lt;/code&gt;, made with &lt;code&gt;wctr-relay ca export &amp;gt; ca.pem&lt;/code&gt;. It is not needed
+when the relay has a publicly trusted certificate: leave out &lt;code&gt;--relay-ca&lt;/code&gt; then.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The student first stops the &lt;code&gt;wctrd&lt;/code&gt; that is already running, with &lt;code&gt;kill %1&lt;/code&gt; in the
+terminal that started it as in Getting started: two daemons cannot share a socket.
+Its images are kept, &lt;code&gt;netprobe&lt;/code&gt; included. The student then joins and starts a
+server:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; chmod &lt;span class="m"&gt;600&lt;/span&gt; code.txt
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; &lt;span class="nb"&gt;export&lt;/span&gt; &lt;span class="nv"&gt;WCTR_HOST&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;unix://&lt;span class="nv"&gt;$HOME&lt;/span&gt;/wctr.sock
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctrd -H &lt;span class="s2"&gt;&amp;#34;&lt;/span&gt;&lt;span class="nv"&gt;$WCTR_HOST&lt;/span&gt;&lt;span class="s2"&gt;&amp;#34;&lt;/span&gt; --relay https://relay.local:8443 &lt;span class="se"&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="go"&gt; --relay-join-code-file code.txt --relay-ca ca.pem &amp;amp;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="go"&gt;wctrd: joined the class network &amp;#34;class&amp;#34; through https://relay.local:8443 (session s-3)
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run -d --name web --network class netprobe serve &lt;span class="m"&gt;80&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;A new class is isolated.&lt;/strong&gt; Nothing reaches a student&amp;rsquo;s containers, not even
+another container of the same student. They may send to the teacher&amp;rsquo;s subnet, but
+the teacher&amp;rsquo;s containers accept nothing either until a rule allows it. So this
+request fails:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run --rm --network class netprobe get http://web/class
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="go"&gt;netprobe: Get &amp;#34;http://web/class&amp;#34;: dial tcp 10.42.1.2:80: connect: Connection refused
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The teacher opens port 80. &lt;code&gt;&amp;lt;class&amp;gt;&lt;/code&gt; is the class id, and &lt;code&gt;wctr-relay port list --class &amp;lt;class&amp;gt;&lt;/code&gt; shows each container as &lt;code&gt;&amp;lt;container&amp;gt;.&amp;lt;student&amp;gt;.class&lt;/code&gt;. The
+student&amp;rsquo;s name comes from the host name of the student&amp;rsquo;s machine, here &lt;code&gt;laptop&lt;/code&gt;:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr-relay sg create web --class &amp;lt;class&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr-relay rule add web --class &amp;lt;class&amp;gt; --ingress --proto tcp --port &lt;span class="m"&gt;80&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr-relay rule add default --class &amp;lt;class&amp;gt; --egress --proto tcp --port &lt;span class="m"&gt;80&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;wctr-relay port &lt;span class="nb"&gt;set&lt;/span&gt; laptop/web --class &amp;lt;class&amp;gt; --sg default,web&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;The same request now works:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run --rm --network class netprobe get http://web/class
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="go"&gt;hello class from 10.42.1.3:49152
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;Give the relay&amp;rsquo;s final address&lt;/strong&gt; (engine v0.53.1). The engine follows no HTTP
+redirect to a relay, so that the join code and the session token go only to the
+address you wrote. When that address redirects, &lt;code&gt;wctrd&lt;/code&gt; does not start, and says:&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-text" data-lang="text"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;the relay answered with a redirect; redirects are refused: give the relay&amp;#39;s final address with --relay&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;ul&gt;
+&lt;li&gt;Write &lt;code&gt;https://…&lt;/code&gt; yourself; do not rely on a redirect from &lt;code&gt;http://&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;If &lt;code&gt;wctrd&lt;/code&gt; then asks for a join code after a restart, keep the &lt;code&gt;relay-session&lt;/code&gt;
+file in its data root, give the final address, and restart.&lt;/li&gt;
+&lt;li&gt;For whoever runs the relay behind a proxy: do not redirect the relay&amp;rsquo;s API paths
+either. A student may then join, but the session cannot be refreshed: it ends
+when its token expires, and no message says so.&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h2 data-hextra-search-id="outbound-egress-relay-v040-engine-v0520"&gt;Outbound egress (relay v0.4.0, engine v0.52.0)&lt;span class="hx:absolute hx:-mt-20" id="outbound-egress-relay-v040-engine-v0520"&gt;&lt;/span&gt;
 &lt;a href="#outbound-egress-relay-v040-engine-v0520" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;A class can let its containers reach a short list of public hosts. &lt;strong&gt;The relay
 is the only gateway&lt;/strong&gt;: nothing else in the class has a route out, and a public
@@ -1586,16 +1717,16 @@ for a guest refresh and is lost on a relay restart) and
 as of join, a relay&amp;rsquo;s refusal has no state of its own, and the port of the last
 refusal is not reported). Write &lt;code&gt;--egress-deny&lt;/code&gt; prefixes in
 plain IPv4 form: an IPv4-mapped one (&lt;code&gt;::ffff:93.184.216.0/120&lt;/code&gt;) is accepted but
-denies nothing. Run relay v0.4.7 or later: earlier versions have other egress
+denies nothing. Run relay v0.4.9 or later: earlier versions have other
 defects, fixed since. The relay&amp;rsquo;s
-&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.7/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
+&lt;a href="https://github.com/go-wasmcontainers/relay/blob/v0.4.9/README.md#outbound-egress" target="_blank" rel="noopener"&gt;README&lt;/a&gt;
 describes the design limits.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="the-wasi-host"&gt;The WASI host&lt;span class="hx:absolute hx:-mt-20" id="the-wasi-host"&gt;&lt;/span&gt;
 &lt;a href="#the-wasi-host" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctrd --wasi engine&lt;/code&gt; is the default, because sockets need it. &lt;code&gt;wctrd --wasi wazero&lt;/code&gt; gives no network.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="published-ports-engine-v0220-native"&gt;Published ports (engine v0.22.0, native)&lt;span class="hx:absolute hx:-mt-20" id="published-ports-engine-v0220-native"&gt;&lt;/span&gt;
 &lt;a href="#published-ports-engine-v0220-native" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run -d --name web -p 8080:80 netprobe serve &lt;span class="m"&gt;80&lt;/span&gt;
-&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr port web
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-console" data-lang="console"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr run -d --name pubweb -p 8080:80 netprobe serve &lt;span class="m"&gt;80&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gp"&gt;$&lt;/span&gt; wctr port pubweb
 &lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="go"&gt;80/tcp -&amp;gt; 127.0.0.1:8080
 &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
@@ -1631,9 +1762,9 @@ pages in a tab of their own; see
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/playground/#published-ports--p"&gt;Published ports in the playground&lt;/a&gt;.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="in-the-browser"&gt;In the browser&lt;span class="hx:absolute hx:-mt-20" id="in-the-browser"&gt;&lt;/span&gt;
 &lt;a href="#in-the-browser" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;In the playground, containers&amp;rsquo; traffic stays inside the page: they have no route
-to the Internet or to the machine. Once the page joins a class, the containers run
-on the class network (&lt;code&gt;--network class&lt;/code&gt;), and only those, reach it through the
-&lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/"&gt;relay&lt;/a&gt;, within the rules the teacher sets.
+to the Internet or to the machine. Once the page joins a class, only containers
+started with &lt;code&gt;--network class&lt;/code&gt; reach it, through the
+&lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/"&gt;relay&lt;/a&gt; and within the rules the teacher sets.
 Within those same rules, the other members of the class can reach these containers
 too. The page itself does make requests of its own:
 for one, it downloads a language model&amp;rsquo;s weights from Hugging Face the first time

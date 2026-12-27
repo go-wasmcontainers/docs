@@ -2,7 +2,8 @@
 &lt;p&gt;&lt;code&gt;wctr-relay&lt;/code&gt; is one binary: &lt;code&gt;serve&lt;/code&gt; runs the relay; every other command is a
 client of its control API. Locally they use the state directory&amp;rsquo;s admin socket
 (&lt;code&gt;0600&lt;/code&gt;: its permissions are the credential); for a remote relay, &lt;code&gt;--server URL --token-file FILE [--ca-file ROOT.pem]&lt;/code&gt;, where URL is the relay&amp;rsquo;s &lt;code&gt;--admin-listen&lt;/code&gt; address
-over https (the token is never a flag value). &lt;code&gt;--state-dir&lt;/code&gt; (default &lt;code&gt;&amp;lt;user config dir&amp;gt;/wctr-relay&lt;/code&gt;) applies to
+over https (the token is never a flag value). Give the final address: redirects are
+not followed, and an address with a user name or a password is refused. &lt;code&gt;--state-dir&lt;/code&gt; (default &lt;code&gt;&amp;lt;user config dir&amp;gt;/wctr-relay&lt;/code&gt;) applies to
 all, and so does &lt;code&gt;--admin-socket PATH&lt;/code&gt; (since v0.2.1): the admin socket&amp;rsquo;s
 path, &lt;code&gt;admin.sock&lt;/code&gt; in the state directory by default. A Unix socket path holds
 at most 103 bytes on macOS and 107 on Linux; a longer one is refused with that
@@ -272,7 +273,7 @@ the page shows the last 200.&lt;/p&gt;</description></item><item><title>Relay</t
 through one relay that is also a &lt;strong&gt;firewall&lt;/strong&gt;, with security groups modelled
 on OpenStack Neutron. It runs on the teacher&amp;rsquo;s laptop for a classroom LAN, or
 on a server for remote students with OpenID Connect sign-in. Release
-&lt;strong&gt;v0.4.7&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
+&lt;strong&gt;v0.4.9&lt;/strong&gt; of &lt;a href="https://github.com/go-wasmcontainers/relay" target="_blank" rel="noopener"&gt;go-wasmcontainers/relay&lt;/a&gt;
 covers milestones M-relay-1, M-relay-2 and M-relay-2b (the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/relay/flowmap/"&gt;live flow map&lt;/a&gt;) of the
 &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/design/classroom-network/"&gt;design&lt;/a&gt;, and, since v0.4.0,
@@ -296,7 +297,7 @@ and make sure each browser trusts the relay&amp;rsquo;s certificate.&lt;/div&gt;
 &lt;a href="https://github.com/go-wasmcontainers/relay/releases" target="_blank" rel="noopener"&gt;releases&lt;/a&gt; (it includes
 the flow map), or build it:&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.7 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-sh" data-lang="sh"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/go-wasmcontainers/relay/cmd/wctr-relay@v0.4.9 &lt;span class="c1"&gt;# without the flow map page&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
 title="Copy code"
@@ -467,6 +468,10 @@ which covered only the WebSocket and allowed the Pages host by default.&lt;/p&gt
 are &lt;code&gt;0600&lt;/code&gt; files of the relay&amp;rsquo;s user, refused if anyone else can read them,
 never on a command line, in an environment variable or in a URL. The internal
 CA is name-constrained: even its key cannot sign for another site.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Tokens go only to the address you gave&lt;/strong&gt; (relay v0.4.8 and v0.4.9). Neither
+&lt;code&gt;wctr-relay --server&lt;/code&gt; nor the Go driver&amp;rsquo;s data channel follows an HTTP redirect.
+&lt;code&gt;--server&lt;/code&gt; sends its token over plain HTTP only to this machine, judged on the host
+really contacted, and refuses an address that contains a user name or a password.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-the-relay-keeps-about-students"&gt;What the relay keeps about students&lt;span class="hx:absolute hx:-mt-20" id="what-the-relay-keeps-about-students"&gt;&lt;/span&gt;
 &lt;a href="#what-the-relay-keeps-about-students" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Per session: the display name typed, a derived DNS label, and — with OpenID
 Connect — a pseudonymous hash of issuer and subject (never the token, the

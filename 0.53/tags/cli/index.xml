@@ -2,7 +2,8 @@
 &lt;p&gt;&lt;code&gt;wctr-relay&lt;/code&gt; is one binary: &lt;code&gt;serve&lt;/code&gt; runs the relay; every other command is a
 client of its control API. Locally they use the state directory&amp;rsquo;s admin socket
 (&lt;code&gt;0600&lt;/code&gt;: its permissions are the credential); for a remote relay, &lt;code&gt;--server URL --token-file FILE [--ca-file ROOT.pem]&lt;/code&gt;, where URL is the relay&amp;rsquo;s &lt;code&gt;--admin-listen&lt;/code&gt; address
-over https (the token is never a flag value). &lt;code&gt;--state-dir&lt;/code&gt; (default &lt;code&gt;&amp;lt;user config dir&amp;gt;/wctr-relay&lt;/code&gt;) applies to
+over https (the token is never a flag value). Give the final address: redirects are
+not followed, and an address with a user name or a password is refused. &lt;code&gt;--state-dir&lt;/code&gt; (default &lt;code&gt;&amp;lt;user config dir&amp;gt;/wctr-relay&lt;/code&gt;) applies to
 all, and so does &lt;code&gt;--admin-socket PATH&lt;/code&gt; (since v0.2.1): the admin socket&amp;rsquo;s
 path, &lt;code&gt;admin.sock&lt;/code&gt; in the state directory by default. A Unix socket path holds
 at most 103 bytes on macOS and 107 on Linux; a longer one is refused with that

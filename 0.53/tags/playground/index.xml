@@ -2,17 +2,19 @@
 &lt;p&gt;&lt;strong&gt;&lt;a href="https://go-wasmcontainers.github.io/playground/" target="_blank" rel="noopener"&gt;https://go-wasmcontainers.github.io/playground/&lt;/a&gt;&lt;/strong&gt; is a dashboard of WASI
 containers, images and volumes with a terminal running &lt;code&gt;wctr&lt;/code&gt;, in a web page.
 There is no server: the engine runs in the page (the browser executor,
-&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.12.12&lt;/strong&gt;
+&lt;code&gt;runtime/browser&lt;/code&gt;, new in engine v0.2.0). The live page is &lt;strong&gt;playground v0.13.0&lt;/strong&gt;
 (see &lt;a href="#what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;/a&gt;; the releases since are
-fixes and dependency updates, with a bound on the audio voices buffer in v0.12.2
-and a choice of theme, kept between visits, from dashboard v0.17.0 in v0.12.6).
+fixes and dependency updates, with a bound on the audio voices buffer in v0.12.2,
+a choice of theme, kept between visits, from dashboard v0.17.0 in v0.12.6, and
+a handshake between a port&amp;rsquo;s tab and the usercontent origin in v0.13.0, see
+&lt;a href="#published-ports--p"&gt;Published ports&lt;/a&gt;).
 It is built on engine v0.52.3, dashboard v0.17.4, compose v0.7.0 and gpu v0.28.2. The
 notes headed &amp;ldquo;What is new in&amp;rdquo; or &amp;ldquo;What was new in&amp;rdquo; say what one release added;
 the sections from &amp;ldquo;Published ports&amp;rdquo; on (published ports, the file server,
 completion and editing, what you can type, images and the rest) describe the page
 as it is now.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0120"&gt;What is new in v0.12.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0120"&gt;&lt;/span&gt;
-&lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.12.12.&lt;/p&gt;
+&lt;a href="#what-is-new-in-v0120" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.12.0; the live playground is v0.13.0.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;Quake plays sound, and the Sound panel&amp;rsquo;s mute covers it&lt;span class="hx:absolute hx:-mt-20" id="quake-plays-sound-and-the-sound-panels-mute-covers-it"&gt;&lt;/span&gt;
 &lt;a href="#quake-plays-sound-and-the-sound-panels-mute-covers-it" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;&lt;code&gt;wctr run --rm --gpu --audio -m 512m quake&lt;/code&gt; now plays Quake&amp;rsquo;s sound in the page:
 the game sends its voices through &lt;code&gt;wctr_audio_out&lt;/code&gt; and the page mixes them
@@ -20,7 +22,7 @@ the game sends its voices through &lt;code&gt;wctr_audio_out&lt;/code&gt; and th
 The per-container volume and mute of the &lt;em&gt;Sound&lt;/em&gt; panel apply to it like to any other
 container&amp;rsquo;s stream. Sound stays opt-in (&lt;code&gt;--audio&lt;/code&gt;).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-is-new-in-v0110"&gt;What is new in v0.11.0&lt;span class="hx:absolute hx:-mt-20" id="what-is-new-in-v0110"&gt;&lt;/span&gt;
-&lt;a href="#what-is-new-in-v0110" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.12.12.&lt;/p&gt;
+&lt;a href="#what-is-new-in-v0110" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;This section describes v0.11.0, on dashboard v0.15.0 and compose v0.7.0; the live playground is v0.13.0.&lt;/p&gt;
 &lt;h3 data-hextra-search-id="compose-import-and-export-in-the-topology-tab"&gt;Compose import and export in the Topology tab&lt;span class="hx:absolute hx:-mt-20" id="compose-import-and-export-in-the-topology-tab"&gt;&lt;/span&gt;
 &lt;a href="#compose-import-and-export-in-the-topology-tab" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;Topology&lt;/strong&gt; tab (Alt+5, see &lt;a href="https://go-wasmcontainers.github.io/docs/0.53/dashboard/"&gt;Dashboard&lt;/a&gt;) now has the
 import control that v0.4.0 lacked:&lt;/p&gt;
@@ -194,6 +196,15 @@ per session. The container&amp;rsquo;s &lt;code&gt;Set-Cookie&lt;/code&gt; never
 &lt;code&gt;document.cookie&lt;/code&gt; in its page does not see them.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Closing the view tab ends the session.&lt;/strong&gt; The playground tab must stay open, as
 it runs the engine.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The two origins check each other&lt;/strong&gt; (playground v0.13.0). The view tab gives the
+usercontent page a one-time number in the URL&amp;rsquo;s fragment, which that page removes
+from its URL at once. The page says nothing until the view tab sends the number
+back, and then answers the playground&amp;rsquo;s origin only. The view tab itself refuses
+to run in a frame.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;If a port&amp;rsquo;s tab stays empty, then says to update the playground&lt;/strong&gt; (after 10 s),
+the browser still holds an older copy of that tab&amp;rsquo;s script: the two origins are
+updated separately. Wait ten minutes and open the port again. If it stays empty,
+close every playground tab, then open the playground again.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;Measured in Chromium: 8 MiB from a container to its page, through every hop, in
 32 ms (about 265 MB/s).&lt;/p&gt;
@@ -227,7 +238,7 @@ container is the engine&amp;rsquo;s, in memory.&lt;/li&gt;
 well as HTTP&amp;rsquo;s, so a WebDAV client in the page works. WebDAV through
 &lt;strong&gt;open :8080&lt;/strong&gt; works on the live playground: the usercontent origin
 (&lt;a href="https://go-wasmcontainers-usercontent.github.io/" target="_blank" rel="noopener"&gt;https://go-wasmcontainers-usercontent.github.io/&lt;/a&gt;) is rendered from playground
-v0.6.0 and relays these methods. The end-to-end test &lt;code&gt;TestFileshare&lt;/code&gt; checks, from inside the container&amp;rsquo;s page:&lt;/p&gt;
+v0.13.0 and relays these methods (since v0.6.0). The end-to-end test &lt;code&gt;TestFileshare&lt;/code&gt; checks, from inside the container&amp;rsquo;s page:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;without credentials: 401 with a &lt;code&gt;Basic&lt;/code&gt; challenge;&lt;/li&gt;
 &lt;li&gt;with a wrong password: 401;&lt;/li&gt;
@@ -269,7 +280,7 @@ kept per tab (in &lt;code&gt;sessionStorage&lt;/code&gt;). From a keypress to th
 engine: pure Go, usable by anyone who embeds the engine&amp;rsquo;s CLI. Since engine
 v0.31.0, &lt;code&gt;cli/lineedit&lt;/code&gt; is a thin adapter over a line-editor module of its own that the
 guest shell uses too; at engine v0.52.0 that module is
-&lt;code&gt;github.com/go-widgets/lineedit&lt;/code&gt; v0.1.1. The playground (v0.12.12) is built on
+&lt;code&gt;github.com/go-widgets/lineedit&lt;/code&gt; v0.1.1. The playground (v0.13.0) is built on
 engine v0.52.3 (dashboard v0.17.4, compose v0.7.0, gpu v0.28.2).&lt;/p&gt;
 &lt;h2 data-hextra-search-id="what-you-can-type"&gt;What you can type&lt;span class="hx:absolute hx:-mt-20" id="what-you-can-type"&gt;&lt;/span&gt;
 &lt;a href="#what-you-can-type" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;wctr pull&lt;/code&gt;, &lt;code&gt;run&lt;/code&gt;, &lt;code&gt;ps&lt;/code&gt;, &lt;code&gt;logs&lt;/code&gt;, &lt;code&gt;rm&lt;/code&gt;, &lt;code&gt;rmi&lt;/code&gt;, &lt;code&gt;images&lt;/code&gt;, &lt;code&gt;inspect&lt;/code&gt; and &lt;code&gt;kill&lt;/code&gt;,

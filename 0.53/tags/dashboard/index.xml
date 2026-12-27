@@ -3,10 +3,13 @@
 and a &lt;code&gt;wctr&lt;/code&gt; terminal — built with &lt;a href="https://github.com/go-widgets" target="_blank" rel="noopener"&gt;go-widgets&lt;/a&gt;,
 running in the browser on the same engine and API as &lt;code&gt;wctr&lt;/code&gt;. Every action
 shows the &lt;code&gt;wctr&lt;/code&gt; command it stands for.&lt;/strong&gt; This page describes dashboard
-v0.15.2. The latest release is v0.17.6, and the playground ships v0.17.4; the
+v0.15.2. The latest release is v0.17.7, and the playground ships v0.17.4; the
 main addition since is a choice of theme, kept between visits (v0.17.0). From
 v0.17.6, a sound change made from a Surfaces pane that the page refuses is shown
-on the error line.&lt;/p&gt;
+on the error line; from v0.17.7, that error goes away once a level takes. Also
+from v0.17.7, a Surfaces pane shows its container&amp;rsquo;s name even when the search box
+hides that container&amp;rsquo;s row, and an audio key of more than 256 UTF-16 units is not
+kept: the pane reads &lt;code&gt;no sound control&lt;/code&gt;, and pressing its controls says why.&lt;/p&gt;
 &lt;h2 data-hextra-search-id="keyboard"&gt;Keyboard&lt;span class="hx:absolute hx:-mt-20" id="keyboard"&gt;&lt;/span&gt;
 &lt;a href="#keyboard" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;F6 moves between the navigation and the view&amp;rsquo;s main widget, Tab and Shift-Tab
 between controls, the arrows inside lists and tables, and Alt+1…7 switch views.
