@@ -9,10 +9,13 @@ tags: [dashboard]
 and a `wctr` terminal — built with [go-widgets](https://github.com/go-widgets),
 running in the browser on the same engine and API as `wctr`. Every action
 shows the `wctr` command it stands for.** This page describes dashboard
-v0.15.2. The latest release is v0.17.6, and the playground ships v0.17.4; the
+v0.15.2. The latest release is v0.17.7, and the playground ships v0.17.4; the
 main addition since is a choice of theme, kept between visits (v0.17.0). From
 v0.17.6, a sound change made from a Surfaces pane that the page refuses is shown
-on the error line.
+on the error line; from v0.17.7, that error goes away once a level takes. Also
+from v0.17.7, a Surfaces pane shows its container's name even when the search box
+hides that container's row, and an audio key of more than 256 UTF-16 units is not
+kept: the pane reads `no sound control`, and pressing its controls says why.
 
 ## Keyboard
 

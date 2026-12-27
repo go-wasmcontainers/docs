@@ -11,11 +11,27 @@ live in the [playground]({{< relref "playground" >}}) since playground v0.3.0**
 
 ```console
 $ wctr network create lab
-$ wctr run -d --name web --network lab netprobe serve 80
-$ wctr run --rm --network lab netprobe get http://web/class
+$ wctr run -d --name labweb --network lab netprobe serve 80
+$ wctr run --rm --network lab netprobe get http://labweb/class
 ```
 
-The second container reaches `web` by its name, through the network's DNS.
+The second container reaches `labweb` by its name, through the network's DNS.
+
+`netprobe`, used in the examples of this page, is a small test program from the
+engine's repository, not a published image. Build it once, with Go and a running
+`wctrd` (see [Getting started]({{< relref "getting-started" >}})):
+
+```sh
+git clone --depth 1 --branch v0.53.1 https://github.com/go-wasmcontainers/engine
+cd engine/testdata/wasm/netprobe
+GOOS=wasip1 GOARCH=wasm go build -o netprobe.wasm .
+printf 'FROM scratch\nCOPY netprobe.wasm /netprobe.wasm\nENTRYPOINT ["/netprobe.wasm"]\n' \
+  > Dockerfile
+wctr build -t netprobe .
+```
+
+`wctrd` stops any container after 10 minutes, a server too. Start it with
+`--run-timeout 0` to remove that limit.
 
 ## Sockets for guests
 
@@ -89,6 +105,71 @@ read it; the session token is kept with mode 0600 and refreshed. Since engine
 v0.11.0 a host can also add and remove such a network at run time, which is what
 the playground's "Join class" does.
 
+The teacher [starts the class]({{< relref "relay" >}}#start-a-class-teacher) and
+gives each student two things:
+
+- the join code printed by `wctr-relay class create`, which the student saves as
+  `code.txt`;
+- the file `ca.pem`, made with `wctr-relay ca export > ca.pem`. It is not needed
+  when the relay has a publicly trusted certificate: leave out `--relay-ca` then.
+
+The student first stops the `wctrd` that is already running, with `kill %1` in the
+terminal that started it as in Getting started: two daemons cannot share a socket.
+Its images are kept, `netprobe` included. The student then joins and starts a
+server:
+
+```console
+$ chmod 600 code.txt
+$ export WCTR_HOST=unix://$HOME/wctr.sock
+$ wctrd -H "$WCTR_HOST" --relay https://relay.local:8443 \
+    --relay-join-code-file code.txt --relay-ca ca.pem &
+wctrd: joined the class network "class" through https://relay.local:8443 (session s-3)
+$ wctr run -d --name web --network class netprobe serve 80
+```
+
+**A new class is isolated.** Nothing reaches a student's containers, not even
+another container of the same student. They may send to the teacher's subnet, but
+the teacher's containers accept nothing either until a rule allows it. So this
+request fails:
+
+```console
+$ wctr run --rm --network class netprobe get http://web/class
+netprobe: Get "http://web/class": dial tcp 10.42.1.2:80: connect: Connection refused
+```
+
+The teacher opens port 80. `<class>` is the class id, and `wctr-relay port list
+--class <class>` shows each container as `<container>.<student>.class`. The
+student's name comes from the host name of the student's machine, here `laptop`:
+
+```sh
+wctr-relay sg create web --class <class>
+wctr-relay rule add web --class <class> --ingress --proto tcp --port 80
+wctr-relay rule add default --class <class> --egress --proto tcp --port 80
+wctr-relay port set laptop/web --class <class> --sg default,web
+```
+
+The same request now works:
+
+```console
+$ wctr run --rm --network class netprobe get http://web/class
+hello class from 10.42.1.3:49152
+```
+
+**Give the relay's final address** (engine v0.53.1). The engine follows no HTTP
+redirect to a relay, so that the join code and the session token go only to the
+address you wrote. When that address redirects, `wctrd` does not start, and says:
+
+```text
+the relay answered with a redirect; redirects are refused: give the relay's final address with --relay
+```
+
+- Write `https://…` yourself; do not rely on a redirect from `http://`.
+- If `wctrd` then asks for a join code after a restart, keep the `relay-session`
+  file in its data root, give the final address, and restart.
+- For whoever runs the relay behind a proxy: do not redirect the relay's API paths
+  either. A student may then join, but the session cannot be refreshed: it ends
+  when its token expires, and no message says so.
+
 ## Outbound egress (relay v0.4.0, engine v0.52.0)
 
 A class can let its containers reach a short list of public hosts. **The relay
@@ -155,9 +236,9 @@ for a guest refresh and is lost on a relay restart) and
 as of join, a relay's refusal has no state of its own, and the port of the last
 refusal is not reported). Write `--egress-deny` prefixes in
 plain IPv4 form: an IPv4-mapped one (`::ffff:93.184.216.0/120`) is accepted but
-denies nothing. Run relay v0.4.7 or later: earlier versions have other egress
+denies nothing. Run relay v0.4.9 or later: earlier versions have other
 defects, fixed since. The relay's
-[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.7/README.md#outbound-egress)
+[README](https://github.com/go-wasmcontainers/relay/blob/v0.4.9/README.md#outbound-egress)
 describes the design limits.
 
 ## The WASI host
@@ -168,8 +249,8 @@ wazero` gives no network.
 ## Published ports (engine v0.22.0, native)
 
 ```console
-$ wctr run -d --name web -p 8080:80 netprobe serve 80
-$ wctr port web
+$ wctr run -d --name pubweb -p 8080:80 netprobe serve 80
+$ wctr port pubweb
 80/tcp -> 127.0.0.1:8080
 ```
 
@@ -198,9 +279,9 @@ pages in a tab of their own; see
 ## In the browser
 
 In the playground, containers' traffic stays inside the page: they have no route
-to the Internet or to the machine. Once the page joins a class, the containers run
-on the class network (`--network class`), and only those, reach it through the
-[relay]({{< relref "relay" >}}), within the rules the teacher sets.
+to the Internet or to the machine. Once the page joins a class, only containers
+started with `--network class` reach it, through the
+[relay]({{< relref "relay" >}}) and within the rules the teacher sets.
 Within those same rules, the other members of the class can reach these containers
 too. The page itself does make requests of its own:
 for one, it downloads a language model's weights from Hugging Face the first time

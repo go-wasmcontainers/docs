@@ -57,6 +57,8 @@ tags: [roadmap]
 | **Internal networks**: `internal: true` accepted, an egress driver on one refused, the guard fails closed; see [Networking]({{< relref "networking" >}}) | engine v0.51.0 (internal networks), v0.51.1 (per-network egress notice) |
 | **Relay egress state** (`NetworkEgress`) in `wctr network inspect`, on relay v0.4.0 | engine v0.52.0 |
 | **Stricter internal networks** (the driver is asked on every operation) and the relay's last refusal shown even without a host; see [Networking]({{< relref "networking" >}}) | engine v0.53.0 |
+| **No redirect when joining a class**: `wctrd --relay` takes the relay's final address; see [Networking]({{< relref "networking" >}}#a-class-network) | engine v0.53.1 |
+| **Port tabs check who frames them**: the page of a published port checks the window that frames it, its origin and a one-time number before it answers; see [Playground]({{< relref "playground" >}}#published-ports--p) | playground v0.13.0 |
 | **Shell v0.5.0**: Tab completion in `sh`; **v0.5.1**: dependency and CI updates | shell v0.5.0, v0.5.1 |
 | **Playground v0.12.4**, **dashboard v0.15.2**: Topology tab, per-container volume and mute, Quake with sound | playground v0.11.0 to v0.12.4 (Topology tab from v0.11.0), dashboard v0.14.0 to v0.15.2 |
 | **Shell v0.4.0**: `sh` uses the shared `lineedit` (replacing its own editor): reverse search (^R), wide characters counted, long lines wrap; the core's completion hook is not wired into `sh` yet; `sh.wasm` grows by 79,097 bytes (+1.16 %) | shell v0.4.0 |

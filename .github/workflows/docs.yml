@@ -127,7 +127,8 @@ jobs:
       # --skip: this site's own pages exist only once this workflow has
       # deployed them (the offline check above proves every link inside the
       # site), and this repository's own files, on a pull request that adds
-      # them, are not on main yet.
+      # them, are not on main yet. `http://labweb/` is a container name of the
+      # Networking page, like `web` above, not an address on the internet.
       #
       # THE ONE DELIBERATE EXCEPTION to "no secret on a command line or in the
       # environment": the job's ephemeral, read-only github.token (permissions:
@@ -145,6 +146,7 @@ jobs:
             --token-file "${token}" \
             --skip go-wasmcontainers.github.io/docs \
             --skip github.com/go-wasmcontainers/docs/ \
+            --skip http://labweb/ \
             content/ README.md
 
   deploy:
